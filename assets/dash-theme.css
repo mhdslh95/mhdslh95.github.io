@@ -1,0 +1,106 @@
+/* MOu TV Creator Hub · futuristic command-center refresh (dash page)
+   Visual layer only: colours, surfaces, borders, shadows, radii.
+   No markup, text, numbers, endpoints or JS behaviour are touched. */
+
+:root{
+  --d-bg:#050b18;
+  --d-panel:#0a1428;
+  --d-surface:#0b1931;
+  --d-line:rgba(112,165,220,.2);
+  --d-cyan:#56d8ff;
+  --d-gold:#ffc85a;
+}
+
+body{
+  background:
+    radial-gradient(ellipse at 78% -15%,rgba(0,168,255,.17),transparent 38%),
+    radial-gradient(ellipse at 8% 25%,rgba(20,92,170,.12),transparent 32%),
+    linear-gradient(155deg,#071326 0%,#040916 72%,#081426 100%) fixed !important;
+  background-color:#050b18 !important;
+  color:#edf6ff !important;
+}
+
+/* top toolbar: glass strip */
+body .h-16{
+  background:rgba(8,21,40,.72) !important;
+  border-bottom:1px solid var(--d-line) !important;
+  backdrop-filter:blur(18px);
+  box-shadow:0 10px 30px rgba(0,0,0,.18);
+}
+
+/* cards and panels: glass surfaces */
+body .card-glass{
+  background:linear-gradient(145deg,rgba(13,31,57,.96),rgba(7,17,34,.98)) !important;
+  border:1px solid rgba(105,174,226,.22) !important;
+  border-radius:17px !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+body .card-glass:hover{
+  border-color:rgba(86,216,255,.5) !important;
+  box-shadow:0 16px 32px rgba(0,0,0,.26),0 0 24px rgba(45,171,255,.08) !important;
+}
+body .card-glass[class*="border-t-"]{border-top-width:3px !important}
+body .card-glass h2,body .card-glass h3{color:#f2f8ff !important}
+
+/* surfaces that used to be flat panels */
+body .bg-\[\#0f1420\]{background-color:#050b18 !important}
+body .bg-\[\#131926\]{background-color:rgba(10,20,40,.9) !important}
+
+/* pills, secondary buttons */
+body .filter-btn{
+  background:rgba(12,33,58,.8) !important;
+  border-color:var(--d-line) !important;
+  color:#c3d5e9 !important;
+  border-radius:11px !important;
+}
+body .filter-btn:hover{border-color:rgba(86,216,255,.55) !important;color:#79e1ff !important}
+body .filter-btn.active{
+  background:linear-gradient(135deg,#ffe08b,#ffbd42) !important;
+  color:#172033 !important;
+  border-color:rgba(255,224,139,.55) !important;
+  box-shadow:0 7px 20px rgba(255,190,66,.13) !important;
+}
+body #syncBtn{
+  background:rgba(12,33,58,.88) !important;
+  border:1px solid var(--d-line) !important;
+  color:#c9eaff !important;
+  border-radius:12px !important;
+}
+body #syncBtn:hover{border-color:rgba(86,216,255,.55) !important;color:var(--d-cyan) !important}
+
+/* form controls */
+body select{
+  background-color:rgba(3,12,25,.72) !important;
+  border-color:var(--d-line) !important;
+  color:#edf6ff !important;
+  border-radius:11px !important;
+}
+body select:focus{border-color:rgba(86,216,255,.65) !important;box-shadow:0 0 0 3px rgba(86,216,255,.09) !important;outline:0 !important}
+
+/* tables */
+body table thead tr{background:rgba(10,26,48,.9) !important}
+body table th{color:#8fb0cf !important;border-color:var(--d-line) !important}
+body table td{border-color:rgba(105,174,226,.12) !important}
+body tbody tr:hover{background:rgba(86,216,255,.05) !important}
+
+/* avatar + notification dot take the cyan accent */
+body .bg-\[\#ffc94e\].w-9{
+  background:linear-gradient(135deg,#65e1ff,#2476d2) !important;
+  color:#061426 !important;
+  border-color:rgba(255,255,255,.28) !important;
+}
+body .bg-\[\#ffc94e\].w-2{background:var(--d-cyan) !important;box-shadow:0 0 10px rgba(86,216,255,.8) !important}
+
+/* tailwind greys onto the command-center palette */
+body .bg-gray-900{background-color:#050b18 !important}
+body .bg-gray-800,body .bg-gray-700{background-color:#0a1428 !important}
+body .border-gray-800,body .border-gray-700{border-color:var(--d-line) !important}
+body .text-gray-500{color:#8296ba !important}
+body .text-gray-400{color:#9db2cc !important}
+body .text-gray-300{color:#c3d5e9 !important}
+body .text-gray-200{color:#edf6ff !important}
+
+/* scrollbars */
+body ::-webkit-scrollbar-track{background:#050b18 !important}
+body ::-webkit-scrollbar-thumb{background:#1c4c73 !important}
+body ::-webkit-scrollbar-thumb:hover{background:#2a6b9e !important}
