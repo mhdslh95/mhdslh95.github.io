@@ -131,6 +131,54 @@
       #videosTableBody th:first-child{min-width:138px}
       @media (max-width:640px){#videosTableBody td,#videosTableBody th{padding-left:6px!important;padding-right:6px!important}}
     </style>
+
+    <style id="ai-command-center-pro">
+      :root{--dash-bg:#050d20;--dash-panel:#0b1934;--dash-line:rgba(126,164,224,.17);--dash-gold:#ffc94e;--dash-cyan:#42d9f5}
+      body{background:radial-gradient(ellipse at 78% -12%,rgba(33,103,178,.24),transparent 38%),radial-gradient(ellipse at 5% 55%,rgba(13,67,112,.12),transparent 35%),linear-gradient(145deg,#07142c,#040a18 72%) fixed!important}
+      #sidebar{background:linear-gradient(180deg,rgba(10,27,55,.98),rgba(5,14,31,.98))!important;border-color:var(--dash-line)!important}
+      #sidebar>div:first-child>div:first-child{min-height:82px;border-color:var(--dash-line)!important}
+      #sidebar .nav-item{border:1px solid transparent;transition:all .22s ease;min-height:58px}
+      #sidebar .nav-item>i{width:38px!important;height:38px;display:grid;place-items:center;border-radius:12px;background:rgba(66,217,245,.08);color:var(--dash-cyan);font-size:15px}
+      #sidebar .nav-item.active{background:linear-gradient(100deg,rgba(255,201,78,.14),rgba(66,217,245,.035))!important;border:1px solid rgba(255,201,78,.2);box-shadow:inset -3px 0 var(--dash-gold)}
+      #sidebar .nav-item.active>i{background:rgba(255,201,78,.14);color:var(--dash-gold)}
+      #sidebar .nav-item:hover:not(.active){background:rgba(75,139,210,.09);border-color:var(--dash-line)}
+      #sidebar>div:last-child{background:rgba(7,22,45,.8)!important;border-color:var(--dash-line)!important}
+      header{background:rgba(7,19,41,.88)!important;border-color:var(--dash-line)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+      header h1{letter-spacing:.1px}
+      #main-content{padding-top:24px!important}
+      #filtersBar,.card-glass,#main-content .bg-\[\#131926\],#main-content .bg-gray-900\/50{background:linear-gradient(145deg,rgba(13,30,59,.94),rgba(7,19,40,.96))!important;border:1px solid var(--dash-line)!important;border-radius:17px!important;box-shadow:0 12px 34px rgba(0,0,0,.16)}
+      .card-glass{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+      .card-glass:hover{transform:translateY(-2px);border-color:rgba(66,217,245,.32)!important;box-shadow:0 16px 34px rgba(0,0,0,.24)}
+      #kpiGrid>div{border-radius:17px!important;border:1px solid var(--dash-line)!important;background:linear-gradient(145deg,#102447,#091831)!important;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+      #kpiGrid>div i{filter:drop-shadow(0 3px 9px currentColor)}
+      .filter-btn{border-radius:10px!important;min-height:34px}
+      .filter-btn.active{background:linear-gradient(135deg,#ffda7d,#e9ad36)!important;color:#111c31!important;box-shadow:0 5px 15px rgba(255,201,78,.15)}
+      button{transition:filter .18s ease,border-color .18s ease,transform .18s ease}
+      button:active{transform:scale(.985)}
+      canvas{max-width:100%}
+      #videosTable{border-collapse:separate;border-spacing:0}
+      #videosTable thead th{color:#a9bddb!important;font-weight:700;letter-spacing:.15px}
+      #videosTable tbody tr{border-color:var(--dash-line)!important}
+      #videosTable tbody tr:hover{background:rgba(66,217,245,.035)}
+      #syncBtn{border-color:rgba(66,217,245,.25)!important;background:rgba(66,217,245,.07)!important}
+      #syncBtn i{color:var(--dash-cyan)}
+      .fa-youtube{color:#ff555f}.fa-facebook,.fa-facebook-f{color:#5c9dff}.fa-tiktok{color:#f4f7ff}
+      :focus-visible{outline:2px solid var(--dash-cyan)!important;outline-offset:3px}
+      @media(min-width:901px){
+        #sidebar{display:flex!important;width:260px!important;min-width:260px!important;position:sticky;top:0;height:100vh;align-self:flex-start}
+        body>div.flex-1{min-width:0}
+        #main-content{padding-left:28px!important;padding-right:28px!important}
+      }
+      @media(max-width:900px){
+        #sidebar{display:none!important}
+        header{gap:8px}
+        #main-content{padding:14px 12px 112px!important}
+        #filtersBar{padding:12px!important}
+        #kpiGrid>div{min-width:0}
+      }
+      @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+    </style>
+
 </head>
 <body class="flex min-h-screen">
 <div id="gate">
