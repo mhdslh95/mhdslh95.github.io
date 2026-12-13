@@ -105,9 +105,13 @@ setTimeout(hide,2500);})();</script>
 
 
     <div class="h-pagehead"><a class="h-back" href="index.html">‹ الرئيسية</a></div><section style="display:block!important" class="h-view" id="hv-analytics">
+      <div class="h-panel" id="hChanPanel">
+        <div class="h-phead"><div><h3>أرقام القناة</h3><p class="sub">نفس مصدر صفحة المركز · من الـAPI مباشرة</p></div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M2 20h20"/></svg></span></div>
+        <div id="hChanTotals"><div class="h-kv"><span>بيتم تحميل الأرقام…</span><b>—</b></div></div>
+      </div>
       <div class="h-panel">
         <div class="pageChips" data-chips="analytics"><button type="button" data-view="channels">القنوات</button><button type="button" data-view="top">أفضل الفيديوهات</button><button type="button" data-view="words">الكلمات</button><button type="button" data-view="subs">المشتركين</button><button type="button" data-view="suggest">اقتراحات</button><button type="button" data-view="similar">قنوات شبهه</button><button type="button" data-view="report">تقرير شهري</button></div>
-        <div class="h-phead"><div><h3>التحليلات</h3><p class="sub">أرقام حقيقية من الفيديوهات المسحوبة</p></div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-7 4 4"/></svg></span></div>
+        <div class="h-phead"><div><h3>الفيديوهات المسحوبة عندنا</h3><p class="sub">دي مشاهدات الفيديوهات اللي عندنا في المكتبة بس — مش إجمالي مشاهدات القناة</p></div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-7 4 4"/></svg></span></div>
         <div id="hAnaTotals"></div>
       </div>
       <div class="h-panel"><div class="h-empty"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-7 4 4"/></svg></div><b>التحليلات اليومية مش متاحة</b><span>محتاجين YouTube Analytics API. مش عندنا، ومش هنخترع أرقام.</span></div></div>
@@ -290,6 +294,34 @@ setTimeout(hide,2500);})();</script>
 
 
 
-<script>(function(){var h=location.hash||"";var m=h.match(/^#hv-([a-z0-9-]+)/);if(!m)return;var M={"overview": "index", "top": "analytics", "subs": "analytics", "words": "analytics", "content": "library", "plib": "library", "vid": "video", "video": "video", "schedule": "publish", "page": "channels", "platform": "channels", "accounts": "channels", "score": "office", "models": "office", "automation": "monitoring", "team": "settings", "dashboard": "daily", "daily": "daily", "similar": "similar", "report": "report", "captions": "captions", "shorts": "shorts", "manage": "manage", "comments": "comments", "addvideo": "addvideo", "backup": "backup", "drafts": "drafts", "more": "more", "monitoring": "monitoring", "office": "office", "analytics": "analytics", "ideas": "ideas", "search": "search", "channels": "channels", "calendar": "calendar", "suggest": "suggest", "publish": "publish", "settings": "settings", "products": "ideas", "library": "library", "reports": "report"};var pg=M[m[1]];if(pg&&pg!=="analytics"){location.replace(pg+".html");}})();</script><script>(function(){function go(){var el=document.querySelector('[data-view="top"]');if(!el)return;window.__noNav=true;try{el.click();}catch(e){}setTimeout(function(){window.__noNav=false;},50);}setTimeout(go,900);setTimeout(go,2200);})();</script><script>(function(){var M={"overview": "index", "top": "analytics", "subs": "analytics", "words": "analytics", "content": "library", "plib": "library", "vid": "video", "video": "video", "schedule": "publish", "page": "channels", "platform": "channels", "accounts": "channels", "score": "office", "models": "office", "automation": "monitoring", "team": "settings", "dashboard": "daily", "daily": "daily", "similar": "similar", "report": "report", "captions": "captions", "shorts": "shorts", "manage": "manage", "comments": "comments", "addvideo": "addvideo", "backup": "backup", "drafts": "drafts", "more": "more", "monitoring": "monitoring", "office": "office", "analytics": "analytics", "ideas": "ideas", "search": "search", "channels": "channels", "calendar": "calendar", "suggest": "suggest", "publish": "publish", "settings": "settings", "products": "ideas", "library": "library", "reports": "report"},CUR="analytics";document.addEventListener("click",function(e){var t=e.target.closest("[data-view]");if(!t)return;var v=t.getAttribute("data-view");var pg=M[v];if(!pg||pg===CUR)return;if(window.__noNav)return;e.preventDefault();e.stopPropagation();location.href=pg+".html";},true);})();</script></body>
+<script>(function(){var h=location.hash||"";var m=h.match(/^#hv-([a-z0-9-]+)/);if(!m)return;var M={"overview": "index", "top": "analytics", "subs": "analytics", "words": "analytics", "content": "library", "plib": "library", "vid": "video", "video": "video", "schedule": "publish", "page": "channels", "platform": "channels", "accounts": "channels", "score": "office", "models": "office", "automation": "monitoring", "team": "settings", "dashboard": "daily", "daily": "daily", "similar": "similar", "report": "report", "captions": "captions", "shorts": "shorts", "manage": "manage", "comments": "comments", "addvideo": "addvideo", "backup": "backup", "drafts": "drafts", "more": "more", "monitoring": "monitoring", "office": "office", "analytics": "analytics", "ideas": "ideas", "search": "search", "channels": "channels", "calendar": "calendar", "suggest": "suggest", "publish": "publish", "settings": "settings", "products": "ideas", "library": "library", "reports": "report"};var pg=M[m[1]];if(pg&&pg!=="analytics"){location.replace(pg+".html");}})();</script><script>(function(){function go(){var el=document.querySelector('[data-view="top"]');if(!el)return;window.__noNav=true;try{el.click();}catch(e){}setTimeout(function(){window.__noNav=false;},50);}setTimeout(go,900);setTimeout(go,2200);})();</script><script>(function(){var M={"overview": "index", "top": "analytics", "subs": "analytics", "words": "analytics", "content": "library", "plib": "library", "vid": "video", "video": "video", "schedule": "publish", "page": "channels", "platform": "channels", "accounts": "channels", "score": "office", "models": "office", "automation": "monitoring", "team": "settings", "dashboard": "daily", "daily": "daily", "similar": "similar", "report": "report", "captions": "captions", "shorts": "shorts", "manage": "manage", "comments": "comments", "addvideo": "addvideo", "backup": "backup", "drafts": "drafts", "more": "more", "monitoring": "monitoring", "office": "office", "analytics": "analytics", "ideas": "ideas", "search": "search", "channels": "channels", "calendar": "calendar", "suggest": "suggest", "publish": "publish", "settings": "settings", "products": "ideas", "library": "library", "reports": "report"},CUR="analytics";document.addEventListener("click",function(e){var t=e.target.closest("[data-view]");if(!t)return;var v=t.getAttribute("data-view");var pg=M[v];if(!pg||pg===CUR)return;if(window.__noNav)return;e.preventDefault();e.stopPropagation();location.href=pg+".html";},true);})();</script><script>
+(function(){
+  var W='https://mou-tv-publisher.mhdslh95.workers.dev';
+  var box=document.getElementById('hChanTotals'); if(!box) return;
+  function num(n){ if(n===null||n===undefined||n==='') return 'غير متاح'; var v=Number(n); if(!isFinite(v)) return 'غير متاح'; return v.toLocaleString('en-US'); }
+  function sinceDays(d){ var t=new Date(); t.setDate(t.getDate()-d); return t.toISOString(); }
+  function row(k,v){ return '<div class="h-kv"><span>'+k+'</span><b>'+v+'</b></div>'; }
+  fetch(W+'/api/session',{credentials:'include',cache:'no-store'}).then(function(r){ return r.json(); }).then(function(s){
+    var H={'x-mou-tv-session':(s&&s.token)||''};
+    function g(p){ return fetch(W+p,{credentials:'include',headers:H,cache:'no-store'}).then(function(r){ return r.ok? r.json(): {}; }).catch(function(){ return {}; }); }
+    return Promise.all([g('/api/channels'), g('/api/mine')]);
+  }).then(function(a){
+    var chs=(a[0]&&a[0].channels)||[], vids=(a[1]&&a[1].items)||[];
+    var since=sinceDays(28), h='';
+    if(!chs.length){ box.innerHTML=row('القناة','غير مربوط'); return; }
+    chs.forEach(function(c){
+      var pv=vids.filter(function(v){ return v.channelId===c.id && (v.publishedAt||'')>=since; });
+      var views=pv.reduce(function(x,v){ return x+(Number(v.views)||0); },0);
+      h+=row('يوتيوب: '+(c.label||'قناة'), c.handle? String(c.handle) : '');
+      h+=row('إجمالي مشاهدات القناة', num(c.views));
+      h+=row('المشتركين', num(c.subs));
+      h+=row('مشاهدات الفترة (٢٨ يوم)', pv.length? num(views) : 'غير متاح');
+    });
+    h+=row('آخر تحديث', new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()));
+    box.innerHTML=h;
+  }).catch(function(){ box.innerHTML=row('الأرقام','غير متاح دلوقتي'); });
+})();
+</script>
+</body>
 
 </html>
