@@ -69,38 +69,14 @@ html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gra
   </header>
 
   <main class="container">
-    <a class="hero-panel" href="/settings.html" style="text-decoration:none;color:inherit">
-      <div class="hero-chart" aria-hidden="true">
-        <svg viewBox="0 0 180 130"><path d="M15 105 L48 80 L73 87 L112 45 L145 52 L166 18" fill="none" stroke="#ffc94e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M151 19 L168 15 L165 34" fill="none" stroke="#ffc94e" stroke-width="6" stroke-linecap="round"/><rect x="20" y="108" width="17" height="15" rx="3" fill="#ffc94e"/><rect x="49" y="94" width="17" height="29" rx="3" fill="#ffc94e"/><rect x="78" y="80" width="17" height="43" rx="3" fill="#ffc94e"/><rect x="107" y="62" width="17" height="61" rx="3" fill="#ffc94e"/></svg>
-      </div>
-      <div class="hero-copy">
-        <div class="sun">☀</div>
-        <h2>الإعدادات</h2>
-        <p>نظّم منصاتك وتحكّم بالكامل <span class="check">✓</span></p>
-      </div>
-      <div class="chip-art" aria-hidden="true"><div class="chip">AI</div><span>✧</span><span>⌁</span><span>⌘</span></div>
-    </a>
-
-    <div class="section-heading"><span></span><div><h1>إدارة أقوى .. لنتائج أفضل</h1><p>Powered by AI</p></div><span></span></div>
+        <div class="section-heading"><span></span><div><h1>إدارة أقوى .. لنتائج أفضل</h1><p>Powered by AI</p></div><span></span></div>
 
     <section class="filter-panel">
       <div class="period-row">
         <label for="period">الفترة</label>
         <select id="period"><option value="7">آخر 7 أيام</option><option value="28" selected>آخر 28 يوم</option><option value="90">آخر 90 يوم</option></select>
       </div>
-      <div class="platforms" role="group" aria-label="اختيار المنصة">
-        <button class="platform" data-t="youtube"><span class="platform-icon">▷</span> يوتيوب</button>
-        <button class="platform active" data-t="facebook"><span class="platform-icon">▮</span> فيسبوك</button>
-        <button class="platform" data-t="tiktok"><span class="platform-icon">♪</span> تيك توك</button>
-        <button class="platform" data-t="compare"><span class="platform-icon">⚖</span> مقارنة</button>
-      </div>
-      <div class="tools">
-        <button class="tool-btn" data-t="alerts">🔔 تنبيهات</button>
-        <button class="tool-btn" data-t="reports">▤ تقرير</button>
-        <button class="tool-btn" data-t="best">◷ أفضل الأوقات</button>
-        <button class="tool-btn" data-t="assistant">🤖 المساعد</button>
-      </div>
-      <div class="source-line"><span>⚡</span> المصدر: YouTube Data API + Graph API + طابور تيك توك · الفترة: <b id="periodLbl">28</b> يوم · آخر تحديث: <b id="updateTime">—</b></div>
+                  <div class="source-line"><span>⚡</span> المصدر: YouTube Data API + Graph API + طابور تيك توك · الفترة: <b id="periodLbl">28</b> يوم · آخر تحديث: <b id="updateTime">—</b></div>
     </section>
 
     <div id="panels"></div>
@@ -317,7 +293,7 @@ html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gra
   }
 
 
-  function fillHero(){
+  function fillHero(){ if(!document.querySelector('.hero-panel')) return;
     var d=state.D||{};
     var yt=(d.chs||[]).filter(function(c){return c.id==='UCI3x0OaMS6ldInVmii7Uqag'})[0];
     var vids=(d.vids||[]).filter(function(v){return v.channelId==='UCI3x0OaMS6ldInVmii7Uqag'&&(v.publishedAt||'')>=sinceDays(state.period)});
@@ -679,16 +655,10 @@ html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gra
       +'<div id="asOut" style="margin-top:10px"></div></section>';
   }
   function buildTab(){
-    var t=state.tab;
-    if(t==='youtube') return ytBuild();
-    if(t==='facebook') return fbBuild();
-    if(t==='tiktok') return ttBuild();
-    if(t==='compare') return cmpBuild();
-    if(t==='alerts') return alertsBuild();
-    if(t==='reports') return reportsBuild();
-    if(t==='best') return bestBuild();
-    if(t==='assistant') return assistantBuild();
-    return fbBuild();
+    var out='';
+    out+=ytBuild(); out+=fbBuild(); out+=ttBuild(); out+=cmpBuild();
+    out+=alertsBuild(); out+=reportsBuild(); out+=bestBuild(); out+=assistantBuild();
+    return out;
   }
   function render(){
     var root=document.getElementById('panels');
@@ -698,8 +668,7 @@ html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gra
     if(state.fails&&state.fails.length) h+='<section class="analytics-panel" style="border-color:#8a6a1f"><p class="chart-empty">مش قادر أقرأ كل البيانات دلوقتي — فشل: '+esc(state.fails.join(' · '))+' · جرّب تحديث الصفحة.</p></section>';
     root.innerHTML=h+buildTab();
     var csvBtn=document.getElementById('anCsv'); if(csvBtn) csvBtn.onclick=csv;
-    if(state.tab==='reports') wireReports();
-    if(state.tab==='assistant') wireAssistant();
+    wireReports(); wireAssistant();
     var n=document.getElementById('updateTime');
     if(n) n.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
     var p2=document.getElementById('periodLbl'); if(p2) p2.textContent=String(state.period);

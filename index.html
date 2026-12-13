@@ -179,6 +179,648 @@ setTimeout(hide,2500);})();</script>
 
 
 
+<section id="anRoot" hidden><div class="section-heading"><span></span><div><h1>مركز التحليلات</h1><p>Powered by AI</p></div><span></span></div><section class="filter-panel"><div class="period-row"><label for="period">الفترة</label><select id="period"><option value="7">آخر 7 أيام</option><option value="28" selected>آخر 28 يوم</option><option value="90">آخر 90 يوم</option></select></div><div class="source-line"><span>⚡</span> المصدر: YouTube Data API + Graph API + طابور تيك توك · الفترة: <b id="periodLbl">28</b> يوم · آخر تحديث: <b id="updateTime">—</b></div></section><div id="panels"></div><div class="disclaimer">كل الأرقام من الـAPI مباشرة · اللي مش متاح مكتوب «غير متاح» · مفيش أي مجموع بين منصتين.</div><button id="bellBtn" type="button" hidden></button></section>
+<style>
+#anRoot[hidden]{display:none!important}
+#anRoot{--bg:#040b1c;--panel:#08152f;--line:#203d70;--gold:#ffc94e;--muted:#9aa9c7;--white:#f5f7ff}#anRoot{scroll-behavior:smooth}#anRoot{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#102c60 0,transparent 42%),linear-gradient(180deg,#06122c,#030817 75%);color:var(--white);font-family:"Cairo",Tahoma,sans-serif;overflow-x:hidden}#anRoot .ambient{position:fixed;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.17;z-index:-1}#anRoot .ambient-one{width:240px;height:240px;background:#126cff;top:25%;right:-120px}#anRoot .ambient-two{width:200px;height:200px;background:#c58a19;bottom:5%;left:-100px}#anRoot .topbar{height:145px;display:flex;align-items:center;justify-content:space-between;padding:20px max(5%,calc((100% - 1120px)/2));border-bottom:1px solid #15284c;position:relative;overflow:hidden}#anRoot .topbar:after{content:"";position:absolute;width:45%;height:2px;right:0;bottom:0;background:linear-gradient(90deg,transparent,#e8b83e,transparent);transform:rotate(-9deg);transform-origin:right}#anRoot .icon-btn{width:58px;height:58px;border:1px solid #34568d;background:#06132e;color:white;border-radius:50%;font-size:25px;position:relative;cursor:pointer}#anRoot .notification-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:#ff5656;top:11px;right:13px}#anRoot .brand{text-align:center}#anRoot .brand-name{font-family:Arial,sans-serif;font-size:39px;font-weight:900;letter-spacing:1px;direction:ltr}#anRoot .brand-name span{color:var(--gold)}#anRoot .play-mark{display:inline-block;color:var(--gold);font-size:22px;margin-left:8px}#anRoot .brand-sub{color:#b4c2e2;font-size:14px}#anRoot .container{max-width:980px;margin:auto;padding:30px 22px 125px}#anRoot .hero-panel{min-height:155px;border:1px solid #4167a6;border-radius:25px;background:linear-gradient(110deg,#0d2550aa,#06132bea 60%,#0b1e43);box-shadow:0 12px 40px #0008,inset 0 0 25px #2262bd22;display:flex;align-items:center;justify-content:space-around;position:relative;overflow:hidden}#anRoot .hero-panel:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 70%,#dcae3830);pointer-events:none}#anRoot .hero-chart svg{width:145px;filter:drop-shadow(0 0 9px #ffbe39)}#anRoot .hero-copy{text-align:center}#anRoot .sun{font-size:34px;color:var(--gold)}#anRoot .hero-copy h2{margin:0;font-size:22px}#anRoot .hero-copy p{margin:3px 0;color:#b4c4e5}#anRoot .check{display:inline-grid;place-items:center;background:#00b982;color:#001e1c;border-radius:50%;width:20px;height:20px;font-weight:bold}#anRoot .chip-art{width:120px;height:120px;display:grid;place-items:center;position:relative;color:#168de9;font-size:24px}#anRoot .chip{width:68px;height:68px;border:3px solid #247bd1;border-radius:12px;display:grid;place-items:center;font:800 29px Arial;box-shadow:0 0 25px #0876d866,inset 0 0 20px #0876d855}#anRoot .chip-art span{position:absolute;opacity:.7}#anRoot .chip-art span:nth-child(2){top:2px}#anRoot .chip-art span:nth-child(3){left:0;bottom:15px}#anRoot .chip-art span:nth-child(4){right:0;bottom:7px}#anRoot .section-heading{display:flex;align-items:center;justify-content:center;gap:22px;text-align:center;margin:28px 0 22px}#anRoot .section-heading>span{height:2px;max-width:100px;flex:1;background:linear-gradient(90deg,transparent,var(--gold))}#anRoot .section-heading>span:last-child{transform:rotate(180deg)}#anRoot .section-heading h1{font-size:24px;color:var(--gold);margin:0;font-weight:800}#anRoot .section-heading p{margin:0;color:#a3b4d7;font-size:14px}#anRoot .filter-panel,#anRoot .analytics-panel,#anRoot .connection-panel{border:1px solid #1c3158;background:linear-gradient(145deg,#101c36ed,#071126f5);border-radius:25px;padding:22px;margin-bottom:22px;box-shadow:0 12px 35px #0005}#anRoot .period-row{display:flex;align-items:center;gap:18px;margin-bottom:18px;color:#b7c5e1}#anRoot .period-row select{background:#07142d;border:1px solid #2b4778;border-radius:15px;padding:12px 16px;color:white;font:inherit;min-width:150px}#anRoot .platforms,#anRoot .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:12px 0}#anRoot .platform,#anRoot .tool-btn{border:1px solid #2a416c;border-radius:30px;padding:11px 20px;color:#e9efff;background:linear-gradient(180deg,#172746,#0a1730);font:600 15px "Cairo";cursor:pointer;transition:.2s}#anRoot .platform:hover,#anRoot .tool-btn:hover{border-color:#eab83f;transform:translateY(-2px)}#anRoot .platform.active{background:linear-gradient(135deg,#ffda70,#bd7d17);color:#1a1730;border-color:#ffe18a;box-shadow:0 0 22px #ffc34c66}#anRoot .platform-icon{font-size:19px;margin-left:7px}#anRoot .tools{margin-top:16px}#anRoot .tool-btn{padding:9px 18px;background:#0a1730}#anRoot .source-line{border-top:1px solid #1a2a49;margin-top:17px;padding-top:13px;color:#9eacc8;font-size:12px}#anRoot .source-line span{color:var(--gold);font-size:18px}#anRoot .panel-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}#anRoot .panel-title h2{font-size:19px;margin:0}#anRoot .mini-bars{color:var(--gold);font-size:22px;letter-spacing:-4px}#anRoot .metrics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#anRoot .metric{position:relative;overflow:hidden;min-height:145px;border:1px solid;border-radius:23px;padding:17px 20px;background:linear-gradient(135deg,#10264c,#07142b);display:grid;grid-template-columns:1fr auto;align-content:center;column-gap:10px}#anRoot .metric-icon{grid-row:1/3;grid-column:1;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:25px;margin:auto 0;border:1px solid currentColor;background:#ffffff0b}#anRoot .metric-value{font-size:34px;font-weight:900;line-height:1.35;grid-column:2;grid-row:1;text-align:left;direction:rtl}#anRoot .metric-label{grid-column:2;grid-row:2;color:#c1cde5;font-size:14px}#anRoot .metric small{grid-column:1/3;color:#8e9fbe;font-size:11px;margin-top:3px}#anRoot .blue{border-color:#1476dc;color:#58b9ff;background:linear-gradient(130deg,#063b7c,#071a3b)}#anRoot .green{border-color:#00a77b;color:#27e5ad;background:linear-gradient(130deg,#034a43,#071c2d)}#anRoot .purple{border-color:#7834c5;color:#bd7aff;background:linear-gradient(130deg,#32105f,#111637)}#anRoot .orange{border-color:#b47725;color:#ffb642;background:linear-gradient(130deg,#4a2d14,#101a31)}#anRoot .sparkline{position:absolute;bottom:-17px;left:0;right:0;height:38px;border-top:2px solid currentColor;opacity:.6;border-radius:50% 50% 0 0;transform:skewY(-4deg)}#anRoot .chart-area{margin-top:20px;padding:17px;border:1px solid #1c3158;border-radius:19px;background:#061127}#anRoot .chart-head{display:flex;justify-content:space-between;align-items:center}#anRoot .chart-head h3{margin:0;font-size:17px}#anRoot .chart-head p{margin:2px 0;color:#899bbd;font-size:12px}#anRoot .live-tag{font-size:11px;color:#40dfb0}#anRoot .chart-bars{height:115px;display:flex;align-items:end;gap:10px;padding:15px 5px 0;border-bottom:1px solid #263d63}#anRoot .chart-bars i{flex:1;border-radius:7px 7px 0 0;background:linear-gradient(180deg,#ffc94e,#1c72d2);box-shadow:0 0 13px #2379e655;min-width:5px}#anRoot .chart-axis{display:flex;justify-content:space-between;color:#7e90b2;font-size:10px;margin-top:8px}#anRoot .connection-panel{padding:20px 24px}#anRoot .connection-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#anRoot .connection-head h3{margin:0;font-size:18px}#anRoot .connected{color:#50e2b5;background:#00684d66;border:1px solid #00a87c;border-radius:30px;padding:5px 15px;font-size:13px}#anRoot .connected i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ce5b5;margin-left:5px}#anRoot .detail-row{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid #1b2d4d;color:#9eacc8}#anRoot .detail-row:last-child{border:0}#anRoot .detail-row b{color:#f1f4ff;direction:ltr;text-align:left}#anRoot .copy-btn{background:none;border:0;color:#b8c9e8;font-size:18px;cursor:pointer}#anRoot .sync{color:#51ddb1!important}#anRoot .sync small{display:block;color:#8296ba;font-size:10px}#anRoot .disclaimer{text-align:center;color:#7183a6;font-size:11px;margin:5px 0}#anRoot .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,1000px);display:flex;justify-content:space-around;align-items:center;padding:10px 8px max(10px,env(safe-area-inset-bottom));border:1px solid #314a79;border-bottom:0;border-radius:30px 30px 0 0;background:linear-gradient(180deg,#152642f5,#050d20f7);box-shadow:0 -10px 35px #0008;z-index:5;backdrop-filter:blur(18px)}#anRoot .bottom-nav button{min-width:65px;border:0;background:transparent;color:#b9c7e2;font:600 12px "Cairo";display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;padding:5px 13px;border-radius:22px}#anRoot .bottom-nav button span{font-size:27px;line-height:1.2}#anRoot .bottom-nav button.selected{color:var(--gold);background:linear-gradient(145deg,#54431e88,#171e3b);outline:1px solid #d9a83f;box-shadow:0 0 18px #dcae3b55}#anRoot .toast{position:fixed;bottom:105px;left:50%;transform:translate(-50%,20px);opacity:0;background:#142849;border:1px solid #5573a6;color:white;border-radius:15px;padding:10px 18px;transition:.25s;z-index:10;pointer-events:none}#anRoot .toast.show{opacity:1;transform:translate(-50%,0)}@media(min-width:760px){#anRoot .container{padding-top:40px}#anRoot .hero-panel{min-height:180px}#anRoot .metrics-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#anRoot .metric{min-height:165px;padding:18px 14px}#anRoot .metric-icon{grid-row:1;grid-column:1}#anRoot .metric-value{grid-column:2;font-size:30px}#anRoot .metric-label{grid-column:1/3;text-align:center;margin-top:8px}#anRoot .metric small{grid-column:1/3;text-align:center}}@media(max-width:520px){#anRoot .topbar{height:120px;padding:15px 18px}#anRoot .brand-name{font-size:30px}#anRoot .brand-sub{font-size:11px}#anRoot .icon-btn{width:46px;height:46px;font-size:20px}#anRoot .container{padding:20px 13px 120px}#anRoot .hero-panel{min-height:135px;border-radius:20px}#anRoot .hero-chart svg{width:95px}#anRoot .chip-art{width:90px;height:90px}#anRoot .chip{width:56px;height:56px}#anRoot .hero-copy h2{font-size:18px}#anRoot .hero-copy p{font-size:11px}#anRoot .section-heading h1{font-size:19px}#anRoot .filter-panel,#anRoot .analytics-panel,#anRoot .connection-panel{padding:16px;border-radius:20px}#anRoot .platform,#anRoot .tool-btn{font-size:13px;padding:9px 13px}#anRoot .platforms,#anRoot .tools{gap:8px}#anRoot .panel-title h2{font-size:15px}#anRoot .metrics-grid{gap:10px}#anRoot .metric{min-height:132px;padding:12px}#anRoot .metric-value{font-size:27px}#anRoot .metric-label{font-size:12px}#anRoot .metric-icon{width:40px;height:40px;font-size:20px}#anRoot .detail-row{font-size:12px}#anRoot .detail-row b{font-size:12px}#anRoot .bottom-nav button{min-width:53px;padding:6px 8px;font-size:10px}#anRoot .bottom-nav button span{font-size:23px}}#anRoot /* ==== hub additions ==== */
+.bottom-nav a{min-width:65px;border:0;background:transparent;color:#b9c7e2;font:600 12px "Cairo";display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;padding:5px 13px;border-radius:22px;text-decoration:none}#anRoot .bottom-nav a span{font-size:27px;line-height:1.2}#anRoot .bottom-nav a.selected{color:var(--gold);background:linear-gradient(145deg,#54431e88,#171e3b);outline:1px solid #d9a83f;box-shadow:0 0 18px #dcae3b55}#anRoot .connected.bad{color:#ffb4b4;background:#7a202066;border-color:#b33}#anRoot .connected.bad i{background:#ff7676}#anRoot .live-tag.muted{color:#8296ba}#anRoot .chart-empty{color:#8e9fbe;font-size:12px;margin:10px 0 0;line-height:1.7}#anRoot .metric-value .bdi,#anRoot .detail-row b .bdi,#anRoot .cmp-row b .bdi{display:inline-block;direction:ltr;unicode-bidi:isolate}#anRoot .metric{padding-bottom:26px}#anRoot .metric small{margin-bottom:16px}#anRoot .metric-value.txt{font-size:19px;font-weight:800;line-height:1.5}#anRoot .cmp-head,#anRoot .cmp-row{display:grid;grid-template-columns:1.25fr 1fr .8fr;gap:8px;align-items:center;padding:10px 2px;border-bottom:1px solid #1b2d4d;font-size:12px;color:#b7c5e1}#anRoot .cmp-head{color:#8296ba;font-size:11px;border-bottom:1px solid #263d63}#anRoot .cmp-row b{color:#f1f4ff;text-align:left;direction:ltr;unicode-bidi:isolate}#anRoot .cmp-row span:first-child{color:#e9efff}#anRoot .alert-item{display:flex;gap:10px;align-items:flex-start;border:1px solid #1c3158;border-radius:16px;padding:11px 13px;margin-bottom:8px;background:#071127}#anRoot .alert-item.hot{border-color:#8a3b3b;background:#1b0e14}#anRoot .alert-item i{font-style:normal;font-size:15px;color:var(--gold);line-height:1.4}#anRoot .alert-item b{display:block;font-size:12.5px;color:#eef3ff}#anRoot .alert-item small{display:block;font-size:11px;color:#9eacc8;margin-top:3px;line-height:1.6}#anRoot .assist-row{display:flex;gap:8px;margin-top:12px}#anRoot .assist-input{flex:1;min-width:0;background:#07142d;border:1px solid #2b4778;border-radius:15px;padding:11px 14px;color:#fff;font:inherit;font-size:13px}#anRoot .rep-pre{white-space:pre-wrap;font-size:11px;color:#c9d5ea;background:#061127;border:1px solid #1c3158;border-radius:12px;padding:9px;margin:6px 0 0;max-height:220px;overflow:auto}@media(max-width:520px){#anRoot .metric-value{font-size:26px}#anRoot .cmp-head,#anRoot .cmp-row{grid-template-columns:1.15fr .95fr .75fr;font-size:11px}#anRoot .bottom-nav a{min-width:53px;padding:6px 8px;font-size:10px}#anRoot .bottom-nav a span{font-size:23px}}
+</style>
+<script>
+
+
+(function(){
+  var W='https://mou-tv-publisher.mhdslh95.workers.dev';
+  var state={tab:'facebook',period:28,D:null};
+  var YT_CH=[
+    {id:'UCI3x0OaMS6ldInVmii7Uqag', label:'محمد صلاح'},
+    {id:'UCtSdIZh4bWckBBs4FK0V63A', label:'عندك مشكلة؟'}
+  ];
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function L(s){return '<b class="bdi">'+esc(s)+'</b>'}
+  function numRaw(v){ return String(Math.round(Number(v))).replace(/\B(?=(\d{3})+(?!\d))/g,',') }
+  function numS(v){ if(v==null||v===''||isNaN(v)) return 'غير متاح'; var n=Number(v); return L((n>0?'+':'')+numRaw(n)) }
+  function pl(n){ n=Number(n)||0; if(n===1) return 'فيديو'; if(n===2) return 'فيديوهين'; if(n>=3&&n<=10) return 'فيديوهات'; return 'فيديو' }
+  function num(v){ if(v==null||v===''||isNaN(v)) return 'غير متاح'; return L(String(Math.round(Number(v))).replace(/\B(?=(\d{3})+(?!\d))/g,',')) }
+  function dt(iso){ try{ var d=new Date(iso),f=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}),p={}; f.formatToParts(d).forEach(function(x){p[x.type]=x.value}); return L(p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute) }catch(e){return L('—')} }
+  function day(iso){ try{ var d=new Date(iso),f=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}),p={}; f.formatToParts(d).forEach(function(x){p[x.type]=x.value}); return p.year+'-'+p.month+'-'+p.day }catch(e){return ''} }
+  function row(l,v,cls){
+    var ic='link';
+    if(String(l).indexOf('ID')>=0) ic='id';
+    else if(String(l).indexOf('خطأ')>=0) ic='clock';
+    else if(String(l).indexOf('حالة')>=0) ic='link';
+    else ic='cursor';
+    return '<div class="an-row '+(cls||'')+'"><span class="r-ico">'+KICON[ic]+'</span><span>'+l+'</span><b>'+v+'</b></div>';
+  }
+  var KICON={
+    users:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.9-2.9 3-4.3 5.5-4.3s4.6 1.4 5.5 4.3"/><path d="M16 7.2a3 3 0 0 1 0 5.6M17.5 18.5c-.2-1.6-.7-2.9-1.5-3.9"/></svg>',
+    eye:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>',
+    like:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M7 21V10l4.2-6.4c.9.2 1.6 1 1.6 2.2V9h4.4c1.4 0 2.4 1.3 2 2.6l-1.6 6.2A3 3 0 0 1 14.6 21z"/></svg>',
+    book:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5A2.5 2.5 0 0 0 20 18.5z"/></svg>',
+    trend:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 17l6-6 4 4 7-8"/><path d="M15 7h5v5"/></svg>',
+    cursor:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 3l6.5 17 2.4-6.6 6.6-2.4z"/></svg>',
+    clock:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>',
+    link:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 13a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 0 0-5.7-5.7L11 6.3"/><path d="M14 11a4 4 0 0 0-5.7 0L6 13.3a4 4 0 0 0 5.7 5.7l1.3-1.3"/></svg>',
+    id:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><circle cx="8.5" cy="11" r="1.6"/><path d="M5.8 16c.5-1.5 1.5-2.2 2.7-2.2s2.2.7 2.7 2.2M14 10.5h4M14 14h3"/></svg>'
+  };
+  function kpiSpec(l){
+    var t=String(l);
+    if(t.indexOf('مشتركين')>=0) return {c:'#4d9bff',i:'users'};
+    if(t.indexOf('مشاهدات')>=0) return {c:'#4d9bff',i:'eye'};
+    if(t.indexOf('تفاعل')>=0) return {c:'#34d399',i:'like'};
+    if(t.indexOf('تغيّر')>=0) return {c:'#f5a524',i:'trend'};
+    if(t.indexOf('ريلز')>=0) return {c:'#a78bfa',i:'book'};
+    if(t.indexOf('الوصول')>=0) return {c:'#a78bfa',i:'book'};
+    if(t.indexOf('منشور')>=0) return {c:'#f5a524',i:'cursor'};
+    return {c:'#f5c542',i:'cursor'};
+  }
+  function spark(vals,color){
+    if(!vals||vals.length<2) return '<svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M0 20H100" stroke="'+color+'" stroke-opacity=".2" stroke-width="1.5" stroke-dasharray="3 4" fill="none"/></svg>';
+    var mx=Math.max.apply(null,vals), mn=Math.min.apply(null,vals), r=(mx-mn)||1;
+    var pts=vals.map(function(v,i){ var x=(i/(vals.length-1))*100, y=20-((v-mn)/r)*15; return (Math.round(x*10)/10)+','+(Math.round(y*10)/10) }).join(' ');
+    return '<svg viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  }
+  function kpi(l,v,note,sp){
+    var sp2=kpiSpec(l);
+    return '<div class="an-kpi"><span class="k-ico" style="background:'+sp2.c+'22;color:'+sp2.c+'">'+KICON[sp2.i]+'</span>'
+      +'<span>'+l+'</span><b>'+(v==null?'غير متاح':v)+'</b>'+(note?'<small>'+note+'</small>':'')
+      +'<span class="k-spark">'+spark(sp,sp2.c)+'</span></div>';
+  }
+  function sinceDays(n){ var d=new Date(Date.now()-n*86400000); return d.toISOString() }
+
+  function ytTab(){
+    var out='';
+    YT_CH.forEach(function(c){
+      var ch=(state.D.chs||[]).filter(function(x){return x.id===c.id})[0];
+      var jobs=(state.D.jobs||[]).filter(function(j){return j.channelId===c.id});
+      var pub=jobs.filter(function(j){return j.status==='published'&&j.when>=sinceDays(state.period)});
+      var vids=(state.D.vids||[]).filter(function(v){return v.channelId===c.id&&(v.publishedAt||'')>=sinceDays(state.period)});
+      var views=vids.reduce(function(a,v){return a+(Number(v.views)||0)},0);
+      var likes=vids.reduce(function(a,v){return a+(Number(v.likes)||0)},0);
+      var cmts=vids.reduce(function(a,v){return a+(Number(v.comments)||0)},0);
+      var hist=(state.D.subs||[]).filter(function(h){return h.ch===c.id}).sort(function(a,b){return a.d<b.d?-1:1});
+      var first=hist.filter(function(h){return h.d>=day(sinceDays(state.period))})[0];
+      var last=hist[hist.length-1];
+      var delta=(first&&last)?(Number(last.subs)-Number(first.subs)):null;
+      var series=vids.slice().sort(function(x,y){return (x.publishedAt||'')<(y.publishedAt||'')?-1:1}).map(function(x){return Number(x.views)||0});
+      out+='<div class="an-block"><h4>يوتيوب: '+esc(c.label)+(ch?' · '+L(ch.handle):' · غير مربوط')+'</h4>';
+      out+='<div class="an-kpis">';
+      out+=kpi('مشتركين (يوتيوب)', ch?num(ch.subs):'غير مربوط','رقم القناة');
+      out+=kpi('تغيّر المشتركين', numS(delta),'خلال '+state.period+' يوم');
+      out+=kpi('مشاهدات فيديوهات الفترة', num(views),'من '+num(vids.length)+' فيديو متاح',series);
+      out+=kpi('تفاعل الفترة', num(likes+cmts),'لايكات + تعليقات',vids.map(function(x){return (Number(x.likes)||0)+(Number(x.comments)||0)}));
+      out+='</div>';
+      out+=row('حالة الربط', ch?'مربوط':'غير مربوط', ch?'an-ok':'an-bad');
+      out+=row('إجمالي مشاهدات القناة', ch?num(ch.views):'غير مربوط');
+      out+=row('عدد الفيديوهات', ch?num(ch.videos):'غير مربوط');
+      out+=row('نُشر خلال الفترة', num(pub.length));
+      out+='</div>';
+    });
+    return out;
+  }
+
+  function fbTab(){
+    var st=state.D.fbStatus||{}, stats=state.D.fbStats||{};
+    var jobs=(state.D.jobs||[]).filter(function(j){return j.facebook});
+    var ok=jobs.filter(function(j){return j.facebook.ok&&j.when>=sinceDays(state.period)});
+    var bad=jobs.filter(function(j){return j.facebook.ok===false});
+    var out='<div class="an-block"><h4>فيسبوك: '+(st.connected?esc(st.pageName||'صفحة'):'غير مربوط')+'</h4><div class="an-kpis">';
+    out+=kpi('متابعين (فيسبوك)', st.connected?num(stats.followers):'غير مربوط','رقم الصفحة');
+    out+=kpi('مشاهدات الصفحة', st.connected?num(stats.views):'غير مربوط','Page Views');
+    out+=kpi('ريلز منشورة (مرايا)', num(ok.length),'خلال '+state.period+' يوم');
+    out+=kpi('الوصول', 'غير متاح','محتاج read_insights أوسع');
+    out+='</div>';
+    out+=row('حالة الربط', st.connected?'مربوط':'غير مربوط', st.connected?'an-ok':'an-bad');
+    out+=row('ID الصفحة', st.pageId?L(st.pageId):'غير مربوط');
+    out+=row('آخر خطأ نشر', bad.length?esc(bad[bad.length-1].facebook.reason||'سبب غير مسجل'):'مفيش', bad.length?'an-bad':'');
+    out+='</div>';
+    return out;
+  }
+
+  function ttTab(){
+    var out='';
+    [{acc:'@mouhsalah95',label:'محمد صلاح'},{acc:'@enggrz',label:'عندك مشكلة؟'}].forEach(function(a){
+      var items=(state.D.tt||[]).filter(function(x){return x&&x.platform==='tiktok'&&x.account===a.acc});
+      var pub=items.filter(function(x){return x.status==='published'&&x.createdAt>=sinceDays(state.period)});
+      var q=items.filter(function(x){return x.status==='requested'});
+      var bad=items.filter(function(x){return x.status==='failed'});
+      out+='<div class="an-block"><h4>تيك توك · '+esc(a.label)+' · '+L(a.acc)+'</h4><div class="an-kpis">';
+      out+=kpi('متابعين (تيك توك)','غير متاح','مفيش API');
+      out+=kpi('مشاهدات (تيك توك)','غير متاح','مفيش API');
+      out+=kpi('منشور (مرايا)', num(pub.length),'خلال '+state.period+' يوم');
+      out+=kpi('مستني النشر', num(q.length),'في الطابور');
+      out+='</div>';
+      out+=row('حالة الربط','جلسة Studio داخل عليها — مش API','an-warn');
+      out+=row('آخر خطأ', bad.length?esc(bad[bad.length-1].reason||bad[bad.length-1].error||'سبب غير مسجل'):'مفيش', bad.length?'an-bad':'');
+      out+='</div>';
+    });
+    return out;
+  }
+
+  function compareTab(){
+    var yt=state.D.chs||[], fb=state.D.fbStatus||{}, fbs=state.D.fbStats||{};
+    var rows=[];
+    yt.forEach(function(c){ rows.push(['يوتيوب · '+c.title,'مشتركين', c.subs!=null?num(c.subs):'غير متاح']) });
+    rows.push(['فيسبوك · صفحة','متابعين', fb.connected?num(fbs.followers):'غير مربوط']);
+    rows.push(['تيك توك · @mouhsalah95','متابعين','غير متاح']);
+    rows.push(['تيك توك · @enggrz','متابعين','غير متاح']);
+    var h='<div class="an-block"><h4>مقارنة — بالمتاح فقط، من غير أي مجموع</h4><table class="an-table"><thead><tr><th>المنصة</th><th>المقياس</th><th>القيمة</th></tr></thead><tbody>';
+    rows.forEach(function(r){ h+='<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+r[2]+'</td></tr>' });
+    h+='</tbody></table><p class="an-empty" style="margin-top:8px">مفيش أي رقم مجمّع بين منصتين. اللي مش متاح مكتوب «غير متاح» مش صفر.</p></div>';
+    return h;
+  }
+
+  function alertsTab(){
+    var a=[];
+    (state.D.jobs||[]).forEach(function(j){
+      if(j.status==='failed') a.push({sev:'high',t:'فشل نشر على يوتيوب',d:(j.title||'')+' — '+(j.error||'سبب غير مسجل')+' · '+j.id});
+      if(j.facebook&&j.facebook.ok===false) a.push({sev:'high',t:'فشل نشر على فيسبوك',d:(j.title||'')+' — '+(j.facebook.reason||'سبب غير مسجل')+' · '+j.id});
+      if(j.tiktok&&j.tiktok.queued===false) a.push({sev:'high',t:'فشل تسجيل تيك توك',d:(j.title||'')+' — '+(j.tiktok.reason||'سبب غير مسجل')+' · '+j.id});
+    });
+    (state.D.chs||[]).forEach(function(c){
+      var hist=(state.D.subs||[]).filter(function(h){return h.ch===c.id}).sort(function(x,y){return x.d<y.d?-1:1});
+      if(hist.length>=2){
+        var a1=hist[hist.length-2], a2=hist[hist.length-1];
+        var d=Number(a2.subs)-Number(a1.subs);
+        if(Math.abs(d)>=5) a.push({sev:'med',t:'تغيّر مشتركين على يوتيوب',d:c.title+' — '+(d>0?'+':'')+d+' من '+a1.d+' إلى '+a2.d});
+      }
+    });
+    if(!(state.D.fbStatus||{}).connected) a.push({sev:'high',t:'فيسبوك غير مربوط',d:'الصفحة مش مربوطة بالسيرفر'});
+    var q=(state.D.alerts||[]).length;
+    if(q) a.push({sev:'med',t:'تنبيهات في الطابور',d:q+' تنبيه مستني مراجعة'});
+    var h='<div class="an-block"><h4>تنبيهات ('+a.length+')</h4>';
+    if(!a.length) h+='<p class="an-empty">مفيش تنبيهات دلوقتي.</p>';
+    a.forEach(function(x){ h+='<div class="an-alert"><i>'+(x.sev==='high'?'⚠':'◆')+'</i><div><b>'+esc(x.t)+'</b><p>'+esc(x.d)+'</p></div></div>' });
+    h+='</div>';
+    return h;
+  }
+
+  function csv(){
+    var lines=[['platform','entity','metric','value','period_days','generated_at']];
+    var now=new Date().toISOString();
+    (state.D.chs||[]).forEach(function(c){
+      lines.push(['youtube',c.title,'subscribers',c.subs,state.period,now]);
+      lines.push(['youtube',c.title,'views_total',c.views,state.period,now]);
+      lines.push(['youtube',c.title,'videos',c.videos,state.period,now]);
+    });
+    var fb=state.D.fbStatus||{}, fbs=state.D.fbStats||{};
+    if(fb.connected){ lines.push(['facebook',fb.pageName||fb.pageId,'followers',fbs.followers,state.period,now]); lines.push(['facebook',fb.pageName||fb.pageId,'page_views',fbs.views,state.period,now]); }
+    else lines.push(['facebook','—','connection','not_connected',state.period,now]);
+    lines.push(['tiktok','@mouhsalah95','followers','not_available',state.period,now]);
+    lines.push(['tiktok','@enggrz','followers','not_available',state.period,now]);
+    var blob=new Blob([lines.map(function(r){return r.join(',')}).join('\n')],{type:'text/csv;charset=utf-8'});
+    var url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url; a.download='mou-analytics-'+state.period+'d-'+day(new Date().toISOString())+'.csv'; a.click(); URL.revokeObjectURL(url);
+  }
+
+  function reportsTab(){
+    var h='<div class="an-block"><h4>تقرير الفترة ('+state.period+' يوم)</h4>';
+    h+='<p class="an-empty">التقرير بيتنزّل CSV بكل الأرقام المتاحة، وكل صف فيه اسم المنصة والكيان والمقياس.</p>';
+    h+='<div style="margin:10px 0"><button class="an-btn" id="anCsv">تنزيل CSV</button></div>';
+    h+='<table class="an-table"><thead><tr><th>المصدر</th><th>الرقم</th></tr></thead><tbody>';
+    (state.D.chs||[]).forEach(function(c){
+      h+='<tr><td>يوتيوب · '+esc(c.title)+'</td><td>'+num(c.subs)+' مشترك · '+num(c.views)+' مشاهدة</td></tr>';
+    });
+    var fb=state.D.fbStatus||{}, fbs=state.D.fbStats||{};
+    h+='<tr><td>فيسبوك</td><td>'+(fb.connected?(num(fbs.followers)+' متابع · '+num(fbs.views)+' مشاهدة صفحة'):'غير مربوط')+'</td></tr>';
+    h+='<tr><td>تيك توك</td><td>غير متاح — مفيش API</td></tr>';
+    h+='</tbody></table></div>';
+    return h;
+  }
+
+
+  function fillHero(){ if(!document.querySelector('.hero-panel')) return;
+    var d=state.D||{};
+    var yt=(d.chs||[]).filter(function(c){return c.id==='UCI3x0OaMS6ldInVmii7Uqag'})[0];
+    var vids=(d.vids||[]).filter(function(v){return v.channelId==='UCI3x0OaMS6ldInVmii7Uqag'&&(v.publishedAt||'')>=sinceDays(state.period)});
+    var ytv=vids.reduce(function(a,v){return a+(Number(v.views)||0)},0);
+    var fb=d.fbStatus||{}, fbs=d.fbStats||{};
+    function set(id,val){ var el=document.getElementById(id); if(el) el.innerHTML=val; }
+    var yt2=(d.chs||[]).filter(function(c){return c.id==='UCtSdIZh4bWckBBs4FK0V63A'})[0];
+    set('k-yt-subs', yt?num(yt.subs):'غير مربوط');
+    set('k-yt2-subs', yt2?num(yt2.subs):'غير مربوط');
+    set('k-yt-views', vids.length?num(ytv):'غير متاح');
+    set('k-fb-views', fb.connected?num(fbs.views):'غير مربوط');
+    var al=0;
+    (d.jobs||[]).forEach(function(j){ if(j.status==='failed') al++; if(j.facebook&&j.facebook.ok===false) al++; });
+    if(!fb.connected) al++;
+    set('k-alerts', num(al));
+    var ccEl=document.getElementById('scCount'); if(ccEl) ccEl.className='sc-count'+(al?' hot':'');
+    var st=document.getElementById('scStatus');
+    if(st){ var ok=!!yt&&!!fb.connected; st.className='sc-badge2 '+(ok?'':'bad'); st.innerHTML='<i></i><span><b>'+(ok?'متصل الآن':'غير مربوط')+'</b><small>'+(ok?'Online':'Offline')+'</small></span>'; }
+    var at=document.getElementById('scAlertTitle'), as=document.getElementById('scAlertSub');
+    if(at) at.textContent = al? (al+' تنبيه محتاج مراجعة') : 'مفيش تنبيهات دلوقتي';
+    if(as) as.textContent = al? 'من حالة النشر والربط — اضغط للتفاصيل' : 'بيتم الفحص من حالة النشر والربط';
+  }
+
+  function bestTimes(){
+    var out='';
+    YT_CH.forEach(function(c){
+      var vids=(state.D.vids||[]).filter(function(v){return v.channelId===c.id&&v.publishedAt});
+      var buckets={};
+      vids.forEach(function(v){
+        var h; try{ h=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',hour12:false}).format(new Date(v.publishedAt)) }catch(e){ return }
+        var eng=(Number(v.likes)||0)+(Number(v.comments)||0);
+        var rate=(Number(v.views)||0)?(eng/(Number(v.views))*100):null;
+        (buckets[h]=buckets[h]||[]).push({views:Number(v.views)||0,rate:rate});
+      });
+      var rows=Object.keys(buckets).map(function(h){
+        var arr=buckets[h];
+        var vr=arr.filter(function(x){return x.rate!=null});
+        var avgRate=vr.length?vr.reduce(function(a,x){return a+x.rate},0)/vr.length:null;
+        var avgViews=arr.reduce(function(a,x){return a+x.views},0)/arr.length;
+        return {h:h,n:arr.length,avgViews:avgViews,avgRate:avgRate};
+      }).sort(function(a,b){return (b.avgViews-a.avgViews)||((b.avgRate||0)-(a.avgRate||0))});
+      var enough=rows.filter(function(r){return r.n>=3});
+      out+='<div class="an-block"><h4>أفضل أوقات النشر · '+esc(c.label)+'</h4>';
+      if(!rows.length){
+        out+='<p class="an-empty">مفيش بيانات فيديوهات متاحة للقناة دي دلوقتي — «غير متاح».</p>';
+      } else if(!enough.length){
+        out+='<p class="an-empty">عينة غير كافية — محتاج 3 فيديوهات على الأقل في نفس الساعة عشان أطلع توصية.</p>';
+        out+='<p class="an-empty">المتاح حاليًا: '+rows.map(function(r){return L(r.h)+':00 ('+r.n+')'}).join(' · ')+'</p>';
+      } else {
+        out+='<div class="an-kpis">';
+        enough.slice(0,3).forEach(function(r,i){
+          out+=kpi((i===0?'الأفضل ':i===1?'التاني ':i===2?'التالت ':(i+1)+' ')+L(r.h+':00'), num(Math.round(r.avgViews))+' مشاهدة', 'متوسط '+L(r.n)+' '+pl(r.n)+' · تفاعل '+(r.avgRate==null?'غير متاح':num(Math.round(r.avgRate*10)/10)+'%'));
+        });
+        out+='</div>';
+        out+='<p class="an-empty">التوصية محسوبة من فيديوهات القناة المنشورة فعلًا: ساعة النشر بتوقيت القاهرة، والترتيب بمتوسط المشاهدات، والتفاعل معروض جنبه.</p>';
+      }
+      out+='</div>';
+    });
+    return out;
+  }
+
+  function buildReport(kind){
+    var d=state.D||{}, now=new Date();
+    var days = kind==='daily'?1:7;
+    var since = sinceDays(days);
+    var lines=[];
+    lines.push('تقرير '+(kind==='daily'?'يومي':'أسبوعي')+' — '+now.toISOString().slice(0,16).replace('T',' ')+' UTC');
+    YT_CH.forEach(function(c){
+      var ch=(d.chs||[]).filter(function(x){return x.id===c.id})[0]||{};
+      var jobs=(d.jobs||[]).filter(function(j){return j.channelId===c.id&&j.when>=since});
+      var pub=jobs.filter(function(j){return j.status==='published'});
+      var fail=jobs.filter(function(j){return j.status==='failed'});
+      var vids=(d.vids||[]).filter(function(v){return v.channelId===c.id&&(v.publishedAt||'')>=since});
+      var views=vids.reduce(function(a,v){return a+(Number(v.views)||0)},0);
+      lines.push('يوتيوب · '+c.label+' · مشتركين '+(ch.subs!=null?ch.subs:'غير متاح')+' · منشور '+pub.length+' · فشل '+fail.length+' · مشاهدات الفترة '+views);
+    });
+    var fb=d.fbStatus||{}, fbs=d.fbStats||{};
+    lines.push('فيسبوك · '+(fb.connected?('متابعين '+(fbs.followers!=null?fbs.followers:'غير متاح')+' · مشاهدات صفحة '+(fbs.views!=null?fbs.views:'غير متاح')):'غير مربوط'));
+    var tt=(d.tt||[]).filter(function(x){return x&&x.platform==='tiktok'});
+    lines.push('تيك توك · متابعين ومشاهدات غير متاح (مفيش API) · منشور '+tt.filter(function(x){return x.status==='published'}).length+' · مستني '+tt.filter(function(x){return x.status==='requested'}).length);
+    return lines.join('\n');
+  }
+
+  function loadSaved(){ try{ return JSON.parse(localStorage.getItem('an_reports')||'[]') }catch(e){ return [] } }
+  function saveReport(kind){
+    var items=loadSaved();
+    items.unshift({kind:kind, at:new Date().toISOString(), text:buildReport(kind)});
+    items=items.slice(0,20);
+    try{ localStorage.setItem('an_reports',JSON.stringify(items)) }catch(e){}
+    return items[0];
+  }
+  function csvFromReport(text,name){
+    var blob=new Blob(['\ufeff'+text.replace(/\n/g,',\n')],{type:'text/csv;charset=utf-8'});
+    var url=URL.createObjectURL(blob),a=document.createElement('a'); a.href=url; a.download=name; a.click(); URL.revokeObjectURL(url);
+  }
+  function pdfFromReport(text){
+    var w=window.open('','_blank');
+    if(!w){ return false }
+    w.document.write('<html dir="rtl"><head><meta charset="utf-8"><title>تقرير</title><style>body{font-family:Cairo,system-ui;padding:24px;line-height:2;white-space:pre-wrap}</style></head><body>'+esc(text)+'</body></html>');
+    w.document.close(); setTimeout(function(){ try{ w.print() }catch(e){} },400);
+    return true;
+  }
+
+  function reportsTab(){
+    var saved=loadSaved();
+    var h='<div class="an-block"><h4>تقارير تلقائية</h4>';
+    h+='<p class="an-empty">تقرير يومي (آخر ٢٤ ساعة) وأسبوعي، بيتحفظ جوه المركز، ويتنزّل بصيغة <b class="bdi">CSV</b> أو <b class="bdi">PDF</b></p>';
+    h+='<div class="an-actions-row"><button class="an-btn" data-rep="daily">تقرير يومي</button><button class="an-btn" data-rep="weekly">تقرير أسبوعي</button><button class="an-btn" id="anCsv">CSV للفترة</button></div>';
+    h+='<div id="repOut" style="margin-top:10px"></div>';
+    h+='<h4 style="margin-top:14px">التقارير المحفوظة ('+saved.length+')</h4>';
+    if(!saved.length) h+='<p class="an-empty">مفيش تقارير محفوظة لسه.</p>';
+    saved.forEach(function(r,i){
+      h+='<div class="an-alert"><i>▤</i><div style="flex:1;min-width:0"><b>'+esc(r.kind==='daily'?'تقرير يومي':'تقرير أسبوعي')+' · <b class="bdi">'+esc(r.at.slice(0,16).replace('T',' '))+'</b></b><pre class="rep-pre" id="rep-'+i+'" hidden>'+esc(r.text)+'</pre><div class="an-actions-row" style="margin-top:6px"><button class="an-btn" data-show="'+i+'">عرض</button><button class="an-btn" data-csv="'+i+'">CSV</button><button class="an-btn" data-pdf="'+i+'">PDF</button></div></div></div>';
+    });
+    h+='</div>';
+    return h;
+  }
+
+  function wireReports(){
+    var saved=loadSaved();
+    [].forEach.call(document.querySelectorAll('[data-rep]'),function(b){
+      b.onclick=function(){
+        var r=saveReport(b.getAttribute('data-rep'));
+        var out=document.getElementById('repOut');
+        if(out) out.innerHTML='<div class="an-block"><h4>اتعمل وحفظ</h4><pre class="rep-pre">'+esc(r.text)+'</pre><div class="an-actions-row"><button class="an-btn" id="repCsvNow">CSV</button><button class="an-btn" id="repPdfNow">PDF</button></div></div>';
+        var c=document.getElementById('repCsvNow'), pf=document.getElementById('repPdfNow');
+        if(c) c.onclick=function(){ csvFromReport(r.text,'report-'+r.kind+'-'+r.at.slice(0,10)+'.csv') };
+        if(pf) pf.onclick=function(){ if(!pdfFromReport(r.text)) alert('المتصفح منع نافذة الطباعة') };
+        render();
+      };
+    });
+    [].forEach.call(document.querySelectorAll('[data-show]'),function(b){
+      b.onclick=function(){ var pre=document.getElementById('rep-'+b.getAttribute('data-show')); if(pre) pre.hidden=!pre.hidden };
+    });
+    [].forEach.call(document.querySelectorAll('[data-csv]'),function(b){
+      b.onclick=function(){ var r=saved[Number(b.getAttribute('data-csv'))]; if(r) csvFromReport(r.text,'report-'+r.kind+'-'+r.at.slice(0,10)+'.csv') };
+    });
+    [].forEach.call(document.querySelectorAll('[data-pdf]'),function(b){
+      b.onclick=function(){ var r=saved[Number(b.getAttribute('data-pdf'))]; if(r&&!pdfFromReport(r.text)) alert('المتصفح منع نافذة الطباعة') };
+    });
+  }
+
+  function assistantAnswer(q){
+    var d=state.D||{}, s=String(q||'').toLowerCase();
+    var vids=(d.vids||[]).slice().sort(function(a,b){return (Number(b.views)||0)-(Number(a.views)||0)});
+    if(/أعلى|اعلى|أفضل فيديو|اكتر فيديو/.test(s)){
+      if(!vids.length) return 'مش عندي بيانات عن ده.';
+      var v=vids[0];
+      return 'أعلى فيديو بالمشاهدات: «'+v.title+'» — '+L(v.views)+' مشاهدة · '+L(v.likes)+' لايك · '+L(v.comments)+' تعليق (يوتيوب · '+(v.channelTitle||v.channelId)+').';
+    }
+    if(/نزل|هبط|قل|انخفض/.test(s)){
+      var yt=(d.subs||[]).filter(function(h){return h.ch==='UCI3x0OaMS6ldInVmii7Uqag'}).sort(function(a,b){return a.d<b.d?-1:1});
+      if(yt.length<2) return 'مش عندي بيانات عن ده.';
+      var a1=yt[yt.length-2],a2=yt[yt.length-1];
+      var dv=Number(a2.views)-Number(a1.views), ds=Number(a2.subs)-Number(a1.subs);
+      return 'آخر قراءتين ليوتيوب (محمد صلاح): مشاهدات '+numS(dv)+' ('+L(a1.d+' → '+a2.d)+') · مشتركين '+numS(ds)+'.';
+    }
+    if(/وقت|ساعة|امتى|إمتى/.test(s)){
+      return 'أفضل الأوقات محسوبة من فيديوهاتنا المنشورة في تاب «أفضل الأوقات» — لو العينة أقل من ٣ فيديوهات في الساعة مكتوب «عينة غير كافية».';
+    }
+    if(/تنبيه|مشكلة|فشل/.test(s)){
+      var fails=(d.jobs||[]).filter(function(j){return j.status==='failed'}).length;
+      var fbf=(d.jobs||[]).filter(function(j){return j.facebook&&j.facebook.ok===false}).length;
+      return 'تنبيهات: فشل يوتيوب '+fails+' · فشل فيسبوك '+fbf+' · فيسبوك '+((d.fbStatus||{}).connected?'مربوط':'غير مربوط')+'.';
+    }
+    if(/ربط|مربوط|ناقص/.test(s)){
+      var fb=(d.fbStatus||{}).connected;
+      return 'الربط: يوتيوب مربوط ('+(d.chs||[]).length+' قناة) · فيسبوك '+(fb?'مربوط':'غير مربوط')+' · تيك توك جلسة متصفح بس (مفيش API).';
+    }
+    if(/مقارنة|قارن/.test(s)){
+      return 'المقارنة متاحة بالمتاح فقط في تاب «مقارنة». مفيش أي مجموع بين منصتين، واللي مش متاح مكتوب «غير متاح».';
+    }
+    return 'مش عندي بيانات عن ده.';
+  }
+
+  function assistantTab(){
+    return '<div class="an-block"><h4>المساعد — من أرقامنا الحقيقية</h4>'
+      +'<p class="an-empty">اسأل عن: أعلى فيديو · إيه اللي نزل مشاهداته · أفضل وقت · التنبيهات · إيه ناقص ربطه · مقارنة.</p>'
+      +'<div class="an-actions-row"><input id="asQ" class="an-input" placeholder="اكتب سؤالك…"><button class="an-btn" id="asGo">اسأل</button></div>'
+      +'<div id="asOut" style="margin-top:10px"></div></div>';
+  }
+  function wireAssistant(){
+    var b=document.getElementById('asGo'); if(!b) return;
+    b.onclick=function(){
+      var q=document.getElementById('asQ').value;
+      var out=document.getElementById('asOut');
+      out.innerHTML='<div class="an-block"><p>'+esc(assistantAnswer(q))+'</p></div>';
+    };
+  }
+  var ICO={v:'◉',e:'♥',r:'▣',p:'➤'};
+  function mcard(cls,ico,val,label,note){
+    return '<article class="metric '+cls+'"><div class="metric-icon">'+ico+'</div>'
+      +'<div class="metric-value'+(/^[\d,]+$/.test(String(val==null||val===''?'':val))?'':' txt')+'">'+(val==null||val===''?'غير متاح':val)+'</div>'
+      +'<div class="metric-label">'+label+'</div>'
+      +(note?'<small>'+note+'</small>':'')+'<div class="sparkline"></div></article>';
+  }
+  function panelHTML(title, metricsHTML, chart){
+    return '<section class="analytics-panel"><div class="panel-title"><span class="mini-bars">▮▮▮</span><h2>'+title+'</h2></div>'
+      +'<div class="metrics-grid">'+metricsHTML+'</div>'+(chart||'')+'</section>';
+  }
+  function chartBlock(series, sub){
+    if(!series||series.length<2){
+      return '<div class="chart-area"><div class="chart-head"><div><h3>أداء المنصة</h3><p>مفيش سلسلة زمنية متاحة للمنصة دي</p></div><span class="live-tag muted">● غير متاح</span></div>'
+        +'<p class="chart-empty">مش بنرسم رسم من غير بيانات — الأرقام اللي فوق هي المتاحة فعلًا.</p></div>';
+    }
+    var arr=series.slice(-12), mx=Math.max.apply(null,arr)||1;
+    var bars=arr.map(function(v){ return '<i style="height:'+Math.max(6,Math.round((Number(v)||0)/mx*100))+'%"></i>' }).join('');
+    return '<div class="chart-area"><div class="chart-head"><div><h3>أداء المنصة</h3><p>'+esc(sub)+'</p></div><span class="live-tag">● من الـAPI</span></div>'
+      +'<div class="chart-bars">'+bars+'</div><div class="chart-axis"><span>الأقدم</span><span>الأحدث</span></div></div>';
+  }
+  function connBlock(connected, rows){
+    var h='<section class="connection-panel"><div class="connection-head"><h3>حالة الربط</h3>'
+      +(connected?'<span class="connected"><i></i> مربوط</span>':'<span class="connected bad"><i></i> غير مربوط</span>')+'</div>';
+    rows.forEach(function(r){ h+='<div class="detail-row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>' });
+    return h+'</section>';
+  }
+  function ytBuild(){
+    var h='';
+    YT_CH.forEach(function(c){
+      var ch=(state.D.chs||[]).filter(function(x){return x.id===c.id})[0];
+      var vids=(state.D.vids||[]).filter(function(v){return v.channelId===c.id&&(v.publishedAt||'')>=sinceDays(state.period)})
+        .slice().sort(function(a,b){return (a.publishedAt||'')<(b.publishedAt||'')?-1:1});
+      var views=vids.reduce(function(a,v){return a+(Number(v.views)||0)},0);
+      var eng=vids.reduce(function(a,v){return a+(Number(v.likes)||0)+(Number(v.comments)||0)},0);
+      var m=mcard('blue',ICO.v, ch?num(ch.subs):null,'مشتركين القناة')
+        +mcard('green',ICO.e, vids.length?num(views):null,'مشاهدات الفترة', vids.length?('من '+num(vids.length)+' فيديو'):'مفيش فيديوهات في الفترة')
+        +mcard('purple',ICO.r, vids.length?num(eng):null,'تفاعل الفترة','لايكات + تعليقات')
+        +mcard('orange',ICO.p, ch?num(ch.videos):null,'فيديوهات القناة');
+      h+=panelHTML('يوتيوب: '+esc(c.label)+(ch?' · '+L(ch.handle):' · غير مربوط'), m, chartBlock(vids.map(function(v){return Number(v.views)||0}),'مشاهدات آخر فيديوهات القناة في الفترة'));
+      h+=connBlock(!!ch, [['حالة الربط', ch?'مربوط':'غير مربوط'],['عدد مشتركين القناة', ch?num(ch.subs):'غير متاح'],['إجمالي مشاهدات القناة', ch?num(ch.views):'غير متاح'],['مشاهدات الفترة', vids.length?num(views):'غير متاح']]);
+    });
+    return h;
+  }
+  function fbBuild(){
+    var st=state.D.fbStatus||{}, stats=state.D.fbStats||{}, pg=state.D.fbPage||{};
+    var jobs=(state.D.jobs||[]).filter(function(j){return j.facebook});
+    var ok=jobs.filter(function(j){return j.facebook.ok&&j.when>=sinceDays(state.period)});
+    var bad=jobs.filter(function(j){return j.facebook.ok===false});
+    var m=mcard('blue',ICO.v, st.connected?num(stats.views):null,'مشاهدات الصفحة')
+      +mcard('green',ICO.e, null,'تفاعلات الصفحة','محتاج صلاحية read_insights')
+      +mcard('purple',ICO.r, null,'الوصول','محتاج صلاحية insights أوسع')
+      +mcard('orange',ICO.p, num(ok.length),'ريلز منشورة (مرايا)','خلال '+state.period+' يوم');
+    var h=panelHTML('فيسبوك: '+(st.connected?esc(st.pageName||pg.name||'صفحة'):'غير مربوط'), m, chartBlock(null));
+    h+=connBlock(!!st.connected, [
+      ['حالة الربط', st.connected?'مربوط':'غير مربوط'],
+      ['معرّف الصفحة', st.pageId?L(st.pageId):'غير متاح'],
+      ['آخر خطأ نشر', bad.length?esc(bad[bad.length-1].facebook.reason||'سبب غير مسجل'):'مفيش'],
+      ['متابعين الصفحة', st.connected?num(stats.followers):'غير متاح'],
+      ['الأبارت', pg.about?esc(String(pg.about).split('\n').join(' ')):'غير متاح']
+    ]);
+    return h;
+  }
+  function ttBuild(){
+    var h='';
+    [{acc:'@mouhsalah95',label:'محمد صلاح'},{acc:'@enggrz',label:'عندك مشكلة؟'}].forEach(function(a){
+      var items=(state.D.tt||[]).filter(function(x){return x&&x.platform==='tiktok'&&x.account===a.acc});
+      var pub=items.filter(function(x){return x.status==='published'&&(x.createdAt||'')>=sinceDays(state.period)});
+      var q=items.filter(function(x){return x.status==='requested'});
+      var m=mcard('blue',ICO.v,null,'مشاهدات الفيديو','مفيش API رسمي لتيك توك')
+        +mcard('green',ICO.e,null,'الإعجابات','مفيش API رسمي')
+        +mcard('purple',ICO.r,null,'متابعين الحساب','مفيش API رسمي')
+        +mcard('orange',ICO.p,num(pub.length),'فيديوهات منشورة',num(q.length)+' في الطابور');
+      h+=panelHTML('تيك توك: '+esc(a.label)+' · '+L(a.acc), m, chartBlock(null));
+      h+=connBlock(false,[['حالة الربط','غير مربوط'],['الحساب',L(a.acc)],['منشور من الوركر',num(pub.length)],['في الطابور',num(q.length)],['السبب','مفيش API رسمي لتيك توك']]);
+    });
+    return h;
+  }
+  function cmpBuild(){
+    var st=state.D.fbStatus||{}, stats=state.D.fbStats||{};
+    var rows=[];
+    YT_CH.forEach(function(c){
+      var ch=(state.D.chs||[]).filter(function(x){return x.id===c.id})[0];
+      var vids=(state.D.vids||[]).filter(function(v){return v.channelId===c.id&&(v.publishedAt||'')>=sinceDays(state.period)});
+      var views=vids.reduce(function(a,v){return a+(Number(v.views)||0)},0);
+      rows.push(['يوتيوب · '+esc(c.label),'مشتركين', ch?num(ch.subs):'غير متاح']);
+      rows.push(['يوتيوب · '+esc(c.label),'مشاهدات الفترة', vids.length?num(views):'غير متاح']);
+    });
+    rows.push(['فيسبوك · الصفحة','متابعين', st.connected?num(stats.followers):'غير متاح']);
+    rows.push(['فيسبوك · الصفحة','مشاهدات الصفحة', st.connected?num(stats.views):'غير متاح']);
+    rows.push(['تيك توك · @mouhsalah95','متابعين','غير متاح']);
+    rows.push(['تيك توك · @enggrz','متابعين','غير متاح']);
+    var h='<section class="analytics-panel"><div class="panel-title"><span class="mini-bars">▮▮▮</span><h2>مقارنة المنصات</h2></div>';
+    h+='<div class="cmp-head"><span>المنصة</span><span>المقياس</span><span>القيمة</span></div>';
+    rows.forEach(function(r){ h+='<div class="cmp-row"><span>'+r[0]+'</span><span>'+r[1]+'</span><b>'+r[2]+'</b></div>' });
+    h+='<p class="chart-empty">مفيش أي مجموع بين منصتين — كل رقم جنبه اسم منصته، واللي مش متاح مكتوب «غير متاح».</p></section>';
+    return h;
+  }
+  function alertsBuild(){
+    var a=[];
+    (state.D.jobs||[]).forEach(function(j){
+      if(j.status==='failed') a.push({sev:'high',t:'فشل نشر على يوتيوب',d:(j.title||'')+' — '+(j.error||'سبب غير مسجل')});
+      if(j.facebook&&j.facebook.ok===false) a.push({sev:'high',t:'فشل نشر على فيسبوك',d:(j.title||'')+' — '+(j.facebook.reason||'سبب غير مسجل')});
+    });
+    (state.D.chs||[]).forEach(function(c){
+      var hist=(state.D.subs||[]).filter(function(h){return h.ch===c.id}).sort(function(x,y){return x.d<y.d?-1:1});
+      if(hist.length>=2){ var a1=hist[hist.length-2], a2=hist[hist.length-1], d=Number(a2.subs)-Number(a1.subs);
+        if(Math.abs(d)>=5) a.push({sev:'med',t:'تغيّر مشتركين على يوتيوب',d:c.title+' — '+(d>0?'+':'')+d+' من '+a1.d+' إلى '+a2.d}); }
+    });
+    if(!(state.D.fbStatus||{}).connected) a.push({sev:'high',t:'فيسبوك غير مربوط',d:'الصفحة مش مربوطة بالسيرفر'});
+    var q=(state.D.alerts||[]).length; if(q) a.push({sev:'med',t:'تنبيهات في الطابور',d:q+' تنبيه مستني مراجعة'});
+    var h='<section class="analytics-panel"><div class="panel-title"><span class="mini-bars">▮▮▮</span><h2>تنبيهات ('+a.length+')</h2></div>';
+    if(!a.length) h+='<p class="chart-empty">مفيش تنبيهات دلوقتي — كل حاجة شغالة.</p>';
+    a.forEach(function(x){ h+='<div class="alert-item '+(x.sev==='high'?'hot':'')+'"><i>'+(x.sev==='high'?'⚠':'◆')+'</i><div><b>'+esc(x.t)+'</b><small>'+esc(x.d)+'</small></div></div>' });
+    return h+'</section>';
+  }
+  function reportsBuild(){
+    var saved=loadSaved();
+    var h='<section class="analytics-panel"><div class="panel-title"><span class="mini-bars">▮▮▮</span><h2>تقارير تلقائية</h2></div>';
+    h+='<p class="chart-empty">تقرير يومي (آخر 24 ساعة) وأسبوعي، بيتحفظ جوه المركز، وينزل CSV أو PDF.</p>';
+    h+='<div class="tools" style="justify-content:flex-start;margin:10px 0"><button class="tool-btn" data-rep="daily">تقرير يومي</button><button class="tool-btn" data-rep="weekly">تقرير أسبوعي</button><button class="tool-btn" id="anCsv">CSV للفترة</button></div>';
+    h+='<div id="repOut"></div>';
+    h+='<div class="connection-head" style="margin-top:14px"><h3>التقارير المحفوظة ('+saved.length+')</h3></div>';
+    if(!saved.length) h+='<p class="chart-empty">مفيش تقارير محفوظة لسه.</p>';
+    saved.forEach(function(r,i){
+      h+='<div class="alert-item"><i>▤</i><div style="flex:1;min-width:0"><b>'+esc(r.kind==='daily'?'تقرير يومي':'تقرير أسبوعي')+' · <b class="bdi">'+esc(r.at.slice(0,16).replace('T',' '))+'</b></b>'
+        +'<pre class="rep-pre" id="rep-'+i+'" hidden>'+esc(r.text)+'</pre>'
+        +'<div class="tools" style="justify-content:flex-start;margin:6px 0 0"><button class="tool-btn" data-show="'+i+'">عرض</button><button class="tool-btn" data-csv="'+i+'">CSV</button><button class="tool-btn" data-pdf="'+i+'">PDF</button></div></div></div>';
+    });
+    return h+'</section>';
+  }
+  function bestBuild(){
+    var h='';
+    YT_CH.forEach(function(c){
+      var vids=(state.D.vids||[]).filter(function(v){return v.channelId===c.id&&v.publishedAt});
+      var buckets={};
+      vids.forEach(function(v){
+        var hh; try{ hh=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',hour12:false}).format(new Date(v.publishedAt)) }catch(e){ return }
+        var eng=(Number(v.likes)||0)+(Number(v.comments)||0);
+        var rate=(Number(v.views)||0)?(eng/(Number(v.views))*100):null;
+        (buckets[hh]=buckets[hh]||[]).push({views:Number(v.views)||0,rate:rate});
+      });
+      var rows=Object.keys(buckets).map(function(hh){
+        var arr=buckets[hh], vr=arr.filter(function(x){return x.rate!=null});
+        return {h:hh,n:arr.length,avgViews:arr.reduce(function(a,x){return a+x.views},0)/arr.length,
+          avgRate:vr.length?vr.reduce(function(a,x){return a+x.rate},0)/vr.length:null};
+      }).sort(function(a,b){return (b.avgViews-a.avgViews)||((b.avgRate||0)-(a.avgRate||0))});
+      var enough=rows.filter(function(r){return r.n>=3});
+      h+='<section class="analytics-panel"><div class="panel-title"><span class="mini-bars">▮▮▮</span><h2>أفضل أوقات النشر · '+esc(c.label)+'</h2></div>';
+      if(!rows.length){ h+='<p class="chart-empty">مفيش بيانات فيديوهات متاحة للقناة دي دلوقتي — «غير متاح».</p>'; }
+      else if(!enough.length){
+        h+='<p class="chart-empty">عينة غير كافية — محتاج 3 فيديوهات على الأقل في نفس الساعة عشان أطلع توصية.</p>';
+        h+='<p class="chart-empty">المتاح حاليًا: '+rows.map(function(r){return L(r.h+':00')+' ('+L(r.n)+')'}).join(' · ')+'</p>';
+      } else {
+        var cls=['blue','green','purple'], nm=['الأفضل','التاني','التالت'];
+        h+='<div class="metrics-grid">';
+        enough.slice(0,3).forEach(function(r,i){
+          h+=mcard(cls[i],'◷', num(Math.round(r.avgViews)), nm[i]+' · '+L(r.h+':00'), 'متوسط '+L(r.n)+' '+pl(r.n)+' · تفاعل '+(r.avgRate==null?'غير متاح':num(Math.round(r.avgRate*10)/10)+'%'));
+        });
+        h+='</div><p class="chart-empty">الترتيب بمتوسط المشاهدات، والتفاعل معروض جنبه.</p>';
+      }
+      h+='</section>';
+    });
+    return h;
+  }
+  function assistantBuild(){
+    return '<section class="analytics-panel"><div class="panel-title"><span class="mini-bars">▮▮▮</span><h2>المساعد — من أرقامنا الحقيقية</h2></div>'
+      +'<p class="chart-empty">اسأل عن: أعلى فيديو · إيه اللي نزل مشاهداته · أفضل وقت · التنبيهات · إيه ناقص ربطه · مقارنة.</p>'
+      +'<div class="assist-row"><input id="asQ" class="assist-input" placeholder="اكتب سؤالك…"><button class="tool-btn" id="asGo">اسأل</button></div>'
+      +'<div id="asOut" style="margin-top:10px"></div></section>';
+  }
+  function buildTab(){
+    var out='';
+    out+=ytBuild(); out+=fbBuild(); out+=ttBuild(); out+=cmpBuild();
+    out+=alertsBuild(); out+=reportsBuild(); out+=bestBuild(); out+=assistantBuild();
+    return out;
+  }
+  function render(){
+    var root=document.getElementById('panels');
+    if(!root) return;
+    if(!state.D){ root.innerHTML='<section class="analytics-panel"><p class="chart-empty">بيتم تحميل الأرقام…</p></section>'; return; }
+    var h='';
+    if(state.fails&&state.fails.length) h+='<section class="analytics-panel" style="border-color:#8a6a1f"><p class="chart-empty">مش قادر أقرأ كل البيانات دلوقتي — فشل: '+esc(state.fails.join(' · '))+' · جرّب تحديث الصفحة.</p></section>';
+    root.innerHTML=h+buildTab();
+    var csvBtn=document.getElementById('anCsv'); if(csvBtn) csvBtn.onclick=csv;
+    wireReports(); wireAssistant();
+    var n=document.getElementById('updateTime');
+    if(n) n.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
+    var p2=document.getElementById('periodLbl'); if(p2) p2.textContent=String(state.period);
+  }
+
+  function loadOnce(){
+    var fails=[];
+    return fetch(W+'/api/session',{credentials:'include',cache:'no-store'}).then(function(r){return r.json()}).then(function(s){
+      var t=(s&&s.token)||'', H={'x-mou-tv-session':t};
+      function g(p){return fetch(W+p,{credentials:'include',headers:H,cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(p+' '+r.status); return r.json() }).catch(function(){ fails.push(p); return {} })}
+      return Promise.all([g('/api/channels'),g('/api/schedule'),g('/api/mine'),g('/api/subs'),g('/api/fb/status'),g('/api/fb/stats'),g('/api/tt'),g('/api/alerts/queue'),g('/api/fb/page-info')]);
+    }).then(function(a){
+      state.D={chs:(a[0]&&a[0].channels)||[],jobs:(a[1]&&a[1].jobs)||[],vids:(a[2]&&a[2].items)||[],subs:(a[3]&&a[3].log)||[],fbStatus:a[4]||{},fbStats:a[5]||{},tt:(a[6]&&a[6].items)||[],alerts:(a[7]&&a[7].alerts)||[],fbPage:a[8]||{}};
+      state.fails=fails.slice();
+      state.gotAt=new Date();
+    });
+  }
+  function boot(){
+    loadOnce().then(function(){
+      if(state.fails&&state.fails.length) return new Promise(function(r){setTimeout(r,2500)}).then(loadOnce);
+    }).then(function(){ fillHero(); render(); })
+    .catch(function(e){ document.getElementById('anRoot').innerHTML='<div class="an-block">مش قادر أقرأ البيانات: '+esc(e&&e.message||e)+'</div>' });
+  }
+
+  function setTab(t){
+    state.tab=t;
+    [].forEach.call(document.querySelectorAll('[data-t]'),function(x){ x.classList.toggle('active', x.getAttribute('data-t')===t) });
+    render();
+    var p=document.getElementById('panels'); if(p&&p.scrollIntoView) p.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-t]'); if(!b) return;
+    e.preventDefault(); setTab(b.getAttribute('data-t'));
+  });
+  document.getElementById('period').addEventListener('change',function(e){ state.period=Number(e.target.value); render(); });
+  document.getElementById('bellBtn').addEventListener('click',function(){ setTab('alerts') });
+  function syncHashTab(){ var m=(location.hash||'').match(/tab=([a-z]+)/); if(m&&m[1]!==state.tab){ setTab(m[1]) } }
+  window.addEventListener('hashchange',syncHashTab); syncHashTab();
+  render();
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+
+  
+</script>
+<script>
+(function(){
+  var root=document.getElementById("anRoot"); if(!root) return;
+  var hm=document.querySelector(".h-main"); if(hm) hm.insertAdjacentElement("afterend", root);
+  var pill=document.querySelector(".h-tools a[href=\"/social\"]");
+  var back=document.createElement("button"); back.type="button"; back.textContent="← رجوع للرئيسية";
+  back.style.cssText="margin:0 0 14px;padding:9px 16px;border-radius:22px;border:1px solid rgba(255,201,78,.45);background:rgba(255,201,78,.12);color:#ffc94e;font:600 14px Cairo,sans-serif;cursor:pointer";
+  root.insertBefore(back, root.firstChild);
+  function setOpen(on){ root.hidden=!on; if(hm) hm.hidden=on; if(pill) pill.textContent=on?"رجوع للرئيسية":"تحليلات المنصات"; }
+  back.addEventListener("click", function(){ setOpen(false); window.scrollTo(0,0); });
+  if(pill){ pill.setAttribute("href","#"); pill.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); setOpen(root.hidden); }); }
+})();
+</script>
 <section class="wv" id="wv" aria-label="مشاهدة الفيديو"></section>
 
 <section class="lib" id="lib" aria-label="المكتبة والرفع"></section>
