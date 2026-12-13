@@ -91,3 +91,19 @@ input:focus,select:focus,textarea:focus{border-color:rgba(255,201,78,.55)!import
 ::selection{background:rgba(255,201,78,.3);color:#fff}
 ::-webkit-scrollbar-thumb{background:#203d70}
 ::-webkit-scrollbar-thumb:hover{background:#2b4d84}
+
+/* gold fills carry dark ink so text stays readable */
+.h-add,.h-tabs button.on,.vd-btn.go,.pub-btn,.mg-btn,.mt-go,.mt-hero .mt-go,.mt-start .go,.mt-start .new,.mt-next,.mt-savebtn,.mt-rail button.on,.sr-go,.pl-go,.st-btn.pri,.wv-acts .save,.h-bell-ok,.st-chk.on i{color:var(--on-gold)!important}
+.h-add{white-space:nowrap}
+/* dash.html tailwind utilities: blues and grays onto the navy + gold palette */
+.bg-blue-600,.bg-blue-500,.bg-blue-400{background-color:#ffc94e!important;color:#0a1730!important}
+.bg-blue-600\/10,.bg-blue-500\/10{background-color:rgba(255,201,78,.12)!important}
+.text-blue-600,.text-blue-500,.text-blue-400{color:#ffc94e!important}
+.border-blue-600,.border-blue-500,.border-blue-400{border-color:rgba(255,201,78,.45)!important}
+.bg-gray-900{background-color:#06112b!important}
+.bg-gray-800,.bg-gray-700{background-color:#0a1a38!important}
+.border-gray-800,.border-gray-700{border-color:#1c3158!important}
+.text-gray-500{color:#8296ba!important}
+.text-gray-400{color:#9aa9c7!important}
+.text-gray-300{color:#c7d0de!important}
+.text-gray-200{color:#e6ecf8!important}
