@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+<meta charset="utf-8">
+<script src="gate.js" defer></script>
+<script src="assets/hub.js" defer></script>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7c3aed">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="لوحتي">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0f0f">
+<title>الرئيسية · MOU TV</title>
+<link rel="stylesheet" href="assets/hub.css">
+
+<meta name="description" content="Mou TV channel dashboard">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23ff0033'/%3E%3Cpath d='M10 8l6 4-6 4z' fill='white'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="design.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap">
+
+
+
+
+</head>
+<body data-page="index">
+<div id="hSplash" aria-hidden="true"><div class="hsp-in"><svg class="hsp-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hspLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#hspLg)"/><path d="M26 20.5 44 32 26 43.5z" fill="#0b1020"/></svg><div class="hsp-name">MOU TV</div><div class="hsp-sub">لوحة تحكم القنوات</div><div class="hsp-ring"></div><div class="hsp-bar"><i></i></div></div></div>
+<script id="hsp-js">(function(){var el=document.getElementById('hSplash');if(!el)return;var seen=false;try{seen=sessionStorage.getItem('mvSplash')==='1'}catch(e){}if(seen){if(el.parentNode)el.parentNode.removeChild(el);return}try{sessionStorage.setItem('mvSplash','1')}catch(e){}var t0=Date.now(),done=0;if(location.search.indexOf('splash=hold')>=0)return;
+function hide(){if(done)return;done=1;var wait=Math.max(0,420-(Date.now()-t0));setTimeout(function(){el.classList.add('off');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},520)},wait)}
+if(document.readyState==='complete')hide();else window.addEventListener('load',hide);
+document.addEventListener('DOMContentLoaded',function(){setTimeout(hide,320)});
+setTimeout(hide,2500);})();</script>
+
+<div id='tb-defs' aria-hidden='true' style='position:absolute;width:0;height:0;overflow:hidden'><svg width='0' height='0' aria-hidden='true' style='position:absolute'><defs><linearGradient id='tb-blue' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8cc8ff'/><stop offset='1' stop-color='#2a66d8'/></linearGradient><linearGradient id='tb-violet' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#bda6ff'/><stop offset='1' stop-color='#6a34e8'/></linearGradient><linearGradient id='tb-cyan' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8ff2e6'/><stop offset='1' stop-color='#0e9aa8'/></linearGradient><linearGradient id='tb-amber' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#ffd790'/><stop offset='1' stop-color='#ef7d17'/></linearGradient><linearGradient id='tb-slate' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#a8b8d4'/><stop offset='1' stop-color='#4f6386'/></linearGradient><linearGradient id='tb-sheen' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#ffffff' stop-opacity='.55'/><stop offset='1' stop-color='#ffffff' stop-opacity='0'/></linearGradient></defs></svg></div>
+<div id="gate">
+  <form class="gate-card" id="gateForm" autocomplete="on">
+    <svg class="gate-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gateLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#gateLg)"/><path d="M26 20.5 44 32 26 43.5z" fill="#0b1020"/></svg>
+    <div class="gate-brand">MOU TV</div>
+    <h1>لوحة تحكم القنوات</h1>
+    <p class="gate-sub">اكتب كود الدخول عشان تفتح اللوحة.</p>
+    <label class="gate-field"><span>كود الدخول</span>
+      <input id="gatePass" type="password" name="pass" placeholder="••••••" autocomplete="current-password" required>
+    </label>
+    <button type="submit" id="gateGo">دخول</button>
+    <p class="gate-msg" id="gateMsg"></p>
+    <p class="gate-safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>الجلسة بتفضل على الجهاز ده، والكود مش بيتبعت لأي حد.</p>
+  </form>
+</div>
+
+
+<div class="h-shell">
+  <aside class="h-sidebar">
+    <div class="hbrand"><div class="hbrandIcon"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg></div><div><b>Creator Hub</b><small>MULTI-CHANNEL MANAGER</small></div></div>
+    <nav class="h-nav"><button class="navItem" data-view="dashboard" data-pg="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>لوحة المعلومات</span></button><button class="navItem" data-view="accounts" data-pg="accounts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4S18.3 16.4 19.5 20"/></svg><span>الحسابات</span></button><button class="navItem" data-view="library" data-pg="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h7"/></svg><span>مكتبة الميديا</span></button><button class="navItem" data-view="publish" data-pg="publish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 20h16"/></svg><span>النشر</span></button><button class="navItem" data-view="calendar" data-pg="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>التقويم</span></button><button class="navItem" data-view="drafts" data-pg="drafts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M14.5 5.5 18 9 9 18H5.5v-3.5z"/></svg><span>المسودات</span></button><button class="navItem" data-view="analytics" data-pg="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>التحليلات</span></button><button class="navItem" data-view="comments" data-pg="comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-7.5 7.5H8L4 22v-4.6A7.5 7.5 0 0 1 12.5 4.5 7.5 7.5 0 0 1 20 12z"/></svg><span>التعليقات</span></button><button class="navItem" data-view="automation" data-pg="automation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg><span>الأتمتة</span></button><button class="navItem" data-view="monitoring" data-pg="monitoring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>مراقبة السيرفر</span></button><button class="navItem" data-view="team" data-pg="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3.5 19c.9-3 3-4.5 5.5-4.5s4.6 1.5 5.5 4.5"/><path d="M15 15.2c2 .2 3.5 1.5 4.2 3.8"/></svg><span>الفريق والصلاحيات</span></button><button class="navItem" data-view="reports" data-pg="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h4"/></svg><span>التقارير</span></button><button class="navItem" data-view="settings" data-pg="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>الإعدادات</span></button><button class="navItem" data-view="more" data-pg="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>المزيد</span></button></nav>
+    <div class="h-user"><span class="av">م</span><div style="min-width:0"><small>أهلاً بيك،</small><b>مو صلاح</b></div></div>
+    <button class="h-logout" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg> تسجيل الخروج</button>
+  </aside>
+
+  <section class="h-main">
+    <div class="h-top">
+      <div class="h-search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="hSearch" placeholder="بحث في القنوات والمحتوى..."></div>
+      <div class="h-tools">
+        <button class="h-ibtn h-bell-btn" type="button" id="hBell" aria-label="إشعارات"><span class="h-bell-n" id="hBellN">0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg></button>
+        <button class="h-ibtn" type="button" aria-label="الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></button>
+        <span class="h-period" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> آخر 30 يوم</span><button class="h-add" type="button" data-view="report" style="margin-inline-start:auto">تقرير الشهر PDF</button>
+      </div>
+      <div class="h-bell-pop" id="hBellPop" role="dialog" aria-label="التنبيهات">
+        <div class="h-bell-head"><b>التنبيهات</b><span id="hBellAt">—</span><button class="h-bell-x" type="button" id="hBellX" aria-label="إغلاق التنبيهات">×</button></div>
+        <div class="h-bell-list" id="hBellList"><div class="h-bell-empty">جاري الفحص…</div></div>
+        <div class="h-bell-acts"><button type="button" id="hBellReadAll">الكل مقروء</button><button type="button" id="hBellClear">مسح المقروء</button></div>
+        <div class="h-bell-foot">الفحص من الـworker على بيانات يوتيوب الحقيقية · فيديو مرفوض/فشل · قناة ساكتة أكتر من 7 أيام · رقم مشاهدات جديد</div>
+      </div>
+    </div>
+
+
+    <section style="display:block!important" class="h-view" id="hv-home"><div class="h-panel"><div class="h-phead"><div><h3>اللوحة</h3><p class="sub">كل قسم في صفحة لوحده.</p></div></div><div class="h-cards"><a class="h-card" href="/social.html"><span class="h-card-t">مركز التحليلات</span></a><a class="h-card" href="analytics.html"><span class="h-card-t">التحليلات</span></a><a class="h-card" href="library.html"><span class="h-card-t">كل الفيديوهات</span></a><a class="h-card" href="video.html"><span class="h-card-t">صفحة الفيديو</span></a><a class="h-card" href="publish.html"><span class="h-card-t">جدولة النشر</span></a><a class="h-card" href="manage.html"><span class="h-card-t">إدارة الفيديو</span></a><a class="h-card" href="comments.html"><span class="h-card-t">التعليقات</span></a><a class="h-card" href="search.html"><span class="h-card-t">بحث</span></a><a class="h-card" href="channels.html"><span class="h-card-t">القنوات</span></a><a class="h-card" href="report.html"><span class="h-card-t">تقرير شهري</span></a><a class="h-card" href="addvideo.html"><span class="h-card-t">إضافة فيديو</span></a><a class="h-card" href="settings.html"><span class="h-card-t">الإعدادات والفريق</span></a><a class="h-card" href="more.html"><span class="h-card-t">المزيد</span></a></div></div></section><script>var _h=document.getElementById("hv-home");if(_h)_h.style.display="block";</script>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+    
+
+
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+  </section>
+</div>
+<nav class="h-bottom" id="hBottom" aria-label="التنقل السريع"><a href="/dash.html" data-b="home" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg><span>الرئيسية</span></a><a href="/library.html" data-b="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9.5 4.5 2.5L10 14.5z"/></svg><span>المكتبة</span></a><a href="/publish.html" data-b="publish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4 20h16"/></svg><span>النشر</span></a><a href="/social.html" data-b="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>المركز</span></a><a href="/more.html" data-b="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg><span>المزيد</span></a></nav>
+
+<header class="topbar old" aria-hidden="true">
+  <button class="icon-btn" id="menuBtn" aria-label="القائمة">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="logo" href="#/">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5l12 7-12 7z"/></svg></span>
+    <span class="txt">Mou TV</span>
+  </a>
+  <form class="search" id="searchForm">
+    <input id="searchInput" type="search" placeholder="بحث في القنوات والبوستات" autocomplete="off">
+    <button class="go" type="submit" aria-label="بحث">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </button>
+  </form>
+  <span class="grow"></span>
+  <a class="create" href="https://tiktok-numbers.surge.sh/upload" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l4.5-2.6a1 1 0 011.5.9v7.4a1 1 0 01-1.5.9L15 14"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg>
+    Create
+  </a>
+  <div class="me">MS</div>
+</header>
+
+<div class="mobile-search">
+  <form class="search" id="searchFormM">
+    <input id="searchInputM" type="search" placeholder="بحث" autocomplete="off">
+    <button class="go" type="submit" aria-label="بحث">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </button>
+  </form>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="layout">
+  <aside class="side" id="side"></aside>
+  <main class="content">
+    <div class="chips" id="chips"></div>
+    <section id="channels"></section>
+    <section id="postsWrap"></section>
+    <div class="footline" id="foot"></div>
+  </main>
+</div>
+
+
+
+<section class="wv" id="wv" aria-label="مشاهدة الفيديو"></section>
+
+<section class="lib" id="lib" aria-label="المكتبة والرفع"></section>
+
+<nav class="wv-tabs" aria-label="تنقل سريع">
+  <button data-tab="all" class="on" aria-pressed="true" aria-label="الرئيسية — كل الفيديوهات">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>
+  </button>
+  <button data-tab="youtube" aria-pressed="false" aria-label="يوتيوب فقط">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.2 9.6 5 2.4-5 2.4z" fill="currentColor" stroke="none"/></svg>
+  </button>
+  <button data-tab="tiktok" aria-pressed="false" aria-label="تيك توك فقط">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8a5 5 0 0 1-1.2-3.3h-3v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.3a5.9 5.9 0 1 0 4.8 5.8V8.6a8 8 0 0 0 4.1 1.2V6.7a5 5 0 0 1-2.9-1z"/></svg>
+  </button>
+  <button data-tab="library" aria-pressed="false" aria-label="المكتبة والرفع">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.4h7A1.5 1.5 0 0 1 19 10v7.5A1.5 1.5 0 0 1 17.5 19h-13A1.5 1.5 0 0 1 3 17.5z"/><path d="M12 11.6v4.6"/><path d="M9.9 13.6 12 11.5l2.1 2.1"/></svg>
+  </button>
+  <button data-tab="add" aria-label="إضافة فيديو">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+  </button>
+</nav>
+
+<div class="wv-toast" id="wvToast" role="status" aria-live="polite"></div>
+<div class="wv-sr" id="wvLive" aria-live="polite" aria-atomic="true"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>(function(){var h=location.hash||"";var m=h.match(/^#hv-([a-z0-9-]+)/);if(!m)return;var M={"overview": "index", "top": "analytics", "subs": "analytics", "words": "analytics", "content": "library", "plib": "library", "vid": "video", "video": "video", "schedule": "publish", "page": "channels", "platform": "channels", "accounts": "channels", "score": "office", "models": "office", "automation": "monitoring", "team": "settings", "dashboard": "daily", "daily": "daily", "similar": "similar", "report": "report", "captions": "captions", "shorts": "shorts", "manage": "manage", "comments": "comments", "addvideo": "addvideo", "backup": "backup", "drafts": "drafts", "more": "more", "monitoring": "monitoring", "office": "office", "analytics": "analytics", "ideas": "ideas", "search": "search", "channels": "channels", "calendar": "calendar", "suggest": "suggest", "publish": "publish", "settings": "settings", "products": "ideas", "library": "library", "reports": "report"};var pg=M[m[1]];if(pg&&pg!=="index"){location.replace(pg+".html");}})();</script><script>(function(){function go(){var el=document.querySelector('[data-view="overview"]');if(!el)return;window.__noNav=true;try{el.click();}catch(e){}setTimeout(function(){window.__noNav=false;},50);}setTimeout(go,900);setTimeout(go,2200);})();</script><script>(function(){var M={"overview": "index", "top": "analytics", "subs": "analytics", "words": "analytics", "content": "library", "plib": "library", "vid": "video", "video": "video", "schedule": "publish", "page": "channels", "platform": "channels", "accounts": "channels", "score": "office", "models": "office", "automation": "monitoring", "team": "settings", "dashboard": "daily", "daily": "daily", "similar": "similar", "report": "report", "captions": "captions", "shorts": "shorts", "manage": "manage", "comments": "comments", "addvideo": "addvideo", "backup": "backup", "drafts": "drafts", "more": "more", "monitoring": "monitoring", "office": "office", "analytics": "analytics", "ideas": "ideas", "search": "search", "channels": "channels", "calendar": "calendar", "suggest": "suggest", "publish": "publish", "settings": "settings", "products": "ideas", "library": "library", "reports": "report"},CUR="index";document.addEventListener("click",function(e){var t=e.target.closest("[data-view]");if(!t)return;var v=t.getAttribute("data-view");var pg=M[v];if(!pg||pg===CUR)return;if(window.__noNav)return;e.preventDefault();e.stopPropagation();location.href=pg+".html";},true);})();</script></body>
+
+</html>

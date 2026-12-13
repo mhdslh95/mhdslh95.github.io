@@ -1,0 +1,34 @@
+/* shared dashboard gate — used by dash.html and the split pages */
+#gate{position:fixed;inset:0;z-index:99999;background:radial-gradient(120% 90% at 50% 0%,#16233f 0%,#0b1020 62%,#0b1020 100%);display:flex;align-items:center;justify-content:center;padding:22px;direction:rtl;font-family:'Cairo',Arial,sans-serif}
+
+#gate.off{display:none!important}
+
+.gate-card{width:100%;max-width:352px;background:linear-gradient(180deg,#121a2c,#0e1524);border:1px solid #1e2740;border-radius:24px;padding:26px 22px 20px;margin:0;display:flex;flex-direction:column;gap:11px;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04);position:relative;overflow:hidden}
+
+.gate-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#6d4aff,#22d3ee)}
+
+.gate-logo{display:block;width:56px;height:56px;border-radius:17px;align-self:center;box-shadow:0 12px 28px rgba(109,74,255,.35),0 0 0 1px rgba(255,255,255,.07)}
+
+.gate-brand{align-self:center;font-size:11px;font-weight:900;letter-spacing:.22em;color:#7d8aa3}
+
+.gate-card h1{font-size:21px;font-weight:900;margin:0;color:#f2f5fb;text-align:center}
+
+.gate-sub{font-size:12.5px;color:#8ea0bf;margin:0 0 3px;line-height:1.8;text-align:center}
+
+.gate-field{display:flex;flex-direction:column;gap:6px}
+
+.gate-field span{font-size:12px;color:#94a3b8}
+
+#gatePass{height:52px;border-radius:14px;border:1px solid #24314a;background:#0b1020;color:#f2f5fb;font-size:17px;letter-spacing:.18em;padding:0 14px;font-family:inherit;direction:ltr;text-align:center;color-scheme:dark;box-sizing:border-box;width:100%}
+
+#gatePass:focus{outline:none;border-color:#6d4aff;box-shadow:0 0 0 3px rgba(109,74,255,.18)}
+
+#gateGo{height:52px;border-radius:14px;border:0;background:linear-gradient(135deg,#6d4aff,#3f7bf7);color:#fff;font-size:15.5px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 12px 26px rgba(109,74,255,.3)}
+
+#gateGo:disabled{opacity:.6}
+
+.gate-msg{font-size:12px;color:#fca5a5;margin:0;min-height:16px;line-height:1.6;text-align:center}
+
+.gate-safe{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:#6f7c93;margin:2px 0 0;line-height:1.6;text-align:center}
+
+.gate-safe svg{width:13px;height:13px;flex:0 0 auto;opacity:.85}

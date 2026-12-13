@@ -1,0 +1,88 @@
+<section class="h-view" id="hv-dashboard">
+  <div class="nd-wrap">
+    <aside class="nd-rail" id="ndRail" aria-label="أقسام اللوحة">
+      <div class="nd-rail-h">
+        <span class="lg"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg></span>
+        <div><b>Creator Hub</b><small>لوحة موحّدة</small></div>
+      </div>
+      <button class="on" type="button" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>لوحة التحكم</button>
+      <button type="button" data-view="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>التحليلات</button>
+      <button type="button" data-view="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>التقويم</button>
+      <button type="button" data-view="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h7"/></svg>المكتبة</button>
+      <button type="button" data-view="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h4"/></svg>التقارير</button>
+      <button type="button" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>الإعدادات</button>
+      <button type="button" data-view="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>كل الصفحات</button>
+    </aside>
+
+    <div class="nd-main">
+      <div class="nd-top">
+        <div>
+          <h2>لوحة تحكم القنوات الموحدة</h2>
+          <p>يوتيوب وتيك توك وفيسبوك في مكان واحد — أرقام حقيقية من السيرفر، واللي مش متوصل بيقول إنه مش متوصل.</p>
+        </div>
+        <div class="nd-acct"><span class="av">م</span><span>مو صلاح · حساب واحد</span></div>
+      </div>
+
+      <div class="nd-filters">
+        <label class="nd-sel">الفترة
+          <select id="ndPeriod">
+            <option value="7">٧ أيام</option>
+            <option value="30" selected>٣٠ يوم</option>
+            <option value="90">٩٠ يوم</option>
+          </select>
+        </label>
+        <label class="nd-sel">المنصة
+          <select id="ndPlat">
+            <option value="all" selected>الكل</option>
+            <option value="youtube">يوتيوب</option>
+            <option value="tiktok">تيك توك</option>
+            <option value="facebook">فيسبوك</option>
+          </select>
+        </label>
+        <div class="nd-chips">
+          <button class="nd-chip on" type="button" data-p="all"><span class="dot"></span>الكل</button>
+          <button class="nd-chip" type="button" data-p="youtube"><span class="dot"></span>يوتيوب</button>
+          <button class="nd-chip" type="button" data-p="tiktok"><span class="dot"></span>تيك توك</button>
+          <button class="nd-chip" type="button" data-p="facebook"><span class="dot"></span>فيسبوك</button>
+        </div>
+      </div>
+
+      <div class="nd-band" id="ndCards"><div class="nd-cell"><div class="nd-note">بنقرأ الأرقام…</div></div></div>
+
+      <div class="nd-charts">
+        <div class="nd-card">
+          <div class="nd-card-h">
+            <div><h3>المشاهدات التراكمية</h3><small>كل قراءة محفوظة على السيرفر</small></div>
+            <label class="nd-sel" style="height:30px">الشهر<select id="ndMonth"><option value="all">كل الشهور</option></select></label>
+          </div>
+          <div class="nd-legend" id="ndLegend"></div>
+          <div id="ndLine"></div>
+        </div>
+        <div class="nd-card">
+          <div class="nd-card-h"><div><h3>نصيب المنصات</h3><small>من المشاهدات</small></div></div>
+          <div class="nd-donut-row">
+            <div class="nd-donut" id="ndDonut"><span><b>—</b>يوتيوب</span></div>
+            <div class="nd-dlegend" id="ndDonutLegend"></div>
+          </div>
+        </div>
+        <div class="nd-card">
+          <div class="nd-card-h"><div><h3>ديموغرافيا الجمهور</h3><small>حسب الفئة العمرية</small></div></div>
+          <div id="ndBars"></div>
+        </div>
+      </div>
+
+      <div class="nd-table">
+        <div class="nd-table-h">
+          <div><h3>أفضل المحتوى</h3><small class="nd-muted">مرتب بالمشاهدات — من فيديوهات القنوات المسحوبة</small></div>
+          <button class="nd-chip" type="button" data-view="top">عرض الكل</button>
+        </div>
+        <div class="nd-tr head">
+          <div>الفيديو</div><div>العنوان</div><div>المنصة</div><div>مشاهدات</div><div>وقت المشاهدة</div><div>معدل التفاعل</div>
+        </div>
+        <div id="ndTableBody"><div class="nd-empty"><b>بنقرأ الفيديوهات…</b></div></div>
+      </div>
+
+      <p class="nd-foot" id="ndFoot"></p>
+    </div>
+  </div>
+</section>
