@@ -273,3 +273,11 @@ button,.h-card,.h-panel{ -webkit-tap-highlight-color:transparent }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* ===== cyan pass: align the earlier gold layer with the command-center refresh ===== */
+.h-panel h3::before{background:linear-gradient(180deg,#56d8ff,#1f7fc4)!important}
+.h-bars .hb i{background:linear-gradient(180deg,#7fe3ff,#2b8fd6)!important}
+.h-bottom button.active{background:rgba(86,216,255,.12)!important;color:#6cddff!important}
+.h-bottom button.active::before{background:linear-gradient(90deg,#56d8ff,#ffc85a)!important}
+.h-nav .item.on,.navItem.active,.navItem.on{box-shadow:inset -3px 0 0 #56d8ff,0 8px 22px rgba(0,0,0,.18)!important}
+.h-add:hover{background:linear-gradient(135deg,#ffe08b,#ffbd42)!important}
