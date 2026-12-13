@@ -179,7 +179,46 @@ setTimeout(hide,2500);})();</script>
 
 
 
-<section id="anRoot" hidden><div class="section-heading"><span></span><div><h1>مركز التحليلات</h1><p>Powered by AI</p></div><span></span></div><section class="filter-panel"><div class="period-row"><label for="period">الفترة</label><select id="period"><option value="7">آخر 7 أيام</option><option value="28" selected>آخر 28 يوم</option><option value="90">آخر 90 يوم</option></select></div><div class="source-line"><span>⚡</span> المصدر: YouTube Data API + Graph API + طابور تيك توك · الفترة: <b id="periodLbl">28</b> يوم · آخر تحديث: <b id="updateTime">—</b></div></section><div id="panels"></div><div class="disclaimer">كل الأرقام من الـAPI مباشرة · اللي مش متاح مكتوب «غير متاح» · مفيش أي مجموع بين منصتين.</div><button id="bellBtn" type="button" hidden></button></section>
+<section id="anRoot" hidden>
+<a class="hero-panel" href="/settings.html" style="text-decoration:none;color:inherit">
+      <div class="hero-chart" aria-hidden="true">
+        <svg viewBox="0 0 180 130"><path d="M15 105 L48 80 L73 87 L112 45 L145 52 L166 18" fill="none" stroke="#ffc94e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M151 19 L168 15 L165 34" fill="none" stroke="#ffc94e" stroke-width="6" stroke-linecap="round"/><rect x="20" y="108" width="17" height="15" rx="3" fill="#ffc94e"/><rect x="49" y="94" width="17" height="29" rx="3" fill="#ffc94e"/><rect x="78" y="80" width="17" height="43" rx="3" fill="#ffc94e"/><rect x="107" y="62" width="17" height="61" rx="3" fill="#ffc94e"/></svg>
+      </div>
+      <div class="hero-copy">
+        <div class="sun">☀</div>
+        <h2>الإعدادات</h2>
+        <p>نظّم منصاتك وتحكّم بالكامل <span class="check">✓</span></p>
+      </div>
+      <div class="chip-art" aria-hidden="true"><div class="chip">AI</div><span>✧</span><span>⌁</span><span>⌘</span></div>
+    </a>
+
+    <div class="section-heading"><span></span><div><h1>إدارة أقوى .. لنتائج أفضل</h1><p>Powered by AI</p></div><span></span></div>
+
+    <section class="filter-panel">
+      <div class="period-row">
+        <label for="period">الفترة</label>
+        <select id="period"><option value="7">آخر 7 أيام</option><option value="28" selected>آخر 28 يوم</option><option value="90">آخر 90 يوم</option></select>
+      </div>
+      <div class="platforms" role="group" aria-label="اختيار المنصة">
+        <button class="platform" data-t="youtube"><span class="platform-icon">▷</span> يوتيوب</button>
+        <button class="platform active" data-t="facebook"><span class="platform-icon">▮</span> فيسبوك</button>
+        <button class="platform" data-t="tiktok"><span class="platform-icon">♪</span> تيك توك</button>
+        <button class="platform" data-t="compare"><span class="platform-icon">⚖</span> مقارنة</button>
+      </div>
+      <div class="tools">
+        <button class="tool-btn" data-t="alerts">🔔 تنبيهات</button>
+        <button class="tool-btn" data-t="reports">▤ تقرير</button>
+        <button class="tool-btn" data-t="best">◷ أفضل الأوقات</button>
+        <button class="tool-btn" data-t="assistant">🤖 المساعد</button>
+      </div>
+      <div class="source-line"><span>⚡</span> المصدر: YouTube Data API + Graph API + طابور تيك توك · الفترة: <b id="periodLbl">28</b> يوم · آخر تحديث: <b id="updateTime">—</b></div>
+    </section>
+
+    <div id="panels"></div>
+
+    <div class="disclaimer">كل الأرقام من الـAPI مباشرة · اللي مش متاح مكتوب «غير متاح» · مفيش أي مجموع بين منصتين.</div>
+<button id="bellBtn" type="button" hidden></button>
+</section>
 <style>
 #anRoot[hidden]{display:none!important}
 #anRoot{--bg:#040b1c;--panel:#08152f;--line:#203d70;--gold:#ffc94e;--muted:#9aa9c7;--white:#f5f7ff}#anRoot{scroll-behavior:smooth}#anRoot{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#102c60 0,transparent 42%),linear-gradient(180deg,#06122c,#030817 75%);color:var(--white);font-family:"Cairo",Tahoma,sans-serif;overflow-x:hidden}#anRoot .ambient{position:fixed;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.17;z-index:-1}#anRoot .ambient-one{width:240px;height:240px;background:#126cff;top:25%;right:-120px}#anRoot .ambient-two{width:200px;height:200px;background:#c58a19;bottom:5%;left:-100px}#anRoot .topbar{height:145px;display:flex;align-items:center;justify-content:space-between;padding:20px max(5%,calc((100% - 1120px)/2));border-bottom:1px solid #15284c;position:relative;overflow:hidden}#anRoot .topbar:after{content:"";position:absolute;width:45%;height:2px;right:0;bottom:0;background:linear-gradient(90deg,transparent,#e8b83e,transparent);transform:rotate(-9deg);transform-origin:right}#anRoot .icon-btn{width:58px;height:58px;border:1px solid #34568d;background:#06132e;color:white;border-radius:50%;font-size:25px;position:relative;cursor:pointer}#anRoot .notification-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:#ff5656;top:11px;right:13px}#anRoot .brand{text-align:center}#anRoot .brand-name{font-family:Arial,sans-serif;font-size:39px;font-weight:900;letter-spacing:1px;direction:ltr}#anRoot .brand-name span{color:var(--gold)}#anRoot .play-mark{display:inline-block;color:var(--gold);font-size:22px;margin-left:8px}#anRoot .brand-sub{color:#b4c2e2;font-size:14px}#anRoot .container{max-width:980px;margin:auto;padding:30px 22px 125px}#anRoot .hero-panel{min-height:155px;border:1px solid #4167a6;border-radius:25px;background:linear-gradient(110deg,#0d2550aa,#06132bea 60%,#0b1e43);box-shadow:0 12px 40px #0008,inset 0 0 25px #2262bd22;display:flex;align-items:center;justify-content:space-around;position:relative;overflow:hidden}#anRoot .hero-panel:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 70%,#dcae3830);pointer-events:none}#anRoot .hero-chart svg{width:145px;filter:drop-shadow(0 0 9px #ffbe39)}#anRoot .hero-copy{text-align:center}#anRoot .sun{font-size:34px;color:var(--gold)}#anRoot .hero-copy h2{margin:0;font-size:22px}#anRoot .hero-copy p{margin:3px 0;color:#b4c4e5}#anRoot .check{display:inline-grid;place-items:center;background:#00b982;color:#001e1c;border-radius:50%;width:20px;height:20px;font-weight:bold}#anRoot .chip-art{width:120px;height:120px;display:grid;place-items:center;position:relative;color:#168de9;font-size:24px}#anRoot .chip{width:68px;height:68px;border:3px solid #247bd1;border-radius:12px;display:grid;place-items:center;font:800 29px Arial;box-shadow:0 0 25px #0876d866,inset 0 0 20px #0876d855}#anRoot .chip-art span{position:absolute;opacity:.7}#anRoot .chip-art span:nth-child(2){top:2px}#anRoot .chip-art span:nth-child(3){left:0;bottom:15px}#anRoot .chip-art span:nth-child(4){right:0;bottom:7px}#anRoot .section-heading{display:flex;align-items:center;justify-content:center;gap:22px;text-align:center;margin:28px 0 22px}#anRoot .section-heading>span{height:2px;max-width:100px;flex:1;background:linear-gradient(90deg,transparent,var(--gold))}#anRoot .section-heading>span:last-child{transform:rotate(180deg)}#anRoot .section-heading h1{font-size:24px;color:var(--gold);margin:0;font-weight:800}#anRoot .section-heading p{margin:0;color:#a3b4d7;font-size:14px}#anRoot .filter-panel,#anRoot .analytics-panel,#anRoot .connection-panel{border:1px solid #1c3158;background:linear-gradient(145deg,#101c36ed,#071126f5);border-radius:25px;padding:22px;margin-bottom:22px;box-shadow:0 12px 35px #0005}#anRoot .period-row{display:flex;align-items:center;gap:18px;margin-bottom:18px;color:#b7c5e1}#anRoot .period-row select{background:#07142d;border:1px solid #2b4778;border-radius:15px;padding:12px 16px;color:white;font:inherit;min-width:150px}#anRoot .platforms,#anRoot .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:12px 0}#anRoot .platform,#anRoot .tool-btn{border:1px solid #2a416c;border-radius:30px;padding:11px 20px;color:#e9efff;background:linear-gradient(180deg,#172746,#0a1730);font:600 15px "Cairo";cursor:pointer;transition:.2s}#anRoot .platform:hover,#anRoot .tool-btn:hover{border-color:#eab83f;transform:translateY(-2px)}#anRoot .platform.active{background:linear-gradient(135deg,#ffda70,#bd7d17);color:#1a1730;border-color:#ffe18a;box-shadow:0 0 22px #ffc34c66}#anRoot .platform-icon{font-size:19px;margin-left:7px}#anRoot .tools{margin-top:16px}#anRoot .tool-btn{padding:9px 18px;background:#0a1730}#anRoot .source-line{border-top:1px solid #1a2a49;margin-top:17px;padding-top:13px;color:#9eacc8;font-size:12px}#anRoot .source-line span{color:var(--gold);font-size:18px}#anRoot .panel-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}#anRoot .panel-title h2{font-size:19px;margin:0}#anRoot .mini-bars{color:var(--gold);font-size:22px;letter-spacing:-4px}#anRoot .metrics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#anRoot .metric{position:relative;overflow:hidden;min-height:145px;border:1px solid;border-radius:23px;padding:17px 20px;background:linear-gradient(135deg,#10264c,#07142b);display:grid;grid-template-columns:1fr auto;align-content:center;column-gap:10px}#anRoot .metric-icon{grid-row:1/3;grid-column:1;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:25px;margin:auto 0;border:1px solid currentColor;background:#ffffff0b}#anRoot .metric-value{font-size:34px;font-weight:900;line-height:1.35;grid-column:2;grid-row:1;text-align:left;direction:rtl}#anRoot .metric-label{grid-column:2;grid-row:2;color:#c1cde5;font-size:14px}#anRoot .metric small{grid-column:1/3;color:#8e9fbe;font-size:11px;margin-top:3px}#anRoot .blue{border-color:#1476dc;color:#58b9ff;background:linear-gradient(130deg,#063b7c,#071a3b)}#anRoot .green{border-color:#00a77b;color:#27e5ad;background:linear-gradient(130deg,#034a43,#071c2d)}#anRoot .purple{border-color:#7834c5;color:#bd7aff;background:linear-gradient(130deg,#32105f,#111637)}#anRoot .orange{border-color:#b47725;color:#ffb642;background:linear-gradient(130deg,#4a2d14,#101a31)}#anRoot .sparkline{position:absolute;bottom:-17px;left:0;right:0;height:38px;border-top:2px solid currentColor;opacity:.6;border-radius:50% 50% 0 0;transform:skewY(-4deg)}#anRoot .chart-area{margin-top:20px;padding:17px;border:1px solid #1c3158;border-radius:19px;background:#061127}#anRoot .chart-head{display:flex;justify-content:space-between;align-items:center}#anRoot .chart-head h3{margin:0;font-size:17px}#anRoot .chart-head p{margin:2px 0;color:#899bbd;font-size:12px}#anRoot .live-tag{font-size:11px;color:#40dfb0}#anRoot .chart-bars{height:115px;display:flex;align-items:end;gap:10px;padding:15px 5px 0;border-bottom:1px solid #263d63}#anRoot .chart-bars i{flex:1;border-radius:7px 7px 0 0;background:linear-gradient(180deg,#ffc94e,#1c72d2);box-shadow:0 0 13px #2379e655;min-width:5px}#anRoot .chart-axis{display:flex;justify-content:space-between;color:#7e90b2;font-size:10px;margin-top:8px}#anRoot .connection-panel{padding:20px 24px}#anRoot .connection-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#anRoot .connection-head h3{margin:0;font-size:18px}#anRoot .connected{color:#50e2b5;background:#00684d66;border:1px solid #00a87c;border-radius:30px;padding:5px 15px;font-size:13px}#anRoot .connected i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ce5b5;margin-left:5px}#anRoot .detail-row{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid #1b2d4d;color:#9eacc8}#anRoot .detail-row:last-child{border:0}#anRoot .detail-row b{color:#f1f4ff;direction:ltr;text-align:left}#anRoot .copy-btn{background:none;border:0;color:#b8c9e8;font-size:18px;cursor:pointer}#anRoot .sync{color:#51ddb1!important}#anRoot .sync small{display:block;color:#8296ba;font-size:10px}#anRoot .disclaimer{text-align:center;color:#7183a6;font-size:11px;margin:5px 0}#anRoot .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,1000px);display:flex;justify-content:space-around;align-items:center;padding:10px 8px max(10px,env(safe-area-inset-bottom));border:1px solid #314a79;border-bottom:0;border-radius:30px 30px 0 0;background:linear-gradient(180deg,#152642f5,#050d20f7);box-shadow:0 -10px 35px #0008;z-index:5;backdrop-filter:blur(18px)}#anRoot .bottom-nav button{min-width:65px;border:0;background:transparent;color:#b9c7e2;font:600 12px "Cairo";display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;padding:5px 13px;border-radius:22px}#anRoot .bottom-nav button span{font-size:27px;line-height:1.2}#anRoot .bottom-nav button.selected{color:var(--gold);background:linear-gradient(145deg,#54431e88,#171e3b);outline:1px solid #d9a83f;box-shadow:0 0 18px #dcae3b55}#anRoot .toast{position:fixed;bottom:105px;left:50%;transform:translate(-50%,20px);opacity:0;background:#142849;border:1px solid #5573a6;color:white;border-radius:15px;padding:10px 18px;transition:.25s;z-index:10;pointer-events:none}#anRoot .toast.show{opacity:1;transform:translate(-50%,0)}@media(min-width:760px){#anRoot .container{padding-top:40px}#anRoot .hero-panel{min-height:180px}#anRoot .metrics-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#anRoot .metric{min-height:165px;padding:18px 14px}#anRoot .metric-icon{grid-row:1;grid-column:1}#anRoot .metric-value{grid-column:2;font-size:30px}#anRoot .metric-label{grid-column:1/3;text-align:center;margin-top:8px}#anRoot .metric small{grid-column:1/3;text-align:center}}@media(max-width:520px){#anRoot .topbar{height:120px;padding:15px 18px}#anRoot .brand-name{font-size:30px}#anRoot .brand-sub{font-size:11px}#anRoot .icon-btn{width:46px;height:46px;font-size:20px}#anRoot .container{padding:20px 13px 120px}#anRoot .hero-panel{min-height:135px;border-radius:20px}#anRoot .hero-chart svg{width:95px}#anRoot .chip-art{width:90px;height:90px}#anRoot .chip{width:56px;height:56px}#anRoot .hero-copy h2{font-size:18px}#anRoot .hero-copy p{font-size:11px}#anRoot .section-heading h1{font-size:19px}#anRoot .filter-panel,#anRoot .analytics-panel,#anRoot .connection-panel{padding:16px;border-radius:20px}#anRoot .platform,#anRoot .tool-btn{font-size:13px;padding:9px 13px}#anRoot .platforms,#anRoot .tools{gap:8px}#anRoot .panel-title h2{font-size:15px}#anRoot .metrics-grid{gap:10px}#anRoot .metric{min-height:132px;padding:12px}#anRoot .metric-value{font-size:27px}#anRoot .metric-label{font-size:12px}#anRoot .metric-icon{width:40px;height:40px;font-size:20px}#anRoot .detail-row{font-size:12px}#anRoot .detail-row b{font-size:12px}#anRoot .bottom-nav button{min-width:53px;padding:6px 8px;font-size:10px}#anRoot .bottom-nav button span{font-size:23px}}#anRoot /* ==== hub additions ==== */
@@ -388,7 +427,7 @@ setTimeout(hide,2500);})();</script>
   }
 
 
-  function fillHero(){ if(!document.querySelector('.hero-panel')) return;
+  function fillHero(){
     var d=state.D||{};
     var yt=(d.chs||[]).filter(function(c){return c.id==='UCI3x0OaMS6ldInVmii7Uqag'})[0];
     var vids=(d.vids||[]).filter(function(v){return v.channelId==='UCI3x0OaMS6ldInVmii7Uqag'&&(v.publishedAt||'')>=sinceDays(state.period)});
@@ -750,10 +789,16 @@ setTimeout(hide,2500);})();</script>
       +'<div id="asOut" style="margin-top:10px"></div></section>';
   }
   function buildTab(){
-    var out='';
-    out+=ytBuild(); out+=fbBuild(); out+=ttBuild(); out+=cmpBuild();
-    out+=alertsBuild(); out+=reportsBuild(); out+=bestBuild(); out+=assistantBuild();
-    return out;
+    var t=state.tab;
+    if(t==='youtube') return ytBuild();
+    if(t==='facebook') return fbBuild();
+    if(t==='tiktok') return ttBuild();
+    if(t==='compare') return cmpBuild();
+    if(t==='alerts') return alertsBuild();
+    if(t==='reports') return reportsBuild();
+    if(t==='best') return bestBuild();
+    if(t==='assistant') return assistantBuild();
+    return fbBuild();
   }
   function render(){
     var root=document.getElementById('panels');
@@ -763,7 +808,8 @@ setTimeout(hide,2500);})();</script>
     if(state.fails&&state.fails.length) h+='<section class="analytics-panel" style="border-color:#8a6a1f"><p class="chart-empty">مش قادر أقرأ كل البيانات دلوقتي — فشل: '+esc(state.fails.join(' · '))+' · جرّب تحديث الصفحة.</p></section>';
     root.innerHTML=h+buildTab();
     var csvBtn=document.getElementById('anCsv'); if(csvBtn) csvBtn.onclick=csv;
-    wireReports(); wireAssistant();
+    if(state.tab==='reports') wireReports();
+    if(state.tab==='assistant') wireAssistant();
     var n=document.getElementById('updateTime');
     if(n) n.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
     var p2=document.getElementById('periodLbl'); if(p2) p2.textContent=String(state.period);
