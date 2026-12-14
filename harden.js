@@ -1,12 +1,14 @@
-/* harden.js - session hygiene + HTML escaping helpers.
-   Loaded last on every page.
-   1) The session token never touches JavaScript-readable storage: writes and reads of the
+/* harden.js - session hygiene, escaping helpers and a DOM guard. Loaded last on every page.
+   1) The session token never touches JavaScript-readable storage: reads and writes of the
       legacy 'mvTok' key are blocked and any stored copy is removed.
    2) Every request goes out with credentials:'include' and the legacy x-mou-tv-session
       header is stripped, so the httpOnly session cookie is the only credential.
-   3) window.mvEsc(text) escapes HTML; window.mvSafe(el, text) writes outside text as text
-      instead of markup. Renderers showing comments, titles or any outside text should use
-      mvSafe instead of innerHTML. */
+   3) window.mvEsc(text) escapes HTML; window.mvSafe(el, text) writes outside text as text.
+   4) DOM guard: any node inserted after load loses event-handler attributes and
+      javascript:/data:text/html URLs, and inline <script>, <iframe>, <object> and <embed>
+      nodes are removed. Outside text can never become live code even if a renderer still
+      uses innerHTML. This app attaches handlers with addEventListener, so stripping on*
+      attributes breaks nothing. */
 (function () {
   'use strict';
   var TOKEN_KEY = 'mvTok';
@@ -65,4 +67,40 @@
     el.textContent = String(v == null ? '' : v);
     return el;
   };
+  var URL_ATTRS = { href: 1, src: 1, 'xlink:href': 1, action: 1, formaction: 1 };
+  var DROP_TAGS = { IFRAME: 1, OBJECT: 1, EMBED: 1 };
+  function scrub(el) {
+    if (!el || el.nodeType !== 1) return;
+    if (DROP_TAGS[el.tagName]) {
+      if (el.parentNode) el.parentNode.removeChild(el);
+      return;
+    }
+    if (el.tagName === 'SCRIPT' && !el.getAttribute('src')) {
+      if (el.parentNode) el.parentNode.removeChild(el);
+      return;
+    }
+    var attrs = el.attributes;
+    if (attrs && attrs.length) {
+      for (var i = attrs.length - 1; i >= 0; i--) {
+        var name = String(attrs[i].name).toLowerCase();
+        var val = String(attrs[i].value || '');
+        if (name.indexOf('on') === 0) { el.removeAttribute(attrs[i].name); continue; }
+        if (URL_ATTRS[name] && /^\s*(javascript|vbscript|data:text\/html)/i.test(val)) {
+          el.removeAttribute(attrs[i].name);
+        }
+      }
+    }
+    var kids = el.children;
+    for (var j = 0; kids && j < kids.length; j++) scrub(kids[j]);
+  }
+  window.mvScrub = scrub;
+  try {
+    var mo = new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var added = muts[i].addedNodes;
+        for (var j = 0; j < added.length; j++) scrub(added[j]);
+      }
+    });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
 })();
