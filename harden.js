@@ -363,3 +363,26 @@
     } catch (e) {}
   };
 })();
+
+
+/* 14) comments page: say what the empty area is waiting for, instead of a blank panel */
+(function () {
+  try {
+    if ((document.body.getAttribute('data-page') || '') !== 'comments') return;
+    var tries = 0;
+    function chk() {
+      var bs = document.querySelectorAll('button'), btn = null;
+      for (var i = 0; i < bs.length; i++) { if (/\u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a/.test(bs[i].innerText || '')) { btn = bs[i]; break; } }
+      if (!btn) { if (tries++ < 20) return setTimeout(chk, 250); return; }
+      if (document.getElementById('mvCmHint')) return;
+      var card = btn.closest('.card,section') || btn.parentElement;
+      var d = document.createElement('div');
+      d.id = 'mvCmHint';
+      d.style.cssText = 'margin:14px 0 0;padding:14px 16px;border:1px dashed rgba(74,155,255,.35);border-radius:12px;background:rgba(74,155,255,.06);color:#9aa9c7;font-size:13px;line-height:1.9;text-align:center';
+      d.textContent = '\u0627\u062e\u062a\u0627\u0631 \u0641\u064a\u062f\u064a\u0648 \u0645\u0646 \u0641\u0648\u0642 \u0648\u0627\u0636\u063a\u0637 \u00ab\u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a\u00bb \u0639\u0634\u0627\u0646 \u062a\u0638\u0647\u0631 \u062a\u0639\u0644\u064a\u0642\u0627\u062a\u0647. \u0645\u0641\u064a\u0634 \u062d\u0627\u062c\u0629 \u0646\u0627\u0642\u0635\u0629 \u2014 \u0627\u0644\u0635\u0641\u062d\u0629 \u0645\u0633\u062a\u0646\u064a\u0629 \u0627\u062e\u062a\u064a\u0627\u0631\u0643.';
+      if (card && card.parentNode) card.parentNode.insertBefore(d, card.nextSibling); else document.body.appendChild(d);
+      btn.addEventListener('click', function () { var h = document.getElementById('mvCmHint'); if (h && h.parentNode) h.parentNode.removeChild(h); });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', chk); else chk();
+  } catch (e) {}
+})();
