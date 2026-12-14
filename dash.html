@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Cairo', sans-serif; background: radial-gradient(ellipse at 50% -20%, #102c60 0, transparent 42%) no-repeat, linear-gradient(180deg, #06122c, #040b1c 75%) fixed; background-color: #06112b; color: #f5f7ff; overflow-x: hidden; }
-        /* ===== unified identity: navy #06112b / #040b1c + gold #A8CEFF ===== */
+        /* ===== unified identity: navy #06112b / #040b1c + gold #ffc94e ===== */
         .bg-gray-900 { background-color: #06112b !important; }
         .bg-gray-800, .bg-gray-700 { background-color: #0a1a38 !important; }
         .border-gray-800, .border-gray-700 { border-color: #1c3158 !important; }
@@ -31,8 +31,8 @@
         ::-webkit-scrollbar-thumb:hover { background: #1c3158; }
         .card-glass { background: #131926; border: 1px solid #1f2937; border-radius: 12px; transition: transform 0.2s ease, border-color 0.2s ease; }
         .card-glass:hover { border-color: #374151; }
-        .nav-item.active { background: linear-gradient(90deg, rgba(255,201,78,0.15) 0%, rgba(19,25,38,0) 100%); border-right: 3px solid #A8CEFF; color: #A8CEFF; }
-        .filter-btn.active { background-color: #A8CEFF; color: #0a1730; border-color: #4A9BFF; }
+        .nav-item.active { background: linear-gradient(90deg, rgba(255,201,78,0.15) 0%, rgba(19,25,38,0) 100%); border-right: 3px solid #ffc94e; color: #ffc94e; }
+        .filter-btn.active { background-color: #ffc94e; color: #0a1730; border-color: #e8a92e; }
     </style>
     <style>
         @media (max-width: 600px) {
@@ -133,7 +133,7 @@
     </style>
 
     <style id="ai-command-center-pro">
-      :root{--dash-bg:#050d20;--dash-panel:#0b1934;--dash-line:rgba(126,164,224,.17);--dash-gold:#A8CEFF;--dash-cyan:#42d9f5}
+      :root{--dash-bg:#050d20;--dash-panel:#0b1934;--dash-line:rgba(126,164,224,.17);--dash-gold:#ffc94e;--dash-cyan:#42d9f5}
       body{background:radial-gradient(ellipse at 78% -12%,rgba(33,103,178,.24),transparent 38%),radial-gradient(ellipse at 5% 55%,rgba(13,67,112,.12),transparent 35%),linear-gradient(145deg,#07142c,#040a18 72%) fixed!important}
       #sidebar{background:linear-gradient(180deg,rgba(10,27,55,.98),rgba(5,14,31,.98))!important;border-color:var(--dash-line)!important}
       #sidebar>div:first-child>div:first-child{min-height:82px;border-color:var(--dash-line)!important}
@@ -152,7 +152,7 @@
       #kpiGrid>div{border-radius:17px!important;border:1px solid var(--dash-line)!important;background:linear-gradient(145deg,#102447,#091831)!important;box-shadow:0 10px 28px rgba(0,0,0,.18)}
       #kpiGrid>div i{filter:drop-shadow(0 3px 9px currentColor)}
       .filter-btn{border-radius:10px!important;min-height:34px}
-      .filter-btn.active{background:linear-gradient(135deg,#A8CEFF,#4A9BFF)!important;color:#111c31!important;box-shadow:0 5px 15px rgba(255,201,78,.15)}
+      .filter-btn.active{background:linear-gradient(135deg,#ffda7d,#e9ad36)!important;color:#111c31!important;box-shadow:0 5px 15px rgba(255,201,78,.15)}
       button{transition:filter .18s ease,border-color .18s ease,transform .18s ease}
       button:active{transform:scale(.985)}
       canvas{max-width:100%}
@@ -183,7 +183,7 @@
 <body class="flex min-h-screen">
 <div id="gate">
   <form class="gate-card" id="gateForm" autocomplete="on">
-    <svg class="gate-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gateLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8CEFF"/><stop offset="1" stop-color="#4A9BFF"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#gateLg)"/><path d="M26 20.5 44 32 26 43.5z" fill="#0b1020"/></svg>
+    <svg class="gate-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gateLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f2b53c"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#gateLg)"/><path d="M26 20.5 44 32 26 43.5z" fill="#0b1020"/></svg>
     <div class="gate-brand">MOU TV</div>
     <h1>لوحة تحكم القنوات</h1>
     <p class="gate-sub">اكتب كود الدخول عشان تفتح اللوحة.</p>
@@ -298,7 +298,7 @@
 
                 <button class="relative p-2 text-gray-400 hover:text-white">
                     <i class="fas fa-bell"></i>
-                    <span class="absolute top-1 right-1 w-2 h-2 bg-[#A8CEFF] rounded-full"></span>
+                    <span class="absolute top-1 right-1 w-2 h-2 bg-[#ffc94e] rounded-full"></span>
                 </button>
 
                 <div class="flex items-center gap-3 border-r border-gray-800 pr-4">
@@ -306,7 +306,7 @@
                         <div class="text-xs font-bold text-white whitespace-nowrap">مو صلاح</div>
                         <div class="text-[10px] text-gray-400">مدير المحتوى</div>
                     </div>
-                    <div class="w-9 h-9 rounded-full border border-[#A8CEFF] bg-[#A8CEFF] flex items-center justify-center text-xs font-bold text-[#0a1730]">م</div>
+                    <div class="w-9 h-9 rounded-full border border-[#ffc94e] bg-[#ffc94e] flex items-center justify-center text-xs font-bold text-[#0a1730]">م</div>
                 </div>
             </div>
         </header>
@@ -333,7 +333,7 @@
 
                 <div class="flex items-center gap-2">
                     <span class="text-xs text-gray-400">النطاق الزمني:</span>
-                    <select id="timeRangeSelect" onchange="changeTimeRange(this.value)" class="bg-gray-900 border border-gray-700 text-xs text-white rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#A8CEFF]">
+                    <select id="timeRangeSelect" onchange="changeTimeRange(this.value)" class="bg-gray-900 border border-gray-700 text-xs text-white rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#ffc94e]">
                         <option value="7">آخر 7 أيام (7 Days)</option>
                         <option value="30" selected>آخر 30 يوم (30 Days)</option>
                         <option value="90">آخر 3 أشهر (90 Days)</option>
@@ -777,7 +777,7 @@
           type: 'line',
           data: { labels: [], datasets: [
             { label: 'YouTube', data: [], borderColor: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.1)', tension: 0.4, fill: true },
-            { label: 'TikTok', data: [], borderColor: '#4A9BFF', backgroundColor: 'rgba(242,181,60, 0.1)', tension: 0.4, fill: true },
+            { label: 'TikTok', data: [], borderColor: '#f2b53c', backgroundColor: 'rgba(242,181,60, 0.1)', tension: 0.4, fill: true },
             { label: 'Facebook', data: [], borderColor: '#3b82f6', backgroundColor: 'rgba(59, 130, 246, 0.1)', tension: 0.4, fill: true }
           ]},
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
@@ -789,7 +789,7 @@
         if (shareEl) {
           shareChartInstance = new Chart(shareEl.getContext('2d'), {
             type: 'doughnut',
-            data: { labels: ['YouTube','TikTok','Facebook'], datasets: [{ data: [0,0,0], backgroundColor: ['#ef4444','#4A9BFF','#3b82f6'], borderWidth: 0, hoverOffset: 4 }] },
+            data: { labels: ['YouTube','TikTok','Facebook'], datasets: [{ data: [0,0,0], backgroundColor: ['#ef4444','#f2b53c','#3b82f6'], borderWidth: 0, hoverOffset: 4 }] },
             options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { display: false } } }
           });
         }
@@ -919,4 +919,3 @@ MouLive.start();
 <script src="gate.js" defer></script>
 </body>
 </html>
-
