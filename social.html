@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
 <script id="mvTopJS">
 (function(){
   var W='https://mou-tv-publisher.mhdslh95.workers.dev';
-  function tok(){ try{ var j=JSON.parse(localStorage.getItem('mvTok')||'null'); return j&&j.t?j.t:null; }catch(e){ return null; } }
+  function tok(){ try{ var j=null; return j&&j.t?j.t:null; }catch(e){ return null; } }
   function bdi(v){ return '<bdi dir="ltr">'+v+'</bdi>'; }
   function num(v){ return v==null?'غير متاح':bdi(Number(v).toLocaleString('en-US')); }
   function render(){
