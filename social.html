@@ -169,13 +169,14 @@ document.addEventListener('DOMContentLoaded',mark);})();
 #mvPlat .mp-post .ft{display:flex;gap:16px;border-top:1px solid #14243f;margin-top:10px;padding-top:8px;font-size:12px;color:#9aa9c7}
 #mvPlat .mp-post .ft b{color:#e6ecf8;font-weight:600}
 #mvPlat .mp-note{color:#9aa9c7;font-size:13px;line-height:1.9;text-align:center;padding:16px;border:1px dashed rgba(74,155,255,.3);border-radius:12px;background:rgba(74,155,255,.05)}
+#mvPlat .mp-src{font-size:11px;color:#7d8caa;line-height:1.8;margin-top:10px;text-align:center}
 </style>
 <section id="mvPlat" aria-label="المنصات">
   <div class="mp-hero">
     <div>
       <div class="t" id="mpTitle">حساباتك الاجتماعية</div>
       <div class="n" id="mpFollowers">غير متاح</div>
-      <div class="s" id="mpFollowersLabel">إجمالي المتابعين</div>
+      <div class="s" id="mpFollowersLabel">المتابعين</div>
     </div>
     <div class="mp-circle" id="mpCircle">—</div>
   </div>
@@ -187,48 +188,75 @@ document.addEventListener('DOMContentLoaded',mark);})();
       <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
     </div>
     <div class="mp-stat">
-      <div><div class="v" id="mpWatch">غير متاح</div><div class="l">مدة المشاهدة (بالساعات)</div></div>
-      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div><div class="v" id="mpSecond">غير متاح</div><div class="l" id="mpSecondLabel">التفاعل</div></div>
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2A5 5 0 0 0 3.2 8.6c0 4 6.4 8 8.8 9.9 2.4-1.9 8.8-5.9 8.8-9.9z"/></svg></div>
     </div>
   </div>
   <div class="mp-head"><h3>أحدث المحتوى المنشور</h3><span class="mp-pill" id="mpCount">—</span></div>
   <div id="mpPosts"></div>
+  <div class="mp-src" id="mpSrc"></div>
 </section>
 <script>
 (function(){
   var W='https://mou-tv-publisher.mhdslh95.workers.dev';
   var NA='غير متاح';
+  var TT_FEED='https://tiktok-data.surge.sh/data.json';
   var PLAT=[{k:'youtube',n:'YouTube',c:'#FF0033'},{k:'facebook',n:'Facebook',c:'#1877F2'},{k:'tiktok',n:'TikTok',c:'#22E0D6'}];
-  var CH=[], ITEMS=[], cur='youtube';
+  var CH=[], ITEMS=[], FB=null, TT=null, cur='youtube';
   function get(p){ return fetch(W+p,{credentials:'include'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
   function bdi(v){ return '<bdi dir="ltr">'+v+'</bdi>'; }
   function num(v){ if(v==null||isNaN(v)) return NA; return bdi(Number(v).toLocaleString('en-US')); }
   function ago(iso){ if(!iso) return ''; var d=(Date.now()-new Date(iso).getTime())/60000; if(d<1) return 'الآن'; if(d<60) return 'قبل '+Math.round(d)+' دقيقة'; if(d<1440) return 'قبل '+Math.round(d/60)+' ساعة'; return 'قبل '+Math.round(d/1440)+' يوم'; }
   function platOf(){ for(var i=0;i<PLAT.length;i++){ if(PLAT[i].k===cur) return PLAT[i]; } return PLAT[0]; }
+  function sum(arr,key){ var s=0,any=false; arr.forEach(function(x){ if(x&&x[key]!=null&&isFinite(Number(x[key]))){ s+=Number(x[key]); any=true; } }); return any?s:null; }
+  function ttItems(){ return TT&&TT.videos?TT.videos.filter(function(v){ return String(v.platform||'tiktok').toLowerCase()!=='youtube'; }):[]; }
   function render(){
     var p=platOf();
-    var chs=CH.filter(function(c){ return String(c.source||'').toLowerCase()===p.k; });
-    document.getElementById('mpTitle').textContent='حساباتك الاجتماعية';
     document.getElementById('mpCircle').textContent=p.n;
     document.getElementById('mpScope').textContent='أرقام '+p.n+' الحالية';
     document.getElementById('mpViewsLabel').textContent='المشاهدات على '+p.n;
     document.getElementById('mpFollowersLabel').textContent='متابعين '+p.n;
-    var subs=0,views=0,anyS=false,anyV=false;
-    chs.forEach(function(c){ if(c.subs!=null){ subs+=Number(c.subs)||0; anyS=true; } if(c.views!=null){ views+=Number(c.views)||0; anyV=true; } });
-    document.getElementById('mpFollowers').innerHTML=anyS?num(subs):NA;
-    document.getElementById('mpViews').innerHTML=anyV?num(views):NA;
-    document.getElementById('mpWatch').innerHTML=NA;
-    var ids=chs.map(function(c){ return c.id; });
-    var mine=ITEMS.filter(function(it){ return ids.indexOf(it.channelId)>=0; });
-    document.getElementById('mpCount').innerHTML=chs.length?(bdi(mine.length)+' منشور'):NA;
+    var fol=null, views=null, second=null, secondLabel='التفاعل', posts=[], count=null, note='', src='';
+    if(p.k==='youtube'){
+      var chs=CH.filter(function(c){ return String(c.source||'').toLowerCase()==='youtube'; });
+      var ids=chs.map(function(c){ return c.id; });
+      posts=ITEMS.filter(function(it){ return ids.indexOf(it.channelId)>=0; }).map(function(it){
+        return {title:it.title,thumb:it.thumb,at:it.publishedAt,views:it.views,likes:it.likes,comments:it.comments};
+      });
+      fol=sum(chs,'subs'); views=sum(chs,'views');
+      secondLabel='مدة المشاهدة (بالساعات)';
+      count=posts.length?posts.length:null;
+      if(!chs.length) note='مفيش قناة YouTube مربوطة على اللوحة، فالأرقام مش معروضة.';
+      src='المصدر: /api/channels و /api/mine';
+    } else if(p.k==='facebook'){
+      if(FB&&FB.ok){ fol=(FB.followers==null?null:FB.followers); views=(FB.views==null?null:FB.views);
+        note='قائمة منشورات فيسبوك مش متاحة من اللوحة، فمفيش ليستة تحت.';
+        src='المصدر: /api/fb/stats — صفحة '+(FB.pageName||'')+(FB.notes&&FB.notes.length?' · '+FB.notes.join(' · '):'');
+      } else { note='مش قادرين نجيب أرقام Facebook دلوقتي.'; }
+    } else {
+      var vs=ttItems();
+      fol=null; views=sum(vs,'views'); second=sum(vs,'likes'); secondLabel='لايكات TikTok';
+      posts=vs.slice().sort(function(a,b){ return String(b.postedISO||'').localeCompare(String(a.postedISO||'')); }).map(function(v){
+        return {title:(v.caption||'').slice(0,90),thumb:v.thumb,at:v.postedISO,views:v.views,likes:v.likes,comments:v.comments};
+      });
+      count=posts.length?posts.length:null;
+      if(!TT) note='مش قادرين نجيب فيد TikTok دلوقتي.';
+      else if(!vs.length) note='الفيد موجود بس مفيش فيديوهات TikTok فيه.';
+      src='المصدر: فيد TikTok Studio (تحديث '+(TT&&TT.updated?TT.updated:'')+') — عدد المتابعين مش موجود في الفيد فمش معروض.';
+    }
+    document.getElementById('mpFollowers').innerHTML=fol==null?NA:num(fol);
+    document.getElementById('mpViews').innerHTML=views==null?NA:num(views);
+    document.getElementById('mpSecond').innerHTML=second==null?NA:num(second);
+    document.getElementById('mpSecondLabel').textContent=secondLabel;
+    document.getElementById('mpCount').innerHTML=count==null?NA:(bdi(count)+' منشور');
+    document.getElementById('mpSrc').innerHTML=src;
     var box=document.getElementById('mpPosts');
-    if(!chs.length){ box.innerHTML='<div class="mp-note">أرقام '+p.n+' مش متاحة في العرض ده دلوقتي. مش بنعرض أرقام منصة تانية مكانها، وهنعرضها أول ما تتوفر في اللوحة.</div>'; return; }
-    if(!mine.length){ box.innerHTML='<div class="mp-note">القناة مربوطة بس مفيش محتوى منشور راجع من '+p.n+' في الرد الحالي.</div>'; return; }
-    box.innerHTML=mine.slice(0,5).map(function(it){
-      return '<div class="mp-post"><div class="row"><div class="tx"><div class="ti">'+(it.title||'')+'</div><div class="tm">'+ago(it.publishedAt)+'</div></div>'+
+    if(!posts.length){ box.innerHTML='<div class="mp-note">'+(note||'مفيش محتوى منشور راجع من '+p.n+' دلوقتي.')+'</div>'; return; }
+    box.innerHTML=posts.slice(0,5).map(function(it){
+      return '<div class="mp-post"><div class="row"><div class="tx"><div class="ti">'+(it.title||'')+'</div><div class="tm">'+ago(it.at)+'</div></div>'+
         (it.thumb?'<img src="'+it.thumb+'" alt="" loading="lazy">':'')+'</div>'+
         '<div class="ft"><span>مشاهدات <b>'+num(it.views)+'</b></span><span>لايكات <b>'+num(it.likes)+'</b></span><span>تعليقات <b>'+num(it.comments)+'</b></span></div></div>';
-    }).join('');
+    }).join('')+(note?'<div class="mp-src">'+note+'</div>':'');
   }
   var chips=document.getElementById('mpChips');
   PLAT.forEach(function(p,i){
@@ -243,11 +271,15 @@ document.addEventListener('DOMContentLoaded',mark);})();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',hideOld); else hideOld();
   render();
-  Promise.all([get('/api/channels'),get('/api/mine')]).then(function(res){
-    CH=(res[0].channels||[]); ITEMS=(res[1].items||[]); render();
-  }).catch(function(){ document.getElementById('mpFollowers').innerHTML=NA; document.getElementById('mpViews').innerHTML=NA; document.getElementById('mpPosts').innerHTML='<div class="mp-note">مش قادرين نجيب البيانات دلوقتي.</div>'; });
+  Promise.allSettled([
+    get('/api/channels').then(function(j){ CH=j.channels||[]; }),
+    get('/api/mine').then(function(j){ ITEMS=j.items||[]; }),
+    get('/api/fb/stats').then(function(j){ FB=j; }),
+    get('/api/media?u='+encodeURIComponent(TT_FEED)).then(function(j){ TT=j; })
+  ]).then(function(){ render(); });
 })();
 </script>
+
 
 
 <section class="platforms">
