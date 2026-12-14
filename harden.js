@@ -296,3 +296,23 @@
     }
   } catch (e) {}
 })();
+
+
+/* 12) warm the shared endpoints once per session so tab switches are instant */
+(function () {
+  try {
+    if (sessionStorage.getItem('mvWarm') === '1') return;
+    var W = 'https://mou-tv-publisher.mhdslh95.workers.dev';
+    var EPS = ['/api/channels', '/api/mine', '/api/daily', '/api/alerts?days=7', '/api/offices', '/api/today'];
+    var go = function () {
+      sessionStorage.setItem('mvWarm', '1');
+      for (var i = 0; i < EPS.length; i++) {
+        (function (p) {
+          try { fetch(W + p, { credentials: 'include' }).catch(function () {}); } catch (e) {}
+        })(EPS[i]);
+      }
+    };
+    if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 });
+    else setTimeout(go, 1800);
+  } catch (e) {}
+})();
