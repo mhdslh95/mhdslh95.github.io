@@ -94,6 +94,25 @@
     for (var j = 0; kids && j < kids.length; j++) scrub(kids[j]);
   }
   window.mvScrub = scrub;
+
+  /* 5) one uniform back-to-home control: fixed bottom-left on every page except home */
+  try {
+    var path = location.pathname.replace(/\/+$/, '');
+    var isHome = (path === '' || path === '/index.html');
+    if (!isHome) {
+      var addBack = function () {
+        if (document.getElementById('mvBackHome')) return;
+        var a = document.createElement('a');
+        a.id = 'mvBackHome';
+        a.href = '/';
+        a.setAttribute('aria-label', 'الرئيسية');
+        a.textContent = '\u2039 الرئيسية';
+        a.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:1px solid rgba(74,155,255,.35);background:rgba(10,26,56,.92);color:#EAF2FF;font:600 13px/1 Cairo,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)';
+        document.body.appendChild(a);
+      };
+      if (document.body) addBack(); else document.addEventListener('DOMContentLoaded', addBack);
+    }
+  } catch (e) {}
   try {
     var mo = new MutationObserver(function (muts) {
       for (var i = 0; i < muts.length; i++) {
