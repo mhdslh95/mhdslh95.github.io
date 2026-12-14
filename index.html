@@ -144,7 +144,7 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
   'use strict';
   var W='https://mou-tv-publisher.mhdslh95.workers.dev';
   var NA='غير متاح';
-  function token(){ try{ var j=JSON.parse(localStorage.getItem('mvTok')||'null'); return j&&j.t?j.t:null; }catch(e){ return null; } }
+  function token(){ try{ var j=null; return j&&j.t?j.t:null; }catch(e){ return null; } }
   function get(path){
     var h={}; var t=token(); if(t) h['x-mou-tv-session']=t;
     return fetch(W+path,{credentials:'include',cache:'default',headers:h}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
@@ -196,7 +196,7 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
     var gate=document.getElementById('gate'), form=document.getElementById('gateForm');
     var inp=document.getElementById('gatePass'), btn=document.getElementById('gateGo'), msg=document.getElementById('gateMsg');
     function tok(){
-      try{ var j=JSON.parse(localStorage.getItem('mvTok')||'null');
+      try{ var j=null;
         if(!j||!j.t) return null;
         if(j.e && j.e>0 && j.e*1000 < Date.now()){ localStorage.removeItem('mvTok'); return null; }
         return j.t;
@@ -234,7 +234,7 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
         btn.disabled=false;
         if(r.ok){
           r.json().then(function(j){
-            try{ if(j&&j.token) localStorage.setItem('mvTok',JSON.stringify({t:j.token,e:j.expiresAt||0})); }catch(e){}
+            try{ void 0; /* session is an httpOnly cookie */ }catch(e){}
           }).then(function(){
             if(msg) msg.textContent=''; inp.value='';
             var qs=new URLSearchParams(location.search), nx=qs.get('next');
@@ -262,7 +262,7 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
 <script id="mvAlertsJS">
 (function(){
   var W='https://mou-tv-publisher.mhdslh95.workers.dev';
-  function tok(){ try{ var j=JSON.parse(localStorage.getItem('mvTok')||'null'); return j&&j.t?j.t:null; }catch(e){ return null; } }
+  function tok(){ try{ var j=null; return j&&j.t?j.t:null; }catch(e){ return null; } }
   function bdi(v){ return '<bdi dir="ltr">'+v+'</bdi>'; }
   function num(v){ return bdi(Number(v||0).toLocaleString('en-US')); }
   function line(txt,kind){
