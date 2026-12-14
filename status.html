@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فحص الاتصال · MOU TV</title>
+<style>
+body{background:#06112b;color:#e6ecf8;font-family:Cairo,system-ui,-apple-system,sans-serif;margin:0;padding:14px;font-size:14px;line-height:1.8}
+h1{font-size:18px;margin:0 0 6px}
+.meta{color:#9aa9c7;font-size:12px;margin-bottom:12px;word-break:break-all}
+.row{background:#08152f;border:1px solid #1c3158;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.name{font-weight:700;font-size:13px}
+.code{float:left;font-weight:700;font-size:12px;padding:1px 8px;border-radius:8px;background:#0a1a38;border:1px solid #203d70}
+.ok{color:#22C55E;border-color:#22C55E}
+.bad{color:#EF4444;border-color:#EF4444}
+.body{color:#b6c0d0;font-size:12px;margin-top:6px;word-break:break-word;white-space:pre-wrap;max-height:140px;overflow:auto;direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+<h1>فحص الاتصال بالوركر</h1>
+<div class="meta" id="meta"></div>
+<div id="out"></div>
+<script>
+(function () {
+  var W = 'https://mou-tv-publisher.mhdslh95.workers.dev';
+  var EPS = [
+    ['/api/session', 'الجلسة'],
+    ['/api/channels', 'القنوات'],
+    ['/api/mine', 'البيانات الأساسية'],
+    ['/api/daily', 'اليومي'],
+    ['/api/alerts?days=7', 'التنبيهات'],
+    ['/api/offices', 'المكاتب'],
+    ['/api/ai/status', 'حالة الذكاء الاصطناعي'],
+    ['/api/today', 'ملخص اليوم']
+  ];
+  var out = document.getElementById('out');
+  document.getElementById('meta').textContent =
+    'الصفحة: ' + location.href + '\nالوركر: ' + W + '\nالوقت: ' + new Date().toISOString() +
+    '\nالمتصفح: ' + navigator.userAgent;
+
+  function add(name, url, code, text, ms) {
+    var d = document.createElement('div');
+    d.className = 'row';
+    var cls = (code >= 200 && code < 300) ? 'ok' : 'bad';
+    d.innerHTML = '<span class="code ' + cls + '">' + code + ' · ' + ms + 'ms</span>' +
+      '<div class="name">' + name + '</div>' +
+      '<div class="body"></div>';
+    d.querySelector('.body').textContent = url + '\n' + text;
+    out.appendChild(d);
+  }
+
+  function one(path, name) {
+    var url = W + path;
+    var t0 = Date.now();
+    return fetch(url, { credentials: 'include', cache: 'no-store' })
+      .then(function (r) {
+        return r.text().then(function (txt) {
+          add(name, path, r.status, txt.slice(0, 200), Date.now() - t0);
+        });
+      })
+      .catch(function (e) {
+        add(name, path, 'ERR', String(e && e.message ? e.message : e), Date.now() - t0);
+      });
+  }
+
+  var p = Promise.resolve();
+  EPS.forEach(function (pair) { p = p.then(function () { return one(pair[0], pair[1]); }); });
+  p.then(function () {
+    var d = document.createElement('div');
+    d.className = 'row';
+    d.innerHTML = '<div class="name">تم الفحص</div><div class="body">لو كل النداءات ERR يبقى الشبكة أو CORS. لو الكود 401/403 يبقى الجلسة. لو 200 ومفيش بيانات يبقى الرد نفسه.</div>';
+    out.appendChild(d);
+  });
+
+  try {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) {
+        rs.forEach(function (r) { r.unregister(); });
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
