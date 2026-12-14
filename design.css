@@ -136,3 +136,14 @@ button.navItem[data-pg="reports"],button.navItem[data-pg="automation"],button.na
   box-shadow:none!important;
 }
 .mt-chip.exit{color:#4A9BFF!important;border-color:rgba(74,155,255,.4)!important}
+
+/* ===== unified blue language, part 2: active states, brand icon, no gold anywhere ===== */
+a.active,button.active,.chip.active,.tab.active,.h-bottom a.active,#mvTabBar a.active{
+  background-image:none!important;
+  background:rgba(74,155,255,.16)!important;
+  color:#4A9BFF!important;
+  box-shadow:inset 0 0 0 1px rgba(74,155,255,.42)!important;
+  border-color:rgba(74,155,255,.42)!important;
+}
+.hbrandIcon,.hbrand small{background-image:none!important;color:#4A9BFF!important;border-color:rgba(74,155,255,.4)!important}
+.hbrandIcon svg{stroke:#4A9BFF!important}
