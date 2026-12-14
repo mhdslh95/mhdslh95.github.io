@@ -28,14 +28,17 @@
     gate.classList.remove('off');
   }
   var t0=tok();
-  if(t0){ signedIn(); }
-  var hdr={}; if(t0) hdr['x-mou-tv-session']=t0;
-  fetch(W+'/api/session',{cache:'no-store',credentials:'include',headers:hdr}).then(function(r){
-    if(r.status===200){ signedIn(); return; }
+  if(t0){
+    signedIn();
+    var hdr={'x-mou-tv-session':t0};
+    fetch(W+'/api/session',{cache:'no-store',credentials:'include',headers:hdr}).then(function(r){
+      if(r.status===200) return;
+      try{ localStorage.removeItem('mvTok'); }catch(e){}
+      if(home){ needCode('الجلسة انتهت. اكتب الكود تاني.'); } else { toHome(); }
+    }).catch(function(){});
+  } else {
     if(home){ needCode(''); } else { toHome(); }
-  }).catch(function(){
-    if(t0){ signedIn(); } else if(home){ needCode('مش قادر أوصل للسيرفر.'); } else { toHome(); }
-  });
+  }
   if(!form) return;
   form.addEventListener('submit', function(e){
     e.preventDefault();
