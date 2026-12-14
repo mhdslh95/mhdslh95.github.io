@@ -163,3 +163,7 @@ html body #hBottom a.active,html body #hBottom button.active{
   background:rgba(74,155,255,.16)!important;
   color:#4A9BFF!important;
 }
+
+/* ===== instant navigation: no boot splash, no full-screen loader between pages ===== */
+#hSplash{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.hsp-in,#hSplash *{display:none!important}
