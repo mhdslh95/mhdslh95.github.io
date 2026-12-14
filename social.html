@@ -243,8 +243,8 @@ document.addEventListener('DOMContentLoaded',mark);})();
     } else {
       var vs=ttItems();
       fol=2; views=TT_FOL.mouhsalah95; second=TT_FOL.enggrz;
-      viewsLabel='متابعين @mouhsalah95';
-      secondLabel='متابعين @enggrz';
+      viewsLabel='متابعين <bdi dir="ltr">@mouhsalah95</bdi>';
+      secondLabel='متابعين <bdi dir="ltr">@enggrz</bdi>';
       posts=vs.slice().sort(function(a,b){ return String(b.postedISO||'').localeCompare(String(a.postedISO||'')); }).map(function(v){
         return {title:(v.caption||'').slice(0,90),thumb:v.thumb,at:v.postedISO,views:v.views,likes:v.likes,comments:v.comments};
       });
@@ -258,11 +258,11 @@ document.addEventListener('DOMContentLoaded',mark);})();
       src='المصدر: فيد TikTok Studio (تحديث '+(TT&&TT.updated?TT.updated:'')+')'+(accTxt?' — الحسابات: '+accTxt:'');
     }
     document.getElementById('mpWhy').textContent=why;
-    document.getElementById('mpViewsLabel').textContent=viewsLabel;
+    document.getElementById('mpViewsLabel').innerHTML=viewsLabel;
     document.getElementById('mpFollowers').innerHTML=fol==null?NA:num(fol);
     document.getElementById('mpViews').innerHTML=views==null?NA:num(views);
     document.getElementById('mpSecond').innerHTML=second==null?NA:num(second);
-    document.getElementById('mpSecondLabel').textContent=secondLabel;
+    document.getElementById('mpSecondLabel').innerHTML=secondLabel;
     document.getElementById('mpIcon2').innerHTML=(p.k==='youtube')?ICO_CLOCK:ICO_HEART;
     document.getElementById('mpCount').innerHTML=count==null?NA:(bdi(count)+' منشور');
     document.getElementById('mpSrc').innerHTML=src;
@@ -295,6 +295,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
   ]).then(function(){ render(); });
 })();
 </script>
+
 
 
 
