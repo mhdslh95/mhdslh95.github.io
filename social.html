@@ -189,7 +189,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
     </div>
     <div class="mp-stat">
       <div><div class="v" id="mpSecond">غير متاح</div><div class="l" id="mpSecondLabel">التفاعل</div></div>
-      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2A5 5 0 0 0 3.2 8.6c0 4 6.4 8 8.8 9.9 2.4-1.9 8.8-5.9 8.8-9.9z"/></svg></div>
+      <div class="ic" id="mpIcon2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2A5 5 0 0 0 3.2 8.6c0 4 6.4 8 8.8 9.9 2.4-1.9 8.8-5.9 8.8-9.9z"/></svg></div>
     </div>
   </div>
   <div class="mp-head"><h3>أحدث المحتوى المنشور</h3><span class="mp-pill" id="mpCount">—</span></div>
@@ -200,6 +200,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
 (function(){
   var W='https://mou-tv-publisher.mhdslh95.workers.dev';
   var NA='غير متاح';
+  var ICO_CLOCK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', ICO_HEART='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2A5 5 0 0 0 3.2 8.6c0 4 6.4 8 8.8 9.9 2.4-1.9 8.8-5.9 8.8-9.9z"/></svg>';
   var TT_FEED='https://tiktok-data.surge.sh/data.json';
   var PLAT=[{k:'youtube',n:'YouTube',c:'#FF0033'},{k:'facebook',n:'Facebook',c:'#1877F2'},{k:'tiktok',n:'TikTok',c:'#22E0D6'}];
   var CH=[], ITEMS=[], FB=null, TT=null, cur='youtube';
@@ -248,6 +249,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
     document.getElementById('mpViews').innerHTML=views==null?NA:num(views);
     document.getElementById('mpSecond').innerHTML=second==null?NA:num(second);
     document.getElementById('mpSecondLabel').textContent=secondLabel;
+    document.getElementById('mpIcon2').innerHTML=(p.k==='youtube')?ICO_CLOCK:ICO_HEART;
     document.getElementById('mpCount').innerHTML=count==null?NA:(bdi(count)+' منشور');
     document.getElementById('mpSrc').innerHTML=src;
     var box=document.getElementById('mpPosts');
@@ -279,6 +281,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
   ]).then(function(){ render(); });
 })();
 </script>
+
 
 
 
