@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحديث الموقع · MOU TV</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="design.css">
+<style>
+body{background:#06112b;color:#e6ecf8;font-family:Cairo,system-ui,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.box{max-width:420px;width:100%;background:#08152f;border:1px solid #1c3158;border-radius:16px;padding:24px;text-align:center}
+h1{font-size:20px;margin:0 0 8px}
+p{color:#9aa9c7;font-size:14px;line-height:1.9;margin:0 0 16px}
+#log{font-size:13px;color:#4A9BFF;min-height:22px;margin-bottom:16px}
+a.btn{display:inline-block;background:#4A9BFF;color:#0a1730;font-weight:700;padding:12px 22px;border-radius:12px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>تحديث الموقع</h1>
+  <p>الصفحة دي بتمسح النسخة القديمة المحفوظة على جهازك وتحمّل أحدث نسخة. اضغط الزرار لو ما اتنقلش لوحده.</p>
+  <div id="log">جاري المسح…</div>
+  <a class="btn" href="/">افتح الموقع</a>
+</div>
+<script>
+(function () {
+  var log = document.getElementById('log');
+  function done() {
+    log.textContent = 'تم. بنحوّلك للموقع…';
+    setTimeout(function () { location.replace('/?fresh=' + Date.now()); }, 1200);
+  }
+  var jobs = [];
+  try {
+    if ('serviceWorker' in navigator) {
+      jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+        return Promise.all(rs.map(function (r) { return r.unregister(); }));
+      }).catch(function () {}));
+    }
+  } catch (e) {}
+  try {
+    if (window.caches && caches.keys) {
+      jobs.push(caches.keys().then(function (ks) {
+        return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+      }).catch(function () {}));
+    }
+  } catch (e) {}
+  try {
+    Object.keys(localStorage).forEach(function (k) { if (/^(mv|mvc|hub)/i.test(k)) localStorage.removeItem(k); });
+    Object.keys(sessionStorage).forEach(function (k) { if (/^(mv|mvc|hub)/i.test(k)) sessionStorage.removeItem(k); });
+  } catch (e) {}
+  Promise.all(jobs).then(done, done);
+})();
+</script>
+</body>
+</html>
