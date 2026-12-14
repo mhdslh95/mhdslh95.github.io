@@ -155,3 +155,11 @@ html body a.active,html body button.active,html body .h-bottom a.active,html bod
   color:#4A9BFF!important;
   box-shadow:inset 0 0 0 1px rgba(74,155,255,.42)!important;
 }
+
+/* ===== unified blue language, part 4: the legacy bottom bar must not show through ===== */
+html body #hBottom.h-bottom,html body nav#hBottom{display:none!important}
+html body #hBottom a.active,html body #hBottom button.active{
+  background-image:none!important;
+  background:rgba(74,155,255,.16)!important;
+  color:#4A9BFF!important;
+}
