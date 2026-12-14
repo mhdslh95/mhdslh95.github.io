@@ -78,7 +78,7 @@
           return res;
         });
       }
-      return _p.then(function (res) { try { if (res && res.status === 401 && _url.indexOf('/api/') >= 0 && _url.indexOf('/api/login') < 0 && _url.indexOf('/api/session') < 0 && window.mvShowGate) { window.mvShowGate(); } } catch (e) {} return res; });
+      return _p.then(function (res) { try { if (res && res.status === 401 && _url.indexOf('/api/') >= 0 && _url.indexOf('/api/login') < 0 && _url.indexOf('/api/session') < 0 && window.mvShowGate) { window.mvShowGate(); } } catch (e) {} return res; }, function (err) { try { if (_url.indexOf('/api/') >= 0 && _url.indexOf('/api/login') < 0 && window.mvShowGate) { window.mvShowGate(); } } catch (e) {} throw err; });
       };
     }
   } catch (e) {}
