@@ -368,7 +368,6 @@
 /* 14) comments page: say what the empty area is waiting for, instead of a blank panel */
 (function () {
   try {
-    if ((document.body.getAttribute('data-page') || '') !== 'comments') return;
     var tries = 0;
     function chk() {
       var bs = document.querySelectorAll('button'), btn = null;
@@ -383,7 +382,8 @@
       if (card && card.parentNode) card.parentNode.insertBefore(d, card.nextSibling); else document.body.appendChild(d);
       btn.addEventListener('click', function () { var h = document.getElementById('mvCmHint'); if (h && h.parentNode) h.parentNode.removeChild(h); });
     }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', chk); else chk();
+    function mvCmStart() { try { if ((document.body.getAttribute('data-page') || '') !== 'comments') return; } catch (e) {} chk(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mvCmStart); else mvCmStart();
   } catch (e) {}
 })();
 
