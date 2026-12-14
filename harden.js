@@ -231,3 +231,19 @@
   }
   chk();
 })();
+
+
+/* 9) compatibility: pages used to ship their own bottom bar; keep an inert placeholder
+      so any script (including a stale cached one) that queries #hBottom cannot throw */
+(function () {
+  try {
+    if (document.getElementById('hBottom')) return;
+    var ph = document.createElement('nav');
+    ph.id = 'hBottom';
+    ph.className = 'h-bottom';
+    ph.setAttribute('aria-hidden', 'true');
+    ph.style.cssText = 'display:none!important;visibility:hidden!important';
+    var host = document.body || document.documentElement;
+    host.appendChild(ph);
+  } catch (e) {}
+})();
