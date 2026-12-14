@@ -110,7 +110,20 @@
         a.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:1px solid rgba(74,155,255,.35);background:rgba(10,26,56,.92);color:#EAF2FF;font:600 13px/1 Cairo,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)';
         document.body.appendChild(a);
       };
-      if (document.body) addBack(); else document.addEventListener('DOMContentLoaded', addBack);
+      var hideDup = function () {
+        var as = document.querySelectorAll('a[href="/"], a[href="index.html"], a[href="/index.html"]');
+        for (var i = 0; i < as.length; i++) {
+          var a = as[i];
+          if (a.id === 'mvBackHome') continue;
+          var t = String(a.textContent || '').trim();
+          if (t.indexOf('الرئيسية') >= 0 && t.length <= 24) {
+            a.style.display = 'none';
+            a.setAttribute('data-mv-hidden-back', '1');
+          }
+        }
+      };
+      var boot = function () { addBack(); hideDup(); setTimeout(hideDup, 1200); setTimeout(hideDup, 3000); };
+      if (document.body) boot(); else document.addEventListener('DOMContentLoaded', boot);
     }
   } catch (e) {}
   try {
