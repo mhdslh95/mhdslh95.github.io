@@ -56,7 +56,8 @@ h1{font-size:18px;margin:0 0 6px}
     return fetch(url, { credentials: 'include', cache: 'no-store' })
       .then(function (r) {
         return r.text().then(function (txt) {
-          add(name, path, r.status, maskTokens(txt).slice(0, 200), Date.now() - t0);
+          var summaryOnly = ''; try { var j = JSON.parse(txt); summaryOnly = [('ok' in j) ? ('ok=' + j.ok) : '', j.reason ? ('reason=' + j.reason) : '', (j.count != null) ? ('count=' + j.count) : ''].filter(Boolean).join(' \u00b7 '); } catch (e) { summaryOnly = '(not json)'; }
+          add(name, path, r.status, summaryOnly, Date.now() - t0);
         });
       })
       .catch(function (e) {
