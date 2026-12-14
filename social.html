@@ -147,14 +147,14 @@ document.addEventListener('DOMContentLoaded',mark);})();
 #mvPlat .mp-hero .t{font-size:15px;font-weight:700;color:#e6ecf8}
 #mvPlat .mp-hero .n{font-size:30px;font-weight:800;color:#4A9BFF;line-height:1.1;margin-top:4px}
 #mvPlat .mp-hero .s{font-size:12px;color:#9aa9c7;margin-top:2px}
-#mvPlat .mp-circle{width:92px;height:92px;border-radius:50%;border:2px solid rgba(74,155,255,.55);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,rgba(74,155,255,.22),rgba(74,155,255,.04));font-size:26px;font-weight:800;color:#4A9BFF;flex:0 0 auto}
+#mvPlat .mp-circle{width:92px;height:92px;border-radius:50%;border:2px solid rgba(74,155,255,.55);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,rgba(74,155,255,.22),rgba(74,155,255,.04));font-size:15px;font-weight:800;color:#4A9BFF;flex:0 0 auto;text-align:center;line-height:1.3;padding:6px;box-sizing:border-box}
 #mvPlat .mp-chips{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
 #mvPlat .mp-chip{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:12px;background:#0a1a38;border:1px solid #1c3158;color:#c7d0de;font-size:13px;cursor:pointer}
 #mvPlat .mp-chip.on{border-color:rgba(74,155,255,.6);background:rgba(74,155,255,.16);color:#4A9BFF;font-weight:700}
 #mvPlat .mp-dot{width:10px;height:10px;border-radius:50%}
 #mvPlat .mp-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
 #mvPlat .mp-head h3{font-size:15px;color:#e6ecf8;margin:0}
-#mvPlat .mp-pill{font-size:12px;color:#9aa9c7;border:1px solid #1c3158;border-radius:10px;padding:4px 10px;background:#0a1a38}
+#mvPlat .mp-pill{font-size:11px;color:#9aa9c7;border:1px solid #1c3158;border-radius:10px;padding:4px 10px;background:#0a1a38}
 #mvPlat .mp-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #mvPlat .mp-stat{background:#08152f;border:1px solid #1c3158;border-radius:14px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 #mvPlat .mp-stat .v{font-size:22px;font-weight:800;color:#e6ecf8}
@@ -168,21 +168,22 @@ document.addEventListener('DOMContentLoaded',mark);})();
 #mvPlat .mp-post img{width:78px;height:58px;object-fit:cover;border-radius:10px;border:1px solid #1c3158;flex:0 0 auto;background:#0a1a38}
 #mvPlat .mp-post .ft{display:flex;gap:16px;border-top:1px solid #14243f;margin-top:10px;padding-top:8px;font-size:12px;color:#9aa9c7}
 #mvPlat .mp-post .ft b{color:#e6ecf8;font-weight:600}
+#mvPlat .mp-note{color:#9aa9c7;font-size:13px;line-height:1.9;text-align:center;padding:16px;border:1px dashed rgba(74,155,255,.3);border-radius:12px;background:rgba(74,155,255,.05)}
 </style>
 <section id="mvPlat" aria-label="المنصات">
   <div class="mp-hero">
     <div>
-      <div class="t">حساباتك الاجتماعية</div>
+      <div class="t" id="mpTitle">حساباتك الاجتماعية</div>
       <div class="n" id="mpFollowers">غير متاح</div>
-      <div class="s">إجمالي المتابعين</div>
+      <div class="s" id="mpFollowersLabel">إجمالي المتابعين</div>
     </div>
     <div class="mp-circle" id="mpCircle">—</div>
   </div>
   <div class="mp-chips" id="mpChips"></div>
-  <div class="mp-head"><h3>نظرة عامة</h3><span class="mp-pill">آخر 28 يوم</span></div>
+  <div class="mp-head"><h3>نظرة عامة</h3><span class="mp-pill" id="mpScope">أرقام المنصة الحالية</span></div>
   <div class="mp-two">
     <div class="mp-stat">
-      <div><div class="v" id="mpViews">غير متاح</div><div class="l">المشاهدات</div></div>
+      <div><div class="v" id="mpViews">غير متاح</div><div class="l" id="mpViewsLabel">المشاهدات</div></div>
       <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
     </div>
     <div class="mp-stat">
@@ -197,16 +198,43 @@ document.addEventListener('DOMContentLoaded',mark);})();
 (function(){
   var W='https://mou-tv-publisher.mhdslh95.workers.dev';
   var NA='غير متاح';
+  var PLAT=[{k:'youtube',n:'YouTube',c:'#FF0033'},{k:'facebook',n:'Facebook',c:'#1877F2'},{k:'tiktok',n:'TikTok',c:'#22E0D6'}];
+  var CH=[], ITEMS=[], cur='youtube';
   function get(p){ return fetch(W+p,{credentials:'include'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
   function bdi(v){ return '<bdi dir="ltr">'+v+'</bdi>'; }
   function num(v){ if(v==null||isNaN(v)) return NA; return bdi(Number(v).toLocaleString('en-US')); }
   function ago(iso){ if(!iso) return ''; var d=(Date.now()-new Date(iso).getTime())/60000; if(d<1) return 'الآن'; if(d<60) return 'قبل '+Math.round(d)+' دقيقة'; if(d<1440) return 'قبل '+Math.round(d/60)+' ساعة'; return 'قبل '+Math.round(d/1440)+' يوم'; }
-  var PL=[['YouTube','#FF0033'],['Facebook','#1877F2'],['TikTok','#22E0D6']];
+  function platOf(){ for(var i=0;i<PLAT.length;i++){ if(PLAT[i].k===cur) return PLAT[i]; } return PLAT[0]; }
+  function render(){
+    var p=platOf();
+    var chs=CH.filter(function(c){ return String(c.source||'').toLowerCase()===p.k; });
+    document.getElementById('mpTitle').textContent='حساباتك الاجتماعية';
+    document.getElementById('mpCircle').textContent=p.n;
+    document.getElementById('mpScope').textContent='أرقام '+p.n+' الحالية';
+    document.getElementById('mpViewsLabel').textContent='المشاهدات على '+p.n;
+    document.getElementById('mpFollowersLabel').textContent='متابعين '+p.n;
+    var subs=0,views=0,anyS=false,anyV=false;
+    chs.forEach(function(c){ if(c.subs!=null){ subs+=Number(c.subs)||0; anyS=true; } if(c.views!=null){ views+=Number(c.views)||0; anyV=true; } });
+    document.getElementById('mpFollowers').innerHTML=anyS?num(subs):NA;
+    document.getElementById('mpViews').innerHTML=anyV?num(views):NA;
+    document.getElementById('mpWatch').innerHTML=NA;
+    var ids=chs.map(function(c){ return c.id; });
+    var mine=ITEMS.filter(function(it){ return ids.indexOf(it.channelId)>=0; });
+    document.getElementById('mpCount').innerHTML=chs.length?(bdi(mine.length)+' منشور'):NA;
+    var box=document.getElementById('mpPosts');
+    if(!chs.length){ box.innerHTML='<div class="mp-note">مفيش بيانات '+p.n+' متاحة دلوقتي — مفيش قناة '+p.n+' مربوطة على اللوحة. الأرقام مش معروضة لأنها غير متاحة، ومش بديل عنها أرقام منصة تانية.</div>'; return; }
+    if(!mine.length){ box.innerHTML='<div class="mp-note">القناة مربوطة بس مفيش محتوى منشور راجع من '+p.n+' في الرد الحالي.</div>'; return; }
+    box.innerHTML=mine.slice(0,5).map(function(it){
+      return '<div class="mp-post"><div class="row"><div class="tx"><div class="ti">'+(it.title||'')+'</div><div class="tm">'+ago(it.publishedAt)+'</div></div>'+
+        (it.thumb?'<img src="'+it.thumb+'" alt="" loading="lazy">':'')+'</div>'+
+        '<div class="ft"><span>مشاهدات <b>'+num(it.views)+'</b></span><span>لايكات <b>'+num(it.likes)+'</b></span><span>تعليقات <b>'+num(it.comments)+'</b></span></div></div>';
+    }).join('');
+  }
   var chips=document.getElementById('mpChips');
-  PL.forEach(function(p,i){
-    var b=document.createElement('div'); b.className='mp-chip'+(i===0?' on':'');
-    b.innerHTML='<span class="mp-dot" style="background:'+p[1]+'"></span>'+p[0];
-    b.addEventListener('click',function(){ var all=chips.querySelectorAll('.mp-chip'); for(var k=0;k<all.length;k++) all[k].className='mp-chip'; b.className='mp-chip on'; });
+  PLAT.forEach(function(p,i){
+    var b=document.createElement('div'); b.className='mp-chip'+(i===0?' on':''); b.setAttribute('data-k',p.k);
+    b.innerHTML='<span class="mp-dot" style="background:'+p.c+'"></span>'+p.n;
+    b.addEventListener('click',function(){ var all=chips.querySelectorAll('.mp-chip'); for(var k=0;k<all.length;k++) all[k].className='mp-chip'; b.className='mp-chip on'; cur=p.k; render(); });
     chips.appendChild(b);
   });
   function hideOld(){
@@ -214,25 +242,13 @@ document.addEventListener('DOMContentLoaded',mark);})();
     var cards=document.querySelectorAll('.pcard'); if(cards.length&&cards[0].parentNode) cards[0].parentNode.style.display='none';
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',hideOld); else hideOld();
-  get('/api/channels').then(function(j){
-    var ch=j.channels||[], subs=0, views=0, anyS=false, anyV=false;
-    ch.forEach(function(c){ if(c.subs!=null){ subs+=Number(c.subs)||0; anyS=true; } if(c.views!=null){ views+=Number(c.views)||0; anyV=true; } });
-    document.getElementById('mpFollowers').innerHTML=anyS?num(subs):NA;
-    document.getElementById('mpCircle').innerHTML=ch.length?bdi(ch.length):'—';
-    document.getElementById('mpViews').innerHTML=anyV?num(views):NA;
-    document.getElementById('mpCount').innerHTML=ch.length?bdi(ch.length)+' قناة':NA;
-  }).catch(function(){ document.getElementById('mpFollowers').innerHTML=NA; document.getElementById('mpViews').innerHTML=NA; });
-  get('/api/mine').then(function(j){
-    var items=(j.items||[]).slice(0,5), box=document.getElementById('mpPosts');
-    if(!items.length){ box.innerHTML='<div class="mp-post"><div class="ti" style="color:#9aa9c7">لسه مفيش محتوى منشور على القنوات المتصلة.</div></div>'; return; }
-    box.innerHTML=items.map(function(it){
-      return '<div class="mp-post"><div class="row"><div class="tx"><div class="ti">'+(it.title||'')+'</div><div class="tm">'+ago(it.publishedAt)+'</div></div>'+
-        (it.thumb?'<img src="'+it.thumb+'" alt="" loading="lazy">':'')+'</div>'+
-        '<div class="ft"><span>مشاهدات <b>'+num(it.views)+'</b></span><span>لايكات <b>'+num(it.likes)+'</b></span><span>تعليقات <b>'+num(it.comments)+'</b></span></div></div>';
-    }).join('');
-  }).catch(function(){ document.getElementById('mpPosts').innerHTML='<div class="mp-post"><div class="ti" style="color:#9aa9c7">مش قادرين نجيب المحتوى دلوقتي.</div></div>'; });
+  render();
+  Promise.all([get('/api/channels'),get('/api/mine')]).then(function(res){
+    CH=(res[0].channels||[]); ITEMS=(res[1].items||[]); render();
+  }).catch(function(){ document.getElementById('mpFollowers').innerHTML=NA; document.getElementById('mpViews').innerHTML=NA; document.getElementById('mpPosts').innerHTML='<div class="mp-note">مش قادرين نجيب البيانات دلوقتي.</div>'; });
 })();
 </script>
+
 
 <section class="platforms">
     <div class="pcard p-fb">
