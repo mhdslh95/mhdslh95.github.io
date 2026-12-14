@@ -179,7 +179,7 @@ textarea{width:100%;min-height:64px;border-radius:14px;border:1px solid var(--li
     var label=d?(d.status==='running'?'شغّال':d.status==='idle'?'متاح':'واقف'):NA;
     st.textContent=label;
     st.className='chip'+(d&&d.status==='running'?' ok':' warn');
-    document.getElementById('oUpdated').textContent=d&&d.updatedAt?('آخر تحديث '+bdi(new Date(d.updatedAt).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}))):NA;
+    document.getElementById('oUpdated').innerHTML=d&&d.updatedAt?('آخر تحديث '+bdi(new Date(d.updatedAt).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}))):NA;
     document.getElementById('kRun').innerHTML=d?bdi(n(d.running)):NA;
     document.getElementById('kDone').innerHTML=d?bdi(n(d.done)):NA;
     document.getElementById('kStars').innerHTML=d&&d.stars?bdi(d.stars+' / 5'):NA;
