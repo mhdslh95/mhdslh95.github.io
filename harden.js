@@ -95,36 +95,56 @@
   }
   window.mvScrub = scrub;
 
-  /* 5) one uniform back-to-home control: fixed bottom-left on every page except home */
+  /* 5) one fixed bottom tab bar on every page: home / library / publish / center / more.
+     Rendered here so every page has the same bar in the same place. The page's own bar, if
+     it has one, is hidden; the floating back button is gone because the bar replaces it. */
   try {
-    var path = location.pathname.replace(/\/+$/, '');
-    var isHome = (path === '' || path === '/index.html');
-    if (!isHome) {
-      var addBack = function () {
-        if (document.getElementById('mvBackHome')) return;
+    var TABS = [
+      { href: '/', label: '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629', icon: 'M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5' },
+      { href: '/library.html', label: '\u0627\u0644\u0645\u0643\u062a\u0628\u0629', icon: 'M4 5h16v14H4zM10 9.5l4.5 2.5L10 14.5z' },
+      { href: '/publish.html', label: '\u0627\u0644\u0646\u0634\u0631', icon: 'M12 16V4M7.5 8.5 12 4l4.5 4.5M4 20h16' },
+      { href: '/social.html', label: '\u0627\u0644\u0645\u0631\u0643\u0632', icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
+      { href: '/more.html', label: '\u0627\u0644\u0645\u0632\u064a\u062f', icon: 'M5 12h.01M12 12h.01M19 12h.01' }
+    ];
+    var barCss = 'position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:stretch;' +
+      'height:64px;background:rgba(6,17,43,.97);border-top:1px solid rgba(74,155,255,.22);z-index:99998;padding:0 2px;' +
+      'box-shadow:0 -6px 18px rgba(0,0,0,.35);font-family:Cairo,system-ui,sans-serif';
+    var tabCss = 'flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;' +
+      'text-decoration:none;font-size:10.5px;font-weight:600;color:#8FA3BF;padding:6px 2px;border-radius:12px;line-height:1';
+    var activeCss = 'color:#4A9BFF;background:rgba(74,155,255,.14)';
+    var here = location.pathname.replace(/\/index\.html$/, '/');
+    if (here === '') here = '/';
+    var buildBar = function () {
+      var old = document.getElementById('hBottom') || document.querySelector('.h-bottom');
+      if (old) old.style.display = 'none';
+      if (document.getElementById('mvTabBar')) return;
+      var nav = document.createElement('nav');
+      nav.id = 'mvTabBar';
+      nav.setAttribute('aria-label', '\u0627\u0644\u062a\u0646\u0642\u0644 \u0627\u0644\u0633\u0631\u064a\u0639');
+      nav.style.cssText = barCss;
+      for (var i = 0; i < TABS.length; i++) {
+        var t = TABS[i];
         var a = document.createElement('a');
-        a.id = 'mvBackHome';
-        a.href = '/';
-        a.setAttribute('aria-label', 'الرئيسية');
-        a.textContent = '\u2039 الرئيسية';
-        a.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:1px solid rgba(74,155,255,.35);background:rgba(10,26,56,.92);color:#EAF2FF;font:600 13px/1 Cairo,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)';
-        document.body.appendChild(a);
-      };
-      var hideDup = function () {
-        var as = document.querySelectorAll('a[href="/"], a[href="index.html"], a[href="/index.html"]');
-        for (var i = 0; i < as.length; i++) {
-          var a = as[i];
-          if (a.id === 'mvBackHome') continue;
-          var t = String(a.textContent || '').trim();
-          if (t.indexOf('الرئيسية') >= 0 && t.length <= 24) {
-            a.style.display = 'none';
-            a.setAttribute('data-mv-hidden-back', '1');
-          }
-        }
-      };
-      var boot = function () { addBack(); hideDup(); setTimeout(hideDup, 1200); setTimeout(hideDup, 3000); };
-      if (document.body) boot(); else document.addEventListener('DOMContentLoaded', boot);
-    }
+        a.href = t.href;
+        var isOn = (t.href === here) || (t.href !== '/' && here.indexOf(t.href.replace('.html', '')) === 0);
+        a.style.cssText = tabCss + (isOn ? ';' + activeCss : '');
+        if (isOn) a.setAttribute('aria-current', 'page');
+        var svg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + t.icon + '"></path></svg>';
+        a.innerHTML = svg + '<span>' + t.label + '</span>';
+        nav.appendChild(a);
+      }
+      document.body.appendChild(nav);
+      document.body.style.paddingBottom = '78px';
+    };
+    var syncGate = function () {
+      var g = document.getElementById('gate');
+      var nav = document.getElementById('mvTabBar');
+      if (!nav) return;
+      var hidden = g && getComputedStyle(g).display !== 'none' && String(g.className).indexOf('off') < 0;
+      nav.style.display = hidden ? 'none' : 'flex';
+    };
+    var bootBar = function () { buildBar(); syncGate(); setTimeout(syncGate, 400); setTimeout(syncGate, 1500); };
+    if (document.body) bootBar(); else document.addEventListener('DOMContentLoaded', bootBar);
   } catch (e) {}
   try {
     var mo = new MutationObserver(function (muts) {
