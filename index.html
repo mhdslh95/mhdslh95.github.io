@@ -80,6 +80,28 @@ footer .tag{color:var(--acc);font-weight:800;font-size:14px}
  .platforms,.stats,.actions{grid-template-columns:1fr}
  .wrap{padding:18px 14px 8px}
 }
+
+/* Home page: searchable page directory */
+.page-finder{margin:22px 0 18px;padding:20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,rgba(16,40,80,.72),rgba(8,20,44,.86))}
+.finder-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.finder-head h2{margin:0;font-size:22px}.finder-head p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.finder-search{display:flex;align-items:center;gap:10px;padding:0 14px;min-height:52px;border:1px solid rgba(74,155,255,.38);border-radius:14px;background:#06142c}
+.finder-search input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:15px}
+.finder-search input::placeholder{color:#8294b5}
+.finder-filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.finder-filter{border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#0a1b38;color:var(--mut);font:700 12px inherit;cursor:pointer}
+.finder-filter.active{background:linear-gradient(135deg,#277fe8,#1555a6);border-color:#4a9bff;color:#fff}
+.page-directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.page-link{display:flex;align-items:center;gap:11px;min-width:0;padding:13px;border:1px solid var(--line);border-radius:15px;background:rgba(7,20,43,.8);text-decoration:none;color:var(--ink);transition:.18s}
+.page-link:hover{transform:translateY(-2px);border-color:rgba(74,155,255,.65);background:#10294e}
+.page-link .page-ico{width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;background:rgba(74,155,255,.12);font-size:19px}
+.page-link b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page-link small{display:block;margin-top:3px;color:var(--mut);font-size:10px}
+.finder-count{color:var(--mut);font-size:12px;margin-top:12px}
+.finder-empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:24px}
+@media(max-width:900px){.page-directory{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.page-directory{grid-template-columns:1fr}.finder-head{align-items:flex-start;flex-direction:column}.page-finder{padding:15px}}
+
 </style>
 </head>
 <body>
@@ -96,6 +118,21 @@ footer .tag{color:var(--acc);font-weight:800;font-size:14px}
       <a class="avatar" href="settings.html" aria-label="الإعدادات"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></a>
     </div>
   </header>
+
+
+  <section class="page-finder" aria-label="دليل صفحات النظام">
+    <div class="finder-head"><div><h2>دليل صفحات النظام</h2><p>ابحث عن أي صفحة وافتحها مباشرة من هنا</p></div><span class="pill"><i></i><span>وصول سريع<small>All Pages</small></span></span></div>
+    <label class="finder-search"><span aria-hidden="true">⌕</span><input id="pageSearch" type="search" placeholder="ابحث باسم الصفحة أو وظيفتها..." autocomplete="off"></label>
+    <div class="finder-filters" id="pageFilters">
+      <button class="finder-filter active" type="button" data-category="all">كل الصفحات</button>
+      <button class="finder-filter" type="button" data-category="platforms">المنصات والتحليلات</button>
+      <button class="finder-filter" type="button" data-category="content">صناعة المحتوى</button>
+      <button class="finder-filter" type="button" data-category="planning">التخطيط والنشر</button>
+      <button class="finder-filter" type="button" data-category="system">الإدارة والنظام</button>
+    </div>
+    <div class="page-directory" id="pageDirectory"></div>
+    <div class="finder-count" id="finderCount" aria-live="polite"></div>
+  </section>
 
   <section class="platforms">
     <div class="pcard p-fb">
@@ -234,6 +271,51 @@ footer .tag{color:var(--acc);font-weight:800;font-size:14px}
   }).catch(function(){ pill(false); });
 })();
 </script>
+
+<script>
+(function(){
+ var pages=[
+  {n:'مركز متابعة المنصات',d:'تحليلات Facebook وYouTube وTikTok',u:'social.html',c:'platforms',i:'📊',k:'منصات سوشيال فيسبوك يوتيوب تيك توك'},
+  {n:'مقارنة المنصات',d:'مقارنة الأداء بين القنوات',u:'social.html#tab=compare',c:'platforms',i:'⚖️',k:'مقارنة أداء'},
+  {n:'التحليلات التفصيلية',d:'مؤشرات الأداء والرؤى',u:'analytics.html',c:'platforms',i:'📈',k:'تحليل احصائيات'},
+  {n:'إدارة القنوات',d:'القنوات والحسابات المرتبطة',u:'channels.html',c:'platforms',i:'📺',k:'قنوات حسابات'},
+  {n:'التعليقات',d:'متابعة وإدارة التفاعل',u:'comments.html',c:'platforms',i:'💬',k:'ردود تفاعل'},
+  {n:'مركز المراقبة',d:'متابعة حالة النظام والنشاط',u:'monitoring.html',c:'platforms',i:'🛰️',k:'مراقبة متابعة'},
+  {n:'التقارير',d:'التقارير والملخصات',u:'report.html',c:'platforms',i:'📑',k:'تقارير'},
+  {n:'الملخص اليومي',d:'نظرة سريعة على الأداء',u:'daily.html',c:'platforms',i:'☀️',k:'يومي ملخص'},
+  {n:'مركز الوكلاء الذكيين',d:'الوكلاء والمهام والنتائج',u:'/agents',c:'system',i:'🤖',k:'agents ذكاء اصطناعي مهام'},
+  {n:'أرشيف المحادثات',d:'البحث في السجل والمحفوظات',u:'/archive',c:'system',i:'🗂️',k:'أرشيف محادثات سجل'},
+  {n:'الإعدادات',d:'إعدادات النظام والربط',u:'settings.html',c:'system',i:'⚙️',k:'ضبط تهيئة'},
+  {n:'لوحة التحكم',d:'لوحة المتابعة الرئيسية',u:'dash.html',c:'system',i:'🏠',k:'داشبورد رئيسية'},
+  {n:'مركز الأفكار',d:'توليد وتنظيم أفكار المحتوى',u:'ideas.html',c:'content',i:'💡',k:'أفكار اقتراحات'},
+  {n:'اقتراحات المحتوى',d:'اقتراح موضوعات جديدة',u:'suggest.html',c:'content',i:'✨',k:'اقتراح محتوى'},
+  {n:'كتابة الكابشن',d:'صياغة وصف المنشورات',u:'captions.html',c:'content',i:'✍️',k:'كابشن وصف منشور'},
+  {n:'استوديو الفيديو',d:'أدوات إعداد الفيديو',u:'video.html',c:'content',i:'🎬',k:'فيديو مونتاج'},
+  {n:'الفيديوهات القصيرة',d:'إعداد Shorts ومقاطع قصيرة',u:'shorts.html',c:'content',i:'📱',k:'شورتس shorts ريلز'},
+  {n:'إضافة فيديو',d:'إضافة وتجهيز فيديو جديد',u:'addvideo.html',c:'content',i:'➕',k:'رفع إضافة فيديو'},
+  {n:'مكتبة المحتوى',d:'إدارة المواد والملفات',u:'library.html',c:'content',i:'📚',k:'مكتبة ملفات'},
+  {n:'التصميمات',d:'مساحة التصميمات الإبداعية',u:'designs/a.html',c:'content',i:'🎨',k:'تصميم جرافيك'},
+  {n:'التقويم',d:'تنظيم مواعيد المحتوى',u:'calendar.html',c:'planning',i:'🗓️',k:'جدولة مواعيد'},
+  {n:'جدولة النشر',d:'تنظيم المنشورات القادمة',u:'publish.html',c:'planning',i:'🚀',k:'نشر جدولة'},
+  {n:'المسودات',d:'المنشورات قيد التجهيز',u:'drafts.html',c:'planning',i:'📝',k:'مسودة منشورات'},
+  {n:'إدارة المحتوى',d:'متابعة المحتوى المنشور',u:'manage.html',c:'planning',i:'🧩',k:'إدارة منشورات'},
+  {n:'التقارير والملخصات',d:'عرض ملخصات وتقارير إضافية',u:'summary.html',c:'platforms',i:'📋',k:'ملخص نتائج'},
+  {n:'أفضل أوقات النشر',d:'توقيت النشر المقترح',u:'social.html#tab=best',c:'planning',i:'⏱️',k:'أفضل توقيت وقت'},
+  {n:'المساعد الذكي',d:'مساعد تحليل واقتراحات',u:'social.html#tab=assistant',c:'platforms',i:'🧠',k:'مساعد ذكاء اصطناعي'}
+ ];
+ var search=document.getElementById('pageSearch'),grid=document.getElementById('pageDirectory'),count=document.getElementById('finderCount'),filters=document.getElementById('pageFilters'),category='all';
+ function render(){
+  var q=(search.value||'').trim().toLowerCase();
+  var found=pages.filter(function(p){return (category==='all'||p.c===category)&&(!q||(p.n+' '+p.d+' '+p.k).toLowerCase().includes(q));});
+  grid.innerHTML=found.length?found.map(function(p){return '<a class="page-link" href="'+p.u+'"><span class="page-ico">'+p.i+'</span><span style="min-width:0"><b>'+p.n+'</b><small>'+p.d+'</small></span></a>';}).join(''):'<div class="finder-empty">لا توجد صفحات مطابقة. جرّب كلمة بحث أخرى.</div>';
+  count.textContent='عرض '+found.length+' من '+pages.length+' صفحة';
+ }
+ search.addEventListener('input',render);
+ filters.addEventListener('click',function(e){var b=e.target.closest('[data-category]');if(!b)return;category=b.dataset.category;filters.querySelectorAll('.finder-filter').forEach(function(x){x.classList.toggle('active',x===b);});render();});
+ render();
+})();
+</script>
+
 <script src="gate.js"></script>
 </body>
 </html>
