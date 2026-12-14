@@ -32,3 +32,6 @@
 .gate-safe{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:#5a6c8a;margin:2px 0 0;line-height:1.6;text-align:center}
 
 .gate-safe svg{width:13px;height:13px;flex:0 0 auto;opacity:.85}
+
+/* Passcode UI is disabled on every page. */
+#gate, #gateForm, .gate-overlay, [data-passcode-gate]{display:none!important;visibility:hidden!important;pointer-events:none!important}
