@@ -147,3 +147,11 @@ a.active,button.active,.chip.active,.tab.active,.h-bottom a.active,#mvTabBar a.a
 }
 .hbrandIcon,.hbrand small{background-image:none!important;color:#4A9BFF!important;border-color:rgba(74,155,255,.4)!important}
 .hbrandIcon svg{stroke:#4A9BFF!important}
+
+/* ===== unified blue language, part 3: kill the gold gradient on active items for good ===== */
+html body a.active,html body button.active,html body .h-bottom a.active,html body #hBottom a.active,html body #mvTabBar a.active{
+  background-image:none!important;
+  background-color:rgba(74,155,255,.16)!important;
+  color:#4A9BFF!important;
+  box-shadow:inset 0 0 0 1px rgba(74,155,255,.42)!important;
+}
