@@ -54,7 +54,29 @@
             }
           } catch (e) {}
         }
-        return rawFetch.call(this, input, init);
+        var MC = (window.__mvCache = window.__mvCache || {});
+      var _url = typeof input === 'string' ? input : (input && input.url) || '';
+      var _m = String(init.method || (input && input.method) || 'GET').toUpperCase();
+      if (_m !== 'GET') { for (var _k in MC) { delete MC[_k]; } }
+      var _cacheable = _m === 'GET' && _url.indexOf('/api/') >= 0;
+      if (_cacheable) {
+        var _hit = MC[_url];
+        if (_hit && (Date.now() - _hit.t) < 45000) {
+          return Promise.resolve(new Response(_hit.body, { status: 200, headers: { 'Content-Type': 'application/json' } }));
+        }
+      }
+      var _p = rawFetch.call(this, input, init);
+      if (_cacheable) {
+        _p = _p.then(function (res) {
+          try {
+            if (res && res.ok) {
+              return res.clone().text().then(function (txt) { MC[_url] = { t: Date.now(), body: txt }; return res; });
+            }
+          } catch (e) {}
+          return res;
+        });
+      }
+      return _p;
       };
     }
   } catch (e) {}
