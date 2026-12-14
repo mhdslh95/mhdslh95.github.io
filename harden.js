@@ -159,6 +159,7 @@
     };
     fillNav.t = 0;
     fillNav();
+    try { window.mvFillNav = fillNav; } catch (e) {}
   } catch (e) {}
   try {
     var mo = new MutationObserver(function (muts) {
