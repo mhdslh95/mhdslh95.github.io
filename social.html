@@ -107,7 +107,10 @@ footer .tag{color:var(--acc);font-weight:800;font-size:14px}
  .scard b{font-size:22px !important}
  .scard span{font-size:11px !important}
  .scard .delta{font-size:10px !important;margin-top:2px !important}
- .alerts{padding:12px !important}
+ .scard.na{padding:8px 12px !important}
+ .scard.na b{font-size:13px !important;color:var(--mut) !important;font-weight:600 !important}
+ .scard.na span{font-size:10px !important}
+ .alerts{grid-column:1/-1 !important;padding:12px !important}
  .actions{grid-template-columns:1fr 1fr !important;gap:8px !important;margin-top:10px !important}
  .acard{padding:10px !important;border-radius:16px !important;gap:2px !important}
  .acard .ai svg{width:20px !important;height:20px !important}
@@ -117,159 +120,12 @@ footer .tag{color:var(--acc);font-weight:800;font-size:14px}
  .wrap{padding:12px 12px 8px !important}
 }
 </style>
-</head>
-<body>
-<div class="wrap">
-  <header class="hero">
-    <div class="hero-art"><img src="assets/robot-hero.png" alt="AI-Robot"></div>
-    <div class="hero-brand">
-      <div class="brand-mark"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M9 13h.01M15 13h.01"/><path d="M12 3v4"/><circle cx="12" cy="3" r="1.4"/></svg></div>
-      <h1>AI-Robot<span>Social Command Center</span></h1>
-      <p>مركز متابعة وإدارة المنصات الاجتماعية</p>
-    </div>
-    <div class="hero-status">
-      <div class="pill" id="connPill"><i></i><span>جاري الفحص<small><bdi dir="ltr">Checking</bdi></small></span></div>
-      <a class="avatar" href="settings.html" aria-label="الإعدادات"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></a>
-    </div>
-  </header>
-
-  <section class="platforms">
-    <div class="pcard p-fb">
-      <div class="ico" style="color:#1877F2"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-2.9h-2.8V9.2c0-.8.2-1.4 1.5-1.4h1.4V5.2c-.6-.1-1.4-.2-2.3-.2-2.3 0-3.8 1.4-3.8 3.9v2.2H8v2.9h2.3v7z"/></svg></div>
-      <h3>Facebook</h3>
-      <div class="sub">تحليلات شاملة</div>
-      <a class="pbtn" href="social.html#tab=facebook">دخول اللوحة</a>
-    </div>
-    <div class="pcard p-yt">
-      <div class="ico" style="color:#ff3b3b"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 8.2c-.2-1-.9-1.7-1.8-1.9C18 6 12 6 12 6s-6 0-7.8.3c-.9.2-1.6.9-1.8 1.9C2 10 2 12 2 12s0 2 .4 3.8c.2 1 .9 1.7 1.8 1.9C6 18 12 18 12 18s6 0 7.8-.3c.9-.2 1.6-.9 1.8-1.9.4-1.8.4-3.8.4-3.8s0-2-.4-3.8M10 15V9l5.2 3z"/></svg></div>
-      <h3>YouTube</h3>
-      <div class="sub">إحصائيات متقدمة</div>
-      <a class="pbtn" href="social.html#tab=youtube">دخول اللوحة</a>
-    </div>
-    <div class="pcard p-tt">
-      <div class="ico" style="color:#22e0d6"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8a5 5 0 0 1-1.2-3.3h-3v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.3a5.9 5.9 0 1 0 4.8 5.8V8.6a8 8 0 0 0 4.1 1.2V6.7a5 5 0 0 1-2.9-1z"/></svg></div>
-      <h3>TikTok</h3>
-      <div class="sub">تحليلات ذكية</div>
-      <a class="pbtn" href="social.html#tab=tiktok">دخول اللوحة</a>
-    </div>
-    <div class="pcard p-cmp">
-      <div class="ico" style="color:#4A9BFF"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M6 8h12"/><path d="M6 8 3 14h6z"/><path d="M18 8l-3 6h6z"/></svg></div>
-      <h3>مقارنة المنصات</h3>
-      <div class="sub">مقارنة الأداء بسهولة</div>
-      <a class="pbtn" href="social.html#tab=compare">عرض المقارنة</a>
-    </div>
-  </section>
-
-  <section class="stats">
-    <div class="scard">
-      <div class="s-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.2"/><path d="M2.8 19a6.2 6.2 0 0 1 12.4 0"/><path d="M16.5 6.6a3 3 0 0 1 0 5.8"/><path d="M18.5 19a5.4 5.4 0 0 0-2-4.2"/></svg></div>
-      <b id="statFollowers">غير متاح</b>
-      <span>متابعين يوتيوب</span>
-      <div class="delta na" id="dFollowers">قنوات يوتيوب</div>
-    </div>
-    <div class="scard">
-      <div class="s-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6"/><circle cx="12" cy="12" r="2.6"/></svg></div>
-      <b id="statViews">غير متاح</b>
-      <span>مشاهدات يوتيوب</span>
-      <div class="delta na" id="dViews">قنوات يوتيوب</div>
-    </div>
-    <div class="scard">
-      <div class="s-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9"/></svg></div>
-      <b id="statEng">غير متاح</b>
-      <span>معدل التفاعل</span>
-      <div class="delta na" id="dEng">من الـAPI</div>
-    </div>
-    <div class="scard">
-      <div class="s-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-7 4 3 5-8"/><path d="M14 5h4v4"/></svg></div>
-      <b id="statGrowth">غير متاح</b>
-      <span>نمو الأداء العام</span>
-      <div class="delta na" id="dGrowth">آخر 28 يوم مقابل اللي قبله</div>
-    </div>
-    <div class="scard alerts">
-      <div class="a-top">
-        <div class="s-ico" style="margin:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg></div>
-        <span class="badge" id="alertCount">0</span>
-      </div>
-      <div>
-        <b style="font-size:16px;display:block;margin-top:8px">تنبيهات ذكية</b>
-        <span id="alertSub" style="color:var(--mut);font-size:12px">بيتم الفحص…</span>
-      </div>
-      <a href="social.html#tab=alerts">عرض التنبيهات</a>
-    </div>
-  </section>
-
-  <p style="color:var(--mut);font-size:12px;margin:-4px 6px 18px;text-align:center">فيسبوك وتيك توك: غير متاح</p>
-
-  <section class="actions">
-    <a class="acard" href="social.html#tab=best">
-      <span class="ai"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><circle cx="12" cy="15" r="2.4"/></svg></span>
-      <b>أفضل أوقات النشر</b><small>بناءً على بياناتك</small>
-    </a>
-    <a class="acard" href="social.html#tab=reports">
-      <span class="ai"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg></span>
-      <b>تقارير تلقائية</b><small>تقارير محدّثة دائمًا</small>
-    </a>
-    <a class="acard" href="social.html#tab=assistant">
-      <span class="ai"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M9 13h.01M15 13h.01"/><path d="M12 3v4"/></svg></span>
-      <b>مساعد الذكاء الاصطناعي</b><small>تحليل واقتراحات ذكية</small>
-    </a>
-    <a class="acard" href="social.html#tab=compare">
-      <span class="ai"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-      <b>تحليلات تفصيلية</b><small>رؤى أعمق وأدق</small>
-    </a>
-    <a class="acard" href="settings.html">
-      <span class="ai"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.5-2.6l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.3a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.6 1.5l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg></span>
-      <b>الإعدادات</b><small>تحكّم كامل</small>
-    </a>
-  </section>
-</div>
-
-<footer>
-  <span><bdi dir="ltr">AI-Robot Social Command Center v1.0</bdi></span>
-  <span class="tag">إدارة أدق .. لنتائج أفضل</span>
-  <span><bdi dir="ltr">Powered by AI</bdi></span>
-</footer>
-
-<script>
-(function(){
-  var W='https://mou-tv-publisher.mhdslh95.workers.dev';
-  function num(n){ if(n===null||n===undefined||n==='') return null; var v=Number(n); return isFinite(v)? v : null; }
-  function fmt(n){ return n===null? 'غير متاح' : n.toLocaleString('en-US'); }
-  function sinceDays(d){ var t=new Date(); t.setDate(t.getDate()-d); return t.toISOString(); }
-  function set(id, val){ var e=document.getElementById(id); if(e) e.innerHTML = val===null? 'غير متاح' : '<bdi dir="ltr">'+val+'</bdi>'; }
-  function pill(ok){
-    var p=document.getElementById('connPill'); if(!p) return;
-    p.className = ok? 'pill' : 'pill off';
-    p.querySelector('span').innerHTML = ok? 'متصل الآن<small><bdi dir="ltr">Online</bdi></small>' : 'غير متصل<small><bdi dir="ltr">Offline</bdi></small>';
-  }
-  var now=new Date(), cur0=sinceDays(28), prev0=sinceDays(56);
-  fetch(W+'/api/session',{credentials:'include',cache:'no-store'}).then(function(r){ return r.ok? r.json() : null; }).then(function(s){
-    if(!s){ pill(false); return null; }
-    pill(true);
-    var H={'x-mou-tv-session':(s&&s.token)||''};
-    function g(p){ return fetch(W+p,{credentials:'include',headers:H,cache:'no-store'}).then(function(r){ return r.ok? r.json() : {}; }).catch(function(){ return {}; }); }
-    return Promise.all([g('/api/channels'), g('/api/mine'), g('/api/alerts/queue'), g('/api/fb/status'), g('/api/fb/stats')]);
-  }).then(function(a){
-    if(!a) return;
-    var chs=(a[0]&&a[0].channels)||[], vids=(a[1]&&a[1].items)||[], al=(a[2]&&(a[2].alerts||a[2].queue||a[2]))||[], fbs=a[3]||{}, fbt=a[4]||{};
-    var subs=0, views=0, hasSubs=false, hasViews=false;
-    chs.forEach(function(c){ var s2=num(c.subs), v2=num(c.views); if(s2!==null){subs+=s2;hasSubs=true;} if(v2!==null){views+=v2;hasViews=true;} });
-    if(fbs.connected){ var f1=num(fbt.followers), f2=num(fbt.views); if(f1!==null){subs+=f1;hasSubs=true;} if(f2!==null){views+=f2;hasViews=true;} }
-    set('statFollowers', hasSubs? subs.toLocaleString('en-US') : null);
-    set('statViews', hasViews? views.toLocaleString('en-US') : null);
-    var curV=vids.filter(function(v){ return (v.publishedAt||'')>=cur0; });
-    var prevV=vids.filter(function(v){ return (v.publishedAt||'')>=prev0 && (v.publishedAt||'')<cur0; });
-    var sum=function(arr,f){ return arr.reduce(function(t,v){ return t+(Number(v[f])||0); },0); };
-    var cv=sum(curV,'views'), pv=sum(prevV,'views'), likes=sum(curV,'likes'), comments=sum(curV,'comments');
-    set('statEng', cv>0? ((likes+comments)/cv*100).toFixed(1)+'%' : null);
-    set('statGrowth', pv>0? ((cv-pv)/pv*100).toFixed(1)+'%' : null);
-    var list=Array.isArray(al)? al : (al.items||[]);
-    var n=list.length;
-    document.getElementById('alertCount').textContent = String(n);
-    document.getElementById('alertSub').textContent = n? ('عندك '+n+' تنبيه جديد') : 'مفيش تنبيهات دلوقتي';
-  }).catch(function(){ pill(false); });
-})();
+<script id="mobCompactJS">
+(function(){var n=0;function mark(){document.querySelectorAll('.scard').forEach(function(c){var b=c.querySelector('b');if(b&&/غير متاح|—/.test(b.textContent)){c.classList.add('na');}else{c.classList.remove('na');}});}
+mark();var t=setInterval(function(){mark();if(++n>6)clearInterval(t);},1200);
+document.addEventListener('DOMContentLoaded',mark);})();
 </script>
+
 <script src="gate.js"></script>
 </body>
 </html>
