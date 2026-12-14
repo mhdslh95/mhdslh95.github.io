@@ -97,7 +97,7 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
   </section>
 </div>
 
-<div id="gate" aria-modal="true" role="dialog" aria-label="كود الدخول">
+<div id="gate" style="display:flex" aria-modal="true" role="dialog" aria-label="كود الدخول">
   <form id="gateForm" class="gcard" autocomplete="on">
     <div class="gbrand">AI-ROBOT · SOCIAL COMMAND CENTER</div>
     <h1>اكتب كود الدخول</h1>
@@ -195,11 +195,11 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
       if(home) return;
       location.replace('/index.html?next='+encodeURIComponent(location.pathname+location.search));
     }
-    function signedIn(){ if(gate) gate.classList.add('off'); }
+    function signedIn(){ if(gate){ gate.classList.add('off'); gate.style.display='none'; } }
     function needCode(t){
       if(!gate){ toHome(); return; }
       if(msg) msg.textContent=(t||'');
-      gate.classList.remove('off');
+      gate.classList.remove('off'); gate.style.display='flex';
       if(inp) setTimeout(function(){ try{ inp.focus(); }catch(e){} },80);
     }
     var t0=tok();
