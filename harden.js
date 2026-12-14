@@ -276,3 +276,23 @@
     }
   } catch (e) {}
 })();
+
+
+/* 11) TEMPORARY: service worker disabled while we debug stale-cache issues.
+      Registration is neutralised and any existing registration is removed. */
+(function () {
+  try {
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.register = function () {
+      return Promise.reject(new Error('service worker disabled temporarily'));
+    };
+    navigator.serviceWorker.getRegistrations().then(function (rs) {
+      for (var i = 0; i < rs.length; i++) { rs[i].unregister(); }
+    }).catch(function () {});
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (ks) {
+        for (var i = 0; i < ks.length; i++) { caches.delete(ks[i]); }
+      }).catch(function () {});
+    }
+  } catch (e) {}
+})();
