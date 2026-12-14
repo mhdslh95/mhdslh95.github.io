@@ -170,6 +170,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
 #mvPlat .mp-post .ft b{color:#e6ecf8;font-weight:600}
 #mvPlat .mp-note{color:#9aa9c7;font-size:13px;line-height:1.9;text-align:center;padding:16px;border:1px dashed rgba(74,155,255,.3);border-radius:12px;background:rgba(74,155,255,.05)}
 #mvPlat .mp-src{font-size:11px;color:#7d8caa;line-height:1.8;margin-top:10px;text-align:center}
+#mvPlat .mp-why{font-size:11px;color:#8ea0c0;line-height:1.8;margin-top:8px;text-align:center}
 </style>
 <section id="mvPlat" aria-label="المنصات">
   <div class="mp-hero">
@@ -192,6 +193,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
       <div class="ic" id="mpIcon2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2A5 5 0 0 0 3.2 8.6c0 4 6.4 8 8.8 9.9 2.4-1.9 8.8-5.9 8.8-9.9z"/></svg></div>
     </div>
   </div>
+  <div class="mp-why" id="mpWhy"></div>
   <div class="mp-head"><h3>أحدث المحتوى المنشور</h3><span class="mp-pill" id="mpCount">—</span></div>
   <div id="mpPosts"></div>
   <div class="mp-src" id="mpSrc"></div>
@@ -217,7 +219,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
     document.getElementById('mpScope').textContent='أرقام '+p.n+' الحالية';
     document.getElementById('mpFollowersLabel').textContent='متابعين '+p.n;
     var viewsLabel='المشاهدات على '+p.n;
-    var fol=null, views=null, second=null, secondLabel='التفاعل', posts=[], count=null, note='', src='';
+    var fol=null, views=null, second=null, secondLabel='التفاعل', posts=[], count=null, note='', src='', why='';
     if(p.k==='youtube'){
       var chs=CH.filter(function(c){ return String(c.source||'').toLowerCase()==='youtube'; });
       var ids=chs.map(function(c){ return c.id; });
@@ -227,12 +229,14 @@ document.addEventListener('DOMContentLoaded',mark);})();
       fol=sum(chs,'subs'); views=sum(chs,'views');
       secondLabel='مدة المشاهدة (بالساعات)';
       count=posts.length?posts.length:null;
+      why='مدة المشاهدة مش موجودة في بيانات الـAPI بتاعتنا، فمعروض إنها غير متاحة.';
       if(!chs.length) note='مفيش قناة YouTube مربوطة على اللوحة، فالأرقام مش معروضة.';
       src='المصدر: /api/channels و /api/mine';
     } else if(p.k==='facebook'){
       if(FB&&FB.ok){ fol=(FB.followers==null?null:FB.followers); views=(FB.views==null?null:FB.views);
         viewsLabel='مشاهدات آخر ٣٠ يوم';
-        note='قائمة منشورات فيسبوك مش متاحة من اللوحة، فمفيش ليستة تحت.';
+        note='منشورات الصفحة مش متاحة: ميتا بترفض قراءة الفيد (كود 10) من غير صلاحية pages_read_engagement مفعّلة للتطبيق، فمفيش ليستة تحت.';
+        why='منشورات الصفحة موقوفة عند ميتا (كود 10) — محتاجة صلاحية pages_read_engagement.';
         src='المصدر: /api/fb/stats — صفحة '+(FB.pageName||'')+(FB.notes&&FB.notes.length?' · '+FB.notes.join(' · '):'');
       } else { note='مش قادرين نجيب أرقام Facebook دلوقتي.'; }
     } else {
@@ -246,8 +250,13 @@ document.addEventListener('DOMContentLoaded',mark);})();
       count=posts.length?posts.length:null;
       if(!TT) note='مش قادرين نجيب فيد TikTok دلوقتي.';
       else if(!vs.length) note='الفيد موجود بس مفيش فيديوهات TikTok فيه.';
-      src='المصدر: فيد TikTok Studio (تحديث '+(TT&&TT.updated?TT.updated:'')+') — عدد المتابعين مش موجود في الفيد فمش معروض.';
+      why='عدد متابعي تيك توك مش في الفيد؛ محتاج ربط TikTok Login Kit لعرضه.';
+      var accMap={};
+      vs.forEach(function(v){ var a=String(v.account||'-'); if(!accMap[a]) accMap[a]={n:0,v:0,any:false}; accMap[a].n++; if(v.views!=null&&isFinite(Number(v.views))){accMap[a].v+=Number(v.views);accMap[a].any=true;} });
+      var accTxt=Object.keys(accMap).map(function(a){ return a+' ('+accMap[a].n+' فيديو'+(accMap[a].any?' · '+accMap[a].v.toLocaleString('en-US')+' مشاهدة':'')+')'; }).join(' · ');
+      src='المصدر: فيد TikTok Studio (تحديث '+(TT&&TT.updated?TT.updated:'')+')'+(accTxt?' — الحسابات: '+accTxt:'');
     }
+    document.getElementById('mpWhy').textContent=why;
     document.getElementById('mpViewsLabel').textContent=viewsLabel;
     document.getElementById('mpFollowers').innerHTML=fol==null?NA:num(fol);
     document.getElementById('mpViews').innerHTML=views==null?NA:num(views);
@@ -285,6 +294,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
   ]).then(function(){ render(); });
 })();
 </script>
+
 
 
 
