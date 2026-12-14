@@ -40,15 +40,15 @@
         if (h) {
           try {
             if (typeof Headers !== 'undefined' && h instanceof Headers) {
-              h.delete('x-mou-tv-session');
+              /* keep */
             } else if (Array.isArray(h)) {
               init.headers = h.filter(function (p) {
-                return String(p[0]).toLowerCase() !== 'x-mou-tv-session';
+                return true;
               });
             } else {
               var o = {};
               for (var k in h) {
-                if (String(k).toLowerCase() !== 'x-mou-tv-session') o[k] = h[k];
+                o[k] = h[k];
               }
               init.headers = o;
             }
@@ -66,6 +66,7 @@
           return Promise.resolve(new Response(_hit.body, { status: 200, headers: { 'Content-Type': 'application/json' } }));
         }
       }
+      var _tk = null; try { _tk = localStorage.getItem('mvSess'); } catch (e) {} if (_tk) { var _h2 = {}; try { if (init.headers) { if (typeof Headers !== 'undefined' && init.headers instanceof Headers) { init.headers.forEach(function (v, k) { _h2[k] = v; }); } else if (Array.isArray(init.headers)) { init.headers.forEach(function (p) { _h2[p[0]] = p[1]; }); } else { for (var _kk in init.headers) { _h2[_kk] = init.headers[_kk]; } } } } catch (e) {} _h2['x-mou-tv-session'] = _tk; init.headers = _h2; }
       var _p = rawFetch.call(this, input, init);
       if (_cacheable) {
         _p = _p.then(function (res) {
@@ -77,7 +78,7 @@
           return res;
         });
       }
-      return _p;
+      return _p.then(function (res) { try { if (res && res.status === 401 && _url.indexOf('/api/') >= 0 && _url.indexOf('/api/login') < 0 && _url.indexOf('/api/session') < 0 && window.mvShowGate) { window.mvShowGate(); } } catch (e) {} return res; });
       };
     }
   } catch (e) {}
@@ -315,4 +316,50 @@
     if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 });
     else setTimeout(go, 1800);
   } catch (e) {}
+})();
+
+
+/* 13) passcode gate: a 401 anywhere means the session is gone, so ask for the passcode
+      instead of leaving the page showing placeholders. The token is kept in the header. */
+(function () {
+  window.mvShowGate = function () {
+    try {
+      if (document.getElementById('mvGate')) return;
+      var d = document.createElement('div');
+      d.id = 'mvGate';
+      d.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(4,11,28,.94);display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl';
+      d.innerHTML = '<div style="max-width:380px;width:100%;background:#08152f;border:1px solid #203d70;border-radius:16px;padding:22px;text-align:center;font-family:Cairo,system-ui,sans-serif">' +
+        '<div style="font-size:18px;font-weight:700;color:#e6ecf8;margin-bottom:6px">\u062f\u062e\u0648\u0644 \u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u062d\u0643\u0645</div>' +
+        '<div style="color:#9aa9c7;font-size:13px;line-height:1.9;margin-bottom:14px">\u0627\u0643\u062a\u0628 \u0627\u0644\u0628\u0627\u0633\u0643\u0648\u062f \u0639\u0634\u0627\u0646 \u062a\u0637\u0644\u0639 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a.</div>' +
+        '<input id="mvGatePass" type="password" autocomplete="current-password" placeholder="\u0627\u0644\u0628\u0627\u0633\u0643\u0648\u062f" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #203d70;background:#0a1a38;color:#e6ecf8;font-size:16px;text-align:center;margin-bottom:10px">' +
+        '<div id="mvGateMsg" style="color:#EF4444;font-size:13px;min-height:20px;margin-bottom:8px"></div>' +
+        '<button id="mvGateGo" style="width:100%;padding:12px;border-radius:12px;border:0;background:#4A9BFF;color:#0a1730;font-weight:700;font-size:15px">\u062f\u062e\u0648\u0644</button>' +
+        '</div>';
+      (document.body || document.documentElement).appendChild(d);
+      var inp = document.getElementById('mvGatePass');
+      var msg = document.getElementById('mvGateMsg');
+      var go = document.getElementById('mvGateGo');
+      function submit() {
+        var v = (inp.value || '').trim();
+        if (!v) { msg.textContent = '\u0627\u0643\u062a\u0628 \u0627\u0644\u0628\u0627\u0633\u0643\u0648\u062f'; return; }
+        go.disabled = true;
+        msg.textContent = '\u0628\u0646\u062a\u0623\u0643\u062f\u2026';
+        fetch('https://mou-tv-publisher.mhdslh95.workers.dev/api/login', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pass: v }) })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (res) {
+            if (res.ok && res.j && res.j.token) {
+              try { localStorage.setItem('mvSess', res.j.token); } catch (e) {}
+              location.reload();
+            } else {
+              msg.textContent = (res.j && res.j.reason) || '\u0627\u0644\u0628\u0627\u0633\u0643\u0648\u062f \u063a\u0644\u0637';
+              go.disabled = false;
+            }
+          })
+          .catch(function () { msg.textContent = '\u0645\u0634\u0643\u0644\u0629 \u0641\u064a \u0627\u0644\u0627\u062a\u0635\u0627\u0644'; go.disabled = false; });
+      }
+      go.addEventListener('click', submit);
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+      setTimeout(function () { try { inp.focus(); } catch (e) {} }, 150);
+    } catch (e) {}
+  };
 })();
