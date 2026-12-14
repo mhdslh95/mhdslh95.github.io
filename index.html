@@ -88,9 +88,14 @@ footer .tag{color:var(--acc);font-weight:800;font-size:14px}
 .finder-search{display:flex;align-items:center;gap:10px;padding:0 14px;min-height:52px;border:1px solid rgba(74,155,255,.38);border-radius:14px;background:#06142c}
 .finder-search input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:15px}
 .finder-search input::placeholder{color:#8294b5}
-.finder-filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.finder-filter{border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#0a1b38;color:var(--mut);font:700 12px inherit;cursor:pointer}
-.finder-filter.active{background:linear-gradient(135deg,#277fe8,#1555a6);border-color:#4a9bff;color:#fff}
+.finder-filters{display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;margin:14px 0;padding:4px 2px 10px;scrollbar-width:thin}
+.finder-filter{flex:0 0 auto;min-height:44px;border:1px solid var(--line);border-radius:13px;padding:9px 16px;background:#0a1b38;color:var(--mut);font:700 13px inherit;cursor:pointer;white-space:nowrap;transition:.18s}
+.finder-filter:hover{border-color:rgba(74,155,255,.6);color:var(--ink)}
+.finder-filter.active{background:linear-gradient(135deg,#277fe8,#1555a6);border-color:#4a9bff;color:#fff;box-shadow:0 5px 18px rgba(24,119,242,.2)}
+.finder-filter:focus-visible,.page-link:focus-visible{outline:2px solid #69b5ff;outline-offset:3px}
+.page-tab-panel{min-height:130px}
+.page-tab-panel[hidden]{display:none}
+@media(max-width:600px){.finder-filters{margin-inline:-3px}.finder-filter{padding:9px 13px;font-size:12px}}
 .page-directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .page-link{display:flex;align-items:center;gap:11px;min-width:0;padding:13px;border:1px solid var(--line);border-radius:15px;background:rgba(7,20,43,.8);text-decoration:none;color:var(--ink);transition:.18s}
 .page-link:hover{transform:translateY(-2px);border-color:rgba(74,155,255,.65);background:#10294e}
@@ -123,14 +128,16 @@ footer .tag{color:var(--acc);font-weight:800;font-size:14px}
   <section class="page-finder" aria-label="دليل صفحات النظام">
     <div class="finder-head"><div><h2>دليل صفحات النظام</h2><p>ابحث عن أي صفحة وافتحها مباشرة من هنا</p></div><span class="pill"><i></i><span>وصول سريع<small>All Pages</small></span></span></div>
     <label class="finder-search"><span aria-hidden="true">⌕</span><input id="pageSearch" type="search" placeholder="ابحث باسم الصفحة أو وظيفتها..." autocomplete="off"></label>
-    <div class="finder-filters" id="pageFilters">
-      <button class="finder-filter active" type="button" data-category="all">كل الصفحات</button>
-      <button class="finder-filter" type="button" data-category="platforms">المنصات والتحليلات</button>
-      <button class="finder-filter" type="button" data-category="content">صناعة المحتوى</button>
-      <button class="finder-filter" type="button" data-category="planning">التخطيط والنشر</button>
-      <button class="finder-filter" type="button" data-category="system">الإدارة والنظام</button>
+    <div class="finder-filters" id="pageFilters" role="tablist" aria-label="أقسام صفحات الموقع">
+      <button class="finder-filter active" type="button" role="tab" id="tab-all" aria-selected="true" aria-controls="pageTabPanel" tabindex="0" data-category="all">كل الصفحات</button>
+      <button class="finder-filter" type="button" role="tab" id="tab-platforms" aria-selected="false" aria-controls="pageTabPanel" tabindex="-1" data-category="platforms">المنصات والتحليلات</button>
+      <button class="finder-filter" type="button" role="tab" id="tab-content" aria-selected="false" aria-controls="pageTabPanel" tabindex="-1" data-category="content">صناعة المحتوى</button>
+      <button class="finder-filter" type="button" role="tab" id="tab-planning" aria-selected="false" aria-controls="pageTabPanel" tabindex="-1" data-category="planning">التخطيط والنشر</button>
+      <button class="finder-filter" type="button" role="tab" id="tab-system" aria-selected="false" aria-controls="pageTabPanel" tabindex="-1" data-category="system">الإدارة والنظام</button>
     </div>
-    <div class="page-directory" id="pageDirectory"></div>
+    <div class="page-tab-panel" id="pageTabPanel" role="tabpanel" aria-labelledby="tab-all" tabindex="0">
+      <div class="page-directory" id="pageDirectory"></div>
+    </div>
     <div class="finder-count" id="finderCount" aria-live="polite"></div>
   </section>
 
@@ -284,7 +291,6 @@ footer .tag{color:var(--acc);font-weight:800;font-size:14px}
   {n:'التقارير',d:'التقارير والملخصات',u:'report.html',c:'platforms',i:'📑',k:'تقارير'},
   {n:'الملخص اليومي',d:'نظرة سريعة على الأداء',u:'daily.html',c:'platforms',i:'☀️',k:'يومي ملخص'},
   {n:'مركز الوكلاء الذكيين',d:'الوكلاء والمهام والنتائج',u:'/agents',c:'system',i:'🤖',k:'agents ذكاء اصطناعي مهام'},
-  {n:'أرشيف المحادثات',d:'البحث في السجل والمحفوظات',u:'/archive',c:'system',i:'🗂️',k:'أرشيف محادثات سجل'},
   {n:'الإعدادات',d:'إعدادات النظام والربط',u:'settings.html',c:'system',i:'⚙️',k:'ضبط تهيئة'},
   {n:'لوحة التحكم',d:'لوحة المتابعة الرئيسية',u:'dash.html',c:'system',i:'🏠',k:'داشبورد رئيسية'},
   {n:'مركز الأفكار',d:'توليد وتنظيم أفكار المحتوى',u:'ideas.html',c:'content',i:'💡',k:'أفكار اقتراحات'},
@@ -303,15 +309,30 @@ footer .tag{color:var(--acc);font-weight:800;font-size:14px}
   {n:'أفضل أوقات النشر',d:'توقيت النشر المقترح',u:'social.html#tab=best',c:'planning',i:'⏱️',k:'أفضل توقيت وقت'},
   {n:'المساعد الذكي',d:'مساعد تحليل واقتراحات',u:'social.html#tab=assistant',c:'platforms',i:'🧠',k:'مساعد ذكاء اصطناعي'}
  ];
- var search=document.getElementById('pageSearch'),grid=document.getElementById('pageDirectory'),count=document.getElementById('finderCount'),filters=document.getElementById('pageFilters'),category='all';
+ var search=document.getElementById('pageSearch'),grid=document.getElementById('pageDirectory'),count=document.getElementById('finderCount'),filters=document.getElementById('pageFilters'),panel=document.getElementById('pageTabPanel'),category='all';
+ function selectTab(button){
+  category=button.dataset.category;
+  filters.querySelectorAll('[role="tab"]').forEach(function(tab){
+   var active=tab===button;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',active?'true':'false');tab.tabIndex=active?0:-1;
+  });
+  panel.setAttribute('aria-labelledby',button.id);
+  render();
+ }
  function render(){
   var q=(search.value||'').trim().toLowerCase();
   var found=pages.filter(function(p){return (category==='all'||p.c===category)&&(!q||(p.n+' '+p.d+' '+p.k).toLowerCase().includes(q));});
-  grid.innerHTML=found.length?found.map(function(p){return '<a class="page-link" href="'+p.u+'"><span class="page-ico">'+p.i+'</span><span style="min-width:0"><b>'+p.n+'</b><small>'+p.d+'</small></span></a>';}).join(''):'<div class="finder-empty">لا توجد صفحات مطابقة. جرّب كلمة بحث أخرى.</div>';
-  count.textContent='عرض '+found.length+' من '+pages.length+' صفحة';
+  grid.innerHTML=found.length?found.map(function(p){return '<a class="page-link" href="'+p.u+'"><span class="page-ico">'+p.i+'</span><span style="min-width:0"><b>'+p.n+'</b><small>'+p.d+'</small></span></a>';}).join(''):'<div class="finder-empty">لا توجد صفحات مطابقة في هذا القسم. جرّب كلمة بحث أخرى أو افتح كل الصفحات.</div>';
+  count.textContent='عرض '+found.length+' من '+pages.length+' صفحة في هذا القسم';
  }
  search.addEventListener('input',render);
- filters.addEventListener('click',function(e){var b=e.target.closest('[data-category]');if(!b)return;category=b.dataset.category;filters.querySelectorAll('.finder-filter').forEach(function(x){x.classList.toggle('active',x===b);});render();});
+ filters.addEventListener('click',function(e){var b=e.target.closest('[role="tab"][data-category]');if(b)selectTab(b);});
+ filters.addEventListener('keydown',function(e){
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'&&e.key!=='Home'&&e.key!=='End')return;
+  var tabs=Array.from(filters.querySelectorAll('[role="tab"]')),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;
+  e.preventDefault();var next=e.key==='Home'?0:e.key==='End'?tabs.length-1:e.key==='ArrowRight'?(i+1)%tabs.length:(i-1+tabs.length)%tabs.length;
+  tabs[next].focus();selectTab(tabs[next]);
+ });
  render();
 })();
 </script>
