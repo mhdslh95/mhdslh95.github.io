@@ -215,7 +215,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
     var p=platOf();
     document.getElementById('mpCircle').textContent=p.n;
     document.getElementById('mpScope').textContent='أرقام '+p.n+' الحالية';
-    document.getElementById('mpViewsLabel').textContent='المشاهدات على '+p.n;
+    document.getElementById('mpViewsLabel').textContent=(p.k==='facebook')?'مشاهدات آخر ٣٠ يوم':'المشاهدات على '+p.n;
     document.getElementById('mpFollowersLabel').textContent='متابعين '+p.n;
     var fol=null, views=null, second=null, secondLabel='التفاعل', posts=[], count=null, note='', src='';
     if(p.k==='youtube'){
@@ -281,6 +281,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
   ]).then(function(){ render(); });
 })();
 </script>
+
 
 
 
