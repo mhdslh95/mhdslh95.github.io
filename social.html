@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
     var mine=ITEMS.filter(function(it){ return ids.indexOf(it.channelId)>=0; });
     document.getElementById('mpCount').innerHTML=chs.length?(bdi(mine.length)+' منشور'):NA;
     var box=document.getElementById('mpPosts');
-    if(!chs.length){ box.innerHTML='<div class="mp-note">مفيش بيانات '+p.n+' متاحة دلوقتي — مفيش قناة '+p.n+' مربوطة على اللوحة. الأرقام مش معروضة لأنها غير متاحة، ومش بديل عنها أرقام منصة تانية.</div>'; return; }
+    if(!chs.length){ box.innerHTML='<div class="mp-note">أرقام '+p.n+' مش متاحة في العرض ده دلوقتي. مش بنعرض أرقام منصة تانية مكانها، وهنعرضها أول ما تتوفر في اللوحة.</div>'; return; }
     if(!mine.length){ box.innerHTML='<div class="mp-note">القناة مربوطة بس مفيش محتوى منشور راجع من '+p.n+' في الرد الحالي.</div>'; return; }
     box.innerHTML=mine.slice(0,5).map(function(it){
       return '<div class="mp-post"><div class="row"><div class="tx"><div class="ti">'+(it.title||'')+'</div><div class="tm">'+ago(it.publishedAt)+'</div></div>'+
