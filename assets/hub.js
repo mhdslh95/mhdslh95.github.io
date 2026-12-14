@@ -836,7 +836,7 @@ window.MOU_TOKEN = function (force) {
       '<div class="lib-m"><div class="t">' + esc(it.title || it.name || it.file) + '</div>' +
       '<div class="s">' + meta.map(function (x) { return esc(x); }).join(' · ').replace(/[\w.-]+\.(mp4|mov|webm|jpg|png|webp)/g, function (m) { return '<span class="lib-ltr">' + m + '</span>'; }) +
       (posted ? '<br>' + it.posts + ' بوست في الفيد' : '<br>مفيش بوست مرتبط بيه في الفيد') + '</div>' +
-      (it.description ? '<div class="s" style="margin-top:4px">' + esc(it.description) + '</div>' : '') + '</div>' +
+      '</div>' +
       '<span class="lib-b ' + (posted ? 'done' : 'wait') + '">' + (posted ? 'اتنشر' : 'مستني') + '</span>' +
       '<div class="lib-act">' +
       (url ? '<button data-splay="' + esc(sid) + '">' + (open ? 'إخفاء' : 'تشغيل') + '</button>' : '') +
