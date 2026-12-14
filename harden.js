@@ -247,3 +247,32 @@
     host.appendChild(ph);
   } catch (e) {}
 })();
+
+
+/* 10) compatibility: some pages never shipped the shell controls hub.js wires up.
+      Give them inert, hidden stand-ins so hub.js cannot throw and the page still loads data. */
+(function () {
+  try {
+    var need = [
+      ['menuBtn', 'button'], ['searchForm', 'form'], ['searchInput', 'input'],
+      ['hTop', 'div'], ['gate', 'div']
+    ];
+    var host = null;
+    for (var i = 0; i < need.length; i++) {
+      var id = need[i][0];
+      if (document.getElementById(id)) continue;
+      if (!host) {
+        host = document.createElement('div');
+        host.id = 'mvCompat';
+        host.setAttribute('aria-hidden', 'true');
+        host.style.cssText = 'display:none!important;position:absolute;width:0;height:0;overflow:hidden';
+        (document.body || document.documentElement).appendChild(host);
+      }
+      var n = document.createElement(need[i][1]);
+      n.id = id;
+      if (id === 'gate') n.className = 'off';
+      if (id === 'searchForm') n.setAttribute('role', 'search');
+      host.appendChild(n);
+    }
+  } catch (e) {}
+})();
