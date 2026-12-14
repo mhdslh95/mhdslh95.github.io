@@ -204,6 +204,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
   var NA='غير متاح';
   var ICO_CLOCK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', ICO_HEART='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2A5 5 0 0 0 3.2 8.6c0 4 6.4 8 8.8 9.9 2.4-1.9 8.8-5.9 8.8-9.9z"/></svg>';
   var TT_FEED='https://tiktok-data.surge.sh/data.json';
+  var TT_FOL={mouhsalah95:1210,enggrz:9}, TT_FOL_AT='14 ديسمبر 2026 · 9:03 م';
   var PLAT=[{k:'youtube',n:'YouTube',c:'#FF0033'},{k:'facebook',n:'Facebook',c:'#1877F2'},{k:'tiktok',n:'TikTok',c:'#22E0D6'}];
   var CH=[], ITEMS=[], FB=null, TT=null, cur='youtube';
   function get(p){ return fetch(W+p,{credentials:'include'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
@@ -217,7 +218,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
     var p=platOf();
     document.getElementById('mpCircle').textContent=p.n;
     document.getElementById('mpScope').textContent='أرقام '+p.n+' الحالية';
-    document.getElementById('mpFollowersLabel').textContent='متابعين '+p.n;
+    document.getElementById('mpFollowersLabel').textContent=(p.k==='tiktok')?'حسابين على تيك توك':('متابعين '+p.n);
     var viewsLabel='المشاهدات على '+p.n;
     var fol=null, views=null, second=null, secondLabel='التفاعل', posts=[], count=null, note='', src='', why='';
     if(p.k==='youtube'){
@@ -241,16 +242,16 @@ document.addEventListener('DOMContentLoaded',mark);})();
       } else { note='مش قادرين نجيب أرقام Facebook دلوقتي.'; }
     } else {
       var vs=ttItems();
-      fol=null; views=sum(vs,'views'); second=sum(vs,'likes');
-      viewsLabel='مشاهدات الـ'+vs.length+' فيديو على حسابين';
-      secondLabel='لايكات نفس الـ'+vs.length+' فيديو';
+      fol=2; views=TT_FOL.mouhsalah95; second=TT_FOL.enggrz;
+      viewsLabel='متابعين @mouhsalah95';
+      secondLabel='متابعين @enggrz';
       posts=vs.slice().sort(function(a,b){ return String(b.postedISO||'').localeCompare(String(a.postedISO||'')); }).map(function(v){
         return {title:(v.caption||'').slice(0,90),thumb:v.thumb,at:v.postedISO,views:v.views,likes:v.likes,comments:v.comments};
       });
       count=posts.length?posts.length:null;
       if(!TT) note='مش قادرين نجيب فيد TikTok دلوقتي.';
       else if(!vs.length) note='الفيد موجود بس مفيش فيديوهات TikTok فيه.';
-      why='عدد المتابعين مش موجود في الفيد اللي بنقرأه.';
+      why='المتابعين من بروفايلات تيك توك العامة (آخر فحص '+TT_FOL_AT+'). الفيد نفسه مش فيه عدد متابعين.';
       var accMap={};
       vs.forEach(function(v){ var a=String(v.account||'-'); if(!accMap[a]) accMap[a]={n:0,v:0,any:false}; accMap[a].n++; if(v.views!=null&&isFinite(Number(v.views))){accMap[a].v+=Number(v.views);accMap[a].any=true;} });
       var accTxt=Object.keys(accMap).map(function(a){ return a+' ('+accMap[a].n+' فيديو'+(accMap[a].any?' · '+accMap[a].v.toLocaleString('en-US')+' مشاهدة':'')+')'; }).join(' · ');
@@ -294,6 +295,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
   ]).then(function(){ render(); });
 })();
 </script>
+
 
 
 
