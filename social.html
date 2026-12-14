@@ -235,14 +235,14 @@ document.addEventListener('DOMContentLoaded',mark);})();
     } else if(p.k==='facebook'){
       if(FB&&FB.ok){ fol=(FB.followers==null?null:FB.followers); views=(FB.views==null?null:FB.views);
         viewsLabel='مشاهدات آخر ٣٠ يوم';
-        note='منشورات الصفحة مش متاحة: ميتا بترفض قراءة الفيد (كود 10) من غير صلاحية pages_read_engagement مفعّلة للتطبيق، فمفيش ليستة تحت.';
-        why='منشورات الصفحة موقوفة عند ميتا (كود 10) — محتاجة صلاحية pages_read_engagement.';
+        note='منشورات الصفحة مش متاحة: ميتا بترفض قراءة الفيد (كود 10)، فمفيش ليستة تحت.';
+        why='منشورات الصفحة مش راجعة من ميتا: الـAPI بيرفض طلب الفيد بكود 10.';
         src='المصدر: /api/fb/stats — صفحة '+(FB.pageName||'')+(FB.notes&&FB.notes.length?' · '+FB.notes.join(' · '):'');
       } else { note='مش قادرين نجيب أرقام Facebook دلوقتي.'; }
     } else {
       var vs=ttItems();
       fol=null; views=sum(vs,'views'); second=sum(vs,'likes');
-      viewsLabel='مشاهدات الـ'+vs.length+' فيديو اللي في الفيد';
+      viewsLabel='مشاهدات الـ'+vs.length+' فيديو على حسابين';
       secondLabel='لايكات نفس الـ'+vs.length+' فيديو';
       posts=vs.slice().sort(function(a,b){ return String(b.postedISO||'').localeCompare(String(a.postedISO||'')); }).map(function(v){
         return {title:(v.caption||'').slice(0,90),thumb:v.thumb,at:v.postedISO,views:v.views,likes:v.likes,comments:v.comments};
@@ -250,7 +250,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
       count=posts.length?posts.length:null;
       if(!TT) note='مش قادرين نجيب فيد TikTok دلوقتي.';
       else if(!vs.length) note='الفيد موجود بس مفيش فيديوهات TikTok فيه.';
-      why='عدد متابعي تيك توك مش في الفيد؛ محتاج ربط TikTok Login Kit لعرضه.';
+      why='عدد المتابعين مش موجود في الفيد اللي بنقرأه.';
       var accMap={};
       vs.forEach(function(v){ var a=String(v.account||'-'); if(!accMap[a]) accMap[a]={n:0,v:0,any:false}; accMap[a].n++; if(v.views!=null&&isFinite(Number(v.views))){accMap[a].v+=Number(v.views);accMap[a].any=true;} });
       var accTxt=Object.keys(accMap).map(function(a){ return a+' ('+accMap[a].n+' فيديو'+(accMap[a].any?' · '+accMap[a].v.toLocaleString('en-US')+' مشاهدة':'')+')'; }).join(' · ');
@@ -294,6 +294,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
   ]).then(function(){ render(); });
 })();
 </script>
+
 
 
 
