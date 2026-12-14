@@ -193,6 +193,46 @@
       @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
     </style>
 
+
+<style id="top-content-redesign">
+/* Top content: editorial cards instead of a dense spreadsheet */
+#main-content #videosTable{display:block;width:100%;border-collapse:separate;border-spacing:0}
+#main-content #videosTable thead{display:none}
+#main-content #videosTable tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:video-rank}
+#main-content #videosTableBody tr:not(:has(td[colspan])){counter-increment:video-rank;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:9px 12px;padding:15px!important;border:1px solid rgba(112,158,224,.2)!important;border-radius:17px;background:linear-gradient(145deg,rgba(19,43,79,.88),rgba(7,20,43,.98));box-shadow:0 8px 22px rgba(0,0,0,.16);transition:transform .2s,border-color .2s,box-shadow .2s;min-width:0}
+#main-content #videosTableBody tr:not(:has(td[colspan])):hover{transform:translateY(-3px);border-color:rgba(255,201,78,.42)!important;box-shadow:0 14px 28px rgba(0,0,0,.25)}
+#main-content #videosTableBody tr:not(:has(td[colspan])) td{display:block!important;width:auto!important;min-width:0!important;padding:0!important;border:0!important;white-space:normal!important;align-self:center}
+#main-content #videosTableBody tr:not(:has(td[colspan])) td:first-child{grid-column:1/-1;margin:0!important;padding-inline-start:38px!important;position:relative}
+#main-content #videosTableBody tr:not(:has(td[colspan])) td:first-child:before{content:counter(video-rank,decimal-leading-zero);position:absolute;right:0;top:1px;width:29px;height:29px;display:grid;place-items:center;border-radius:10px;background:rgba(255,201,78,.12);border:1px solid rgba(255,201,78,.28);color:#ffd77c;font-size:10px;font-weight:900}
+#main-content #videosTableBody tr:nth-of-type(1) td:first-child:before{content:"🏆"}
+#main-content #videosTableBody tr:not(:has(td[colspan])) td:first-child>div{align-items:center!important;gap:11px!important}
+#main-content #videosTableBody tr:not(:has(td[colspan])) td:first-child img,
+#main-content #videosTableBody tr:not(:has(td[colspan])) td:first-child span.w-12{display:block!important;width:76px!important;height:58px!important;border-radius:11px!important;object-fit:cover;flex:0 0 76px}
+#main-content #videosTableBody tr:not(:has(td[colspan])) .vtitle{font-size:13px;line-height:1.65;color:#f0f5ff!important;overflow-wrap:anywhere}
+#main-content #videosTableBody tr:not(:has(td[colspan])) td:nth-child(2){justify-self:start}
+#main-content #videosTableBody tr:not(:has(td[colspan])) td:nth-child(3){justify-self:end;font-size:18px;color:#ffda83!important;font-weight:900}
+#main-content #videosTableBody tr:not(:has(td[colspan])) td:nth-child(3):before{content:"إجمالي المشاهدات";display:block;margin-bottom:3px;font-size:9px;color:#92a8ca;font-weight:600}
+#main-content #videosTableBody tr:not(:has(td[colspan])) td:nth-child(n+4){display:none!important}
+#main-content #videosTableBody tr:has(td[colspan]){grid-column:1/-1;display:block;padding:12px 4px!important;color:#a9bddb;border:0!important;background:transparent;font-weight:700}
+#main-content #videosTableBody tr:has(td[colspan]) td{display:block!important;width:100%;padding:8px!important;border:0!important}
+#main-content #main-content .card-glass:has(#videosTable){padding:18px!important}
+#main-content .card-glass:has(#videosTable)>div:first-child{align-items:center;gap:12px}
+#main-content .card-glass:has(#videosTable) h3{font-size:16px;letter-spacing:.1px}
+#main-content .card-glass:has(#videosTable) button[onclick="exportCSV()"]{border:1px solid rgba(255,201,78,.32)!important;background:linear-gradient(135deg,rgba(255,201,78,.16),rgba(38,91,148,.18))!important;color:#ffe2a0!important;border-radius:12px!important;padding:9px 13px!important}
+#main-content #tblNote{padding:9px 12px;border-radius:11px;background:rgba(74,155,255,.06);border:1px solid rgba(74,155,255,.12);line-height:1.8}
+@media(max-width:640px){
+ #main-content #videosTable tbody{grid-template-columns:1fr;gap:10px}
+ #main-content #videosTableBody tr:not(:has(td[colspan])){padding:13px!important;border-radius:15px}
+ #main-content #videosTableBody tr:not(:has(td[colspan])) td:first-child img,
+ #main-content #videosTableBody tr:not(:has(td[colspan])) td:first-child span.w-12{width:82px!important;height:62px!important;flex-basis:82px}
+ #main-content #videosTableBody tr:not(:has(td[colspan])) .vtitle{font-size:12px;line-height:1.7}
+ #main-content #videosTableBody tr:not(:has(td[colspan])) td:nth-child(3){font-size:17px}
+ #main-content .card-glass:has(#videosTable){padding:13px!important}
+ #main-content .card-glass:has(#videosTable)>div:first-child{align-items:flex-start!important;flex-direction:column}
+ #main-content .card-glass:has(#videosTable) button[onclick="exportCSV()"]{width:100%;min-height:40px}
+}
+</style>
+
 </head>
 <body class="flex min-h-screen">
 
