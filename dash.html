@@ -139,7 +139,6 @@
         #videosTableBody td.hidden,#videosTable thead th.hidden{display:none!important}
       }
     </style>
-    <link rel="stylesheet" href="gate.css">
     <style>
       .vtitle{display:block!important;flex:1 1 auto;min-width:0;white-space:normal!important;overflow-wrap:anywhere;line-height:1.35}
       #videosTableBody td:first-child{min-width:138px}
@@ -196,20 +195,7 @@
 
 </head>
 <body class="flex min-h-screen">
-<div id="gate">
-  <form class="gate-card" id="gateForm" autocomplete="on">
-    <svg class="gate-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gateLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f2b53c"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#gateLg)"/><path d="M26 20.5 44 32 26 43.5z" fill="#0b1020"/></svg>
-    <div class="gate-brand">MOU TV</div>
-    <h1>لوحة تحكم القنوات</h1>
-    <p class="gate-sub">اكتب كود الدخول عشان تفتح اللوحة.</p>
-    <label class="gate-field"><span>كود الدخول</span>
-      <input id="gatePass" type="password" name="pass" placeholder="••••••" autocomplete="current-password" required>
-    </label>
-    <button type="submit" id="gateGo">دخول</button>
-    <p class="gate-msg" id="gateMsg"></p>
-    <p class="gate-safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>الجلسة بتفضل على الجهاز ده، والكود مش بيتبعت لأي حد.</p>
-  </form>
-</div>
+
 
 <script>try{if(window.self!==window.top){document.documentElement.classList.add("embedded")}}catch(e){}</script>
 
@@ -988,6 +974,5 @@ MouLive.start();
 })();
 </script>
 
-<script src="gate.js" defer></script>
 </body>
 </html>
