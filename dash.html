@@ -33,6 +33,21 @@
         .card-glass:hover { border-color: #374151; }
         .nav-item.active { background: linear-gradient(90deg, rgba(255,201,78,0.15) 0%, rgba(19,25,38,0) 100%); border-right: 3px solid #ffc94e; color: #ffc94e; }
         .filter-btn.active { background-color: #ffc94e; color: #0a1730; border-color: #e8a92e; }
+    
+/* Main dashboard: true page-navigation tabs */
+.home-page-nav{margin:12px 16px 0;padding:13px;border:1px solid rgba(74,155,255,.22);border-radius:17px;background:linear-gradient(145deg,#0d2042,#08152f);min-width:0}
+.home-page-nav .nav-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.home-page-nav .nav-title strong{font-size:14px;color:#f5f7ff}
+.home-page-nav .nav-title span{font-size:11px;color:#9aa9c7}
+.home-page-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 9px;scrollbar-width:thin}
+.home-page-tabs button{flex:0 0 auto;min-height:40px;padding:8px 14px;border:1px solid #29436e;border-radius:11px;background:#0a1934;color:#b8c8e2;font:700 12px Cairo,sans-serif;white-space:nowrap;cursor:pointer}
+.home-page-tabs button[aria-selected="true"]{background:linear-gradient(135deg,#ffc94e,#d99a24);border-color:#ffc94e;color:#07142d;box-shadow:0 4px 15px #ffc94e22}
+.home-page-panel{display:flex;flex-wrap:wrap;gap:8px;padding-top:7px}
+.home-page-panel a{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:8px 12px;border:1px solid rgba(74,155,255,.22);border-radius:10px;background:#07152e;color:#e5edfc;text-decoration:none;font-size:12px;font-weight:700}
+.home-page-panel a:active,.home-page-panel a:hover{border-color:#ffc94e;background:#12294d}
+.home-page-panel[hidden]{display:none}
+@media(max-width:600px){.home-page-nav{margin:10px 10px 0;padding:11px}.home-page-tabs button{min-height:42px}.home-page-panel a{font-size:11px;padding:8px 10px}}
+
     </style>
     <style>
         @media (max-width: 600px) {
@@ -310,6 +325,37 @@
                 </div>
             </div>
         </header>
+
+
+        <section class="home-page-nav" aria-label="التنقل بين صفحات الموقع">
+          <div class="nav-title"><strong><i class="fas fa-compass" style="color:#ffc94e;margin-left:7px"></i>التنقل السريع بين صفحات الموقع</strong><span>اختر تبويبًا ثم افتح الصفحة المطلوبة</span></div>
+          <div class="home-page-tabs" role="tablist" aria-label="أقسام الموقع">
+            <button type="button" role="tab" id="homeTab-main" aria-controls="homePanel-main" aria-selected="true" data-page-tab="main">الرئيسية</button>
+            <button type="button" role="tab" id="homeTab-platforms" aria-controls="homePanel-platforms" aria-selected="false" data-page-tab="platforms">المنصات والتحليلات</button>
+            <button type="button" role="tab" id="homeTab-content" aria-controls="homePanel-content" aria-selected="false" data-page-tab="content">صناعة المحتوى</button>
+            <button type="button" role="tab" id="homeTab-publish" aria-controls="homePanel-publish" aria-selected="false" data-page-tab="publish">التخطيط والنشر</button>
+            <button type="button" role="tab" id="homeTab-agents" aria-controls="homePanel-agents" aria-selected="false" data-page-tab="agents">الوكلاء والأدوات</button>
+            <button type="button" role="tab" id="homeTab-system" aria-controls="homePanel-system" aria-selected="false" data-page-tab="system">الإدارة والنظام</button>
+          </div>
+          <div class="home-page-panel" id="homePanel-main" role="tabpanel" aria-labelledby="homeTab-main">
+            <a href="/dash.html">🏠 لوحة الرئيسية</a><a href="/command-center">🤖 مركز القيادة</a><a href="/agents">🧠 مركز الوكلاء</a>
+          </div>
+          <div class="home-page-panel" id="homePanel-platforms" role="tabpanel" aria-labelledby="homeTab-platforms" hidden>
+            <a href="/social.html">📊 متابعة المنصات</a><a href="/analytics.html">📈 التحليلات</a><a href="/channels.html">📺 القنوات</a><a href="/comments.html">💬 التعليقات</a><a href="/monitoring.html">🛰️ المراقبة</a><a href="/report.html">📑 التقارير</a><a href="/daily.html">☀️ الملخص اليومي</a><a href="/summary.html">📋 الملخصات</a>
+          </div>
+          <div class="home-page-panel" id="homePanel-content" role="tabpanel" aria-labelledby="homeTab-content" hidden>
+            <a href="/ideas.html">💡 الأفكار</a><a href="/suggest.html">✨ اقتراحات المحتوى</a><a href="/captions.html">✍️ الكابشن</a><a href="/video.html">🎬 استوديو الفيديو</a><a href="/shorts.html">📱 الفيديوهات القصيرة</a><a href="/addvideo.html">➕ إضافة فيديو</a><a href="/library.html">📚 مكتبة المحتوى</a><a href="/similar.html">🔎 محتوى مشابه</a><a href="/designs/a.html">🎨 التصميمات</a>
+          </div>
+          <div class="home-page-panel" id="homePanel-publish" role="tabpanel" aria-labelledby="homeTab-publish" hidden>
+            <a href="/calendar.html">🗓️ التقويم</a><a href="/publish.html">🚀 النشر</a><a href="/drafts.html">📝 المسودات</a><a href="/manage.html">🧩 إدارة المحتوى</a>
+          </div>
+          <div class="home-page-panel" id="homePanel-agents" role="tabpanel" aria-labelledby="homeTab-agents" hidden>
+            <a href="/agents">🤖 مركز الوكلاء الذكيين</a><a href="/office.html">🏢 غرفة العمل</a><a href="/more.html">🧰 المزيد من الأدوات</a><a href="/search.html">🔍 البحث</a>
+          </div>
+          <div class="home-page-panel" id="homePanel-system" role="tabpanel" aria-labelledby="homeTab-system" hidden>
+            <a href="/settings.html">⚙️ الإعدادات</a><a href="/backup.html">💾 النسخ الاحتياطي</a><a href="/archive">🗂️ الأرشيف</a><a href="/command-center">🎛️ مركز القيادة</a>
+          </div>
+        </section>
 
         <main class="flex-1 p-6 space-y-6" id="main-content">
 
@@ -916,6 +962,32 @@ MouLive.start();
 </script>
 
 <nav class="d-bottom" id="dBottom" aria-label="التنقل السريع"><a href="/dash.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg><span>الرئيسية</span></a><a href="/library.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9.5 4.5 2.5L10 14.5z"/></svg><span>المكتبة</span></a><a href="/publish.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4 20h16"/></svg><span>النشر</span></a><a href="/social.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>التحليلات</span></a><a href="/more.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg><span>المزيد</span></a></nav>
+
+<script>
+(function(){
+ var bar=document.querySelector('.home-page-tabs');if(!bar)return;
+ var tabs=Array.from(bar.querySelectorAll('[role="tab"]'));
+ function activate(tab,focus){
+  tabs.forEach(function(t){var on=t===tab;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;});
+  document.querySelectorAll('.home-page-panel').forEach(function(p){p.hidden=p.id!==tab.getAttribute('aria-controls');});
+  if(focus)tab.focus();
+ }
+ tabs.forEach(function(tab,i){
+  tab.addEventListener('click',function(){activate(tab,false);});
+  tab.addEventListener('keydown',function(e){
+   var next=i;
+   if(e.key==='ArrowLeft')next=(i+1)%tabs.length;
+   else if(e.key==='ArrowRight')next=(i-1+tabs.length)%tabs.length;
+   else if(e.key==='Home')next=0;
+   else if(e.key==='End')next=tabs.length-1;
+   else return;
+   e.preventDefault();activate(tabs[next],true);
+  });
+ });
+ activate(tabs[0],false);
+})();
+</script>
+
 <script src="gate.js" defer></script>
 </body>
 </html>
