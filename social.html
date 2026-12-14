@@ -280,5 +280,38 @@ document.addEventListener('DOMContentLoaded',mark);})();
 })();
 </script>
 <script src="gate.js"></script>
+
+<section id="mvTop" style="margin-top:12px">
+  <h3 style="font-size:13px;color:#8FA3BF;margin:0 0 8px">أعلى الفيديوهات أداءً</h3>
+  <div id="mvTopList" style="display:flex;flex-direction:column;gap:8px"></div>
+</section>
+<script id="mvTopJS">
+(function(){
+  var W='https://mou-tv-publisher.mhdslh95.workers.dev';
+  function tok(){ try{ var j=JSON.parse(localStorage.getItem('mvTok')||'null'); return j&&j.t?j.t:null; }catch(e){ return null; } }
+  function bdi(v){ return '<bdi dir="ltr">'+v+'</bdi>'; }
+  function num(v){ return v==null?'غير متاح':bdi(Number(v).toLocaleString('en-US')); }
+  function render(){
+    var t=tok(); var h={}; if(t) h['x-mou-tv-session']=t;
+    fetch(W+'/api/mine',{credentials:'include',cache:'default',headers:h})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(j){
+        var items=(j.items||[]).slice().sort(function(a,b){return (b.views||0)-(a.views||0);}).slice(0,3);
+        var box=document.getElementById('mvTopList');
+        if(!box) return;
+        if(!items.length){ box.innerHTML='<div style="font-size:12px;color:#8FA3BF">غير متاح</div>'; return; }
+        box.innerHTML=items.map(function(it){
+          return '<div style="display:flex;gap:10px;align-items:center;border:1px solid rgba(74,155,255,.18);border-radius:14px;padding:8px 10px;background:rgba(8,20,44,.55)">'+
+            (it.thumb?'<img src="'+it.thumb+'" alt="" style="width:76px;height:44px;object-fit:cover;border-radius:9px;flex:0 0 auto">':'')+
+            '<div style="min-width:0"><div style="font-size:12.5px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(it.title||'')+'</div>'+
+            '<div style="font-size:11px;color:#8FA3BF;margin-top:2px">'+num(it.views)+' مشاهدة · '+num(it.likes)+' لايك</div></div></div>';
+        }).join('');
+      })
+      .catch(function(){ var b=document.getElementById('mvTopList'); if(b) b.innerHTML='<div style="font-size:12px;color:#8FA3BF">غير متاح</div>'; });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',render); else render();
+  setInterval(render,60000);
+})();
+</script>
 </body>
 </html>
