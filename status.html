@@ -49,13 +49,14 @@ h1{font-size:18px;margin:0 0 6px}
     out.appendChild(d);
   }
 
+  function maskTokens(x){return String(x).replace(/"(token|token_hash|secret|pass|key)"\s*:\s*"[^"]*"/gi,function(m,k){return '"'+k+'":"***"'}).replace(/[A-Za-z0-9._-]{40,}/g,"***");}
   function one(path, name) {
     var url = W + path;
     var t0 = Date.now();
     return fetch(url, { credentials: 'include', cache: 'no-store' })
       .then(function (r) {
         return r.text().then(function (txt) {
-          add(name, path, r.status, txt.slice(0, 200), Date.now() - t0);
+          add(name, path, r.status, maskTokens(txt).slice(0, 200), Date.now() - t0);
         });
       })
       .catch(function (e) {
