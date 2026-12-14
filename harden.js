@@ -186,3 +186,25 @@
     }
   } catch (e) {}
 })();
+
+
+/* 8) clear empty state instead of a blank content area */
+(function () {
+  var tries = 0;
+  function chk() {
+    var w = document.getElementById('postsWrap');
+    if (!w) { if (tries++ < 20) return setTimeout(chk, 250); return; }
+    var has = (w.innerText || '').trim().length > 0 || w.querySelector('img,video,article,li,svg');
+    var m = document.getElementById('mvEmpty');
+    if (has) { if (m && m.parentNode) m.parentNode.removeChild(m); return; }
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'mvEmpty';
+      m.style.cssText = 'margin:16px 0;padding:22px 16px;border:1px dashed rgba(74,155,255,.35);border-radius:12px;background:rgba(74,155,255,.06);color:#9aa9c7;text-align:center;font-size:14px;line-height:1.9';
+      m.innerHTML = '<div style="font-size:16px;color:#e6ecf8;font-weight:600;margin-bottom:6px">\u0645\u0641\u064a\u0634 \u0645\u062d\u062a\u0648\u0649 \u0647\u0646\u0627 \u062f\u0644\u0648\u0642\u062a\u064a</div>\u062c\u0631\u0651\u0628 \u062a\u063a\u064a\u0651\u0631 \u0627\u0644\u0641\u062a\u0631\u0629 \u0623\u0648 \u0627\u0644\u0642\u0646\u0627\u0629 \u0645\u0646 \u0641\u0648\u0642\u060c \u0623\u0648 \u0627\u0636\u063a\u0637 \u00ab\u0625\u0636\u0627\u0641\u0629 \u0641\u064a\u062f\u064a\u0648\u00bb \u062a\u0628\u062f\u0623.';
+      if (w.parentNode) w.parentNode.insertBefore(m, w.nextSibling); else w.appendChild(m);
+    }
+    if (tries++ < 60) setTimeout(chk, 500);
+  }
+  chk();
+})();
