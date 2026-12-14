@@ -57,7 +57,7 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
     <div><h1>الرئيسية</h1><p>ملخص كل حاجة في مكان واحد</p></div>
     <div class="sp"></div>
     <span class="chip"><span class="dot"></span> متصل</span>
-    
+    <button class="chip" id="gateOut" type="button" style="cursor:pointer;background:none">خروج</button>
   </header>
 
   <section class="kpis">
@@ -123,7 +123,19 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
   setInterval(run,60000);
 })();
 </script>
-
+<div id="gate" style="position:fixed;inset:0;visibility:visible;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl;background:radial-gradient(120% 90% at 50% 0%,#12203c 0%,#070d1b 60%,#050b18 100%);font-family:Cairo,system-ui,sans-serif" aria-modal="true" role="dialog" aria-label="كود الدخول">
+  <form id="gateForm" autocomplete="on" style="width:100%;max-width:352px;margin:0;display:flex;flex-direction:column;gap:11px;padding:26px 22px 18px;border-radius:24px;border:1px solid rgba(74,155,255,.28);background:linear-gradient(180deg,#0e1a30,#0a1324);box-shadow:0 24px 60px rgba(0,0,0,.55)">
+    <div style="align-self:center;font-size:10px;font-weight:900;letter-spacing:.2em;color:#7D8AA3">AI-ROBOT SOCIAL COMMAND CENTER</div>
+    <h1 style="margin:0;font-size:20px;font-weight:900;color:#EAF2FF;text-align:center">اكتب كود الدخول</h1>
+    <p style="margin:0 0 4px;font-size:12.5px;line-height:1.8;color:#8EA0BF;text-align:center">جلسة واحدة على الموقع كله. تدخل مرة من هنا وتفضل داخل في كل الصفحات.</p>
+    <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#94A3B8">كود الدخول</span>
+      <input id="gatePass" type="password" inputmode="latin" autocomplete="current-password" placeholder="••••••••" style="height:52px;border-radius:14px;border:1px solid rgba(74,155,255,.25);background:#0a1424;color:#EAF2FF;padding:0 14px;font:inherit;font-size:15px">
+    </label>
+    <button id="gateGo" type="submit" style="height:50px;border:none;border-radius:14px;background:linear-gradient(180deg,#4A9BFF,#1877F2);color:#04162e;font:inherit;font-weight:900;font-size:15px;cursor:pointer">دخول</button>
+    <div id="gateMsg" role="status" style="min-height:18px;font-size:12.5px;color:#FF9A9A;text-align:center"></div>
+    <div style="display:flex;align-items:center;justify-content:center;font-size:11px;color:#64748b">الجلسة بتفضل على الجهاز ده.</div>
+  </form>
+</div>
 
 
 
@@ -171,8 +183,75 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
   setInterval(load,60000);
 })();
 </script>
+<!-- MV_GATE_INLINE -->
+<script>
+/* shared dashboard gate: one session for the whole site */
+/* the home page shows the passcode gate; every other page sends you back to it */
+(function(){
+  'use strict';
+  var W='https://mou-tv-publisher.mhdslh95.workers.dev';
+  function boot(){
+    var path=(location.pathname||'/');
+    var home=(path==='/'||/\/index\.html$/i.test(path));
+    var gate=document.getElementById('gate'), form=document.getElementById('gateForm');
+    var inp=document.getElementById('gatePass'), btn=document.getElementById('gateGo'), msg=document.getElementById('gateMsg');
+    function tok(){
+      try{ var j=null;
+        if(!j||!j.t) return null;
+        if(j.e && j.e>0 && j.e*1000 < Date.now()){ localStorage.removeItem('mvTok'); return null; }
+        return j.t;
+      }catch(e){ return null; }
+    }
+    function toHome(){
+      if(home) return;
+      location.replace('/index.html?next='+encodeURIComponent(location.pathname+location.search));
+    }
+    function signedIn(){ if(gate){ gate.classList.add('off'); gate.style.setProperty('display','none','important'); gate.style.setProperty('visibility','hidden','important'); } }
+    function needCode(t){
+      if(!gate){ toHome(); return; }
+      if(msg) msg.textContent=(t||'');
+      gate.classList.remove('off'); gate.style.setProperty('display','flex','important'); gate.style.setProperty('visibility','visible','important');
+      if(inp) setTimeout(function(){ try{ inp.focus(); }catch(e){} },80);
+    }
+    fetch(W+'/api/session',{cache:'no-store',credentials:'include'}).then(function(r){
+      if(r.status===200){ signedIn(); return; }
+      if(home){ needCode(''); } else { toHome(); }
+    }).catch(function(){ if(home){ needCode(''); } else { toHome(); } });
+    if(!form) return;
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var v=(inp.value||'').trim();
+      if(!v){ if(msg) msg.textContent='اكتب الكود الأول.'; return; }
+      btn.disabled=true; if(msg) msg.textContent='بنراجع الكود…';
+      fetch(W+'/api/login',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({pass:v})}).then(function(r){
+        btn.disabled=false;
+        if(r.ok){
+          r.json().then(function(j){
+            try{ void 0; /* session is an httpOnly cookie */ }catch(e){}
+          }).then(function(){
+            if(msg) msg.textContent=''; inp.value='';
+            var qs=new URLSearchParams(location.search), nx=qs.get('next');
+            if(nx && nx.charAt(0)==='/' && nx.indexOf('//')!==0){ location.replace(nx); } else { location.reload(); }
+          }).catch(function(){ location.reload(); });
+          return;
+        }
+        if(r.status===429){ if(msg) msg.textContent='محاولات كتير. استنى دقيقة وجرب تاني.'; return; }
+        if(r.status===503){ if(msg) msg.textContent='السيرفر مفيهوش كود دخول متسجل.'; return; }
+        if(msg) msg.textContent='الكود غلط.';
+      }).catch(function(){ btn.disabled=false; if(msg) msg.textContent='مش قادر أوصل للسيرفر.'; });
+    });
+    document.addEventListener('click', function(e){
+      if(e.target && e.target.closest && e.target.closest('#gateOut')){
+        try{ localStorage.removeItem('mvTok'); }catch(err){}
+        fetch(W+'/api/logout',{method:'POST',credentials:'include'}).then(function(){ location.replace('/index.html'); }).catch(function(){ location.replace('/index.html'); });
+      }
+    });
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',boot); } else { boot(); }
+})();
 
-
+</script>
+<style id="mvGateFix">#gate{display:flex !important;visibility:visible !important}#gate *{visibility:visible !important}#gate form{display:flex !important}#gate.off{display:none !important}</style>
 <script id="mvAlertsJS">
 (function(){
   var W='https://mou-tv-publisher.mhdslh95.workers.dev';
