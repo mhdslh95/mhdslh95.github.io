@@ -386,3 +386,20 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', chk); else chk();
   } catch (e) {}
 })();
+
+
+/* 15) session probe: pages that load their data before this file runs would otherwise sit
+      on "unavailable" placeholders. One lightweight call decides whether to ask for the passcode. */
+(function () {
+  try {
+    var p = location.pathname;
+    if (p.indexOf('status.html') >= 0 || p.indexOf('reset.html') >= 0) return;
+    function probe() {
+      if (document.getElementById('mvGate')) return;
+      fetch('https://mou-tv-publisher.mhdslh95.workers.dev/api/channels', { credentials: 'include', cache: 'no-store' })
+        .then(function (r) { if (r && r.status === 401 && window.mvShowGate) window.mvShowGate(); })
+        .catch(function () { if (window.mvShowGate) window.mvShowGate(); });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', probe); else probe();
+  } catch (e) {}
+})();
