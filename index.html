@@ -97,6 +97,33 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
   </section>
 </div>
 
+  <section class="sec" id="mvSys">
+    <h2>حالة النظام</h2>
+    <div class="card" style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#8FA3BF">
+      <span>آخر نشر: <b id="mvDep" style="color:#EAF2FF">—</b></span>
+      <span>آخر باكاب: <b id="mvBak" style="color:#EAF2FF">—</b></span>
+      <span>آخر فحص: <b id="mvChk" style="color:#EAF2FF">—</b></span>
+    </div>
+  </section>
+<script id="mvSysJS">
+(function(){
+  function ago(iso){ if(!iso) return 'غير متاح'; var d=(Date.now()-new Date(iso).getTime())/60000;
+    if(d<1) return 'الآن'; if(d<60) return '<bdi dir="ltr">'+Math.round(d)+'</bdi> دقيقة';
+    if(d<1440) return '<bdi dir="ltr">'+Math.round(d/60)+'</bdi> ساعة';
+    return '<bdi dir="ltr">'+Math.round(d/1440)+'</bdi> يوم'; }
+  function go(id,url){ fetch(url,{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      var c=(j&&j[0])||null; var el=document.getElementById(id); if(el) el.innerHTML=c?ago(c.commit.committer.date):'غير متاح';
+    }).catch(function(){ var el=document.getElementById(id); if(el) el.textContent='غير متاح'; }); }
+  function run(){
+    go('mvDep','https://api.github.com/repos/mhdslh95/mhdslh95.github.io/commits?per_page=1');
+    go('mvBak','https://api.github.com/repos/mhdslh95/mhdslh95.github.io/commits?path=backup&per_page=1');
+    var t=new Date(); var el=document.getElementById('mvChk');
+    if(el) el.innerHTML='<bdi dir="ltr">'+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')+'</bdi>';
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+  setInterval(run,60000);
+})();
+</script>
 <div id="gate" style="position:fixed;inset:0;visibility:visible;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl;background:radial-gradient(120% 90% at 50% 0%,#12203c 0%,#070d1b 60%,#050b18 100%);font-family:Cairo,system-ui,sans-serif" aria-modal="true" role="dialog" aria-label="كود الدخول">
   <form id="gateForm" autocomplete="on" style="width:100%;max-width:352px;margin:0;display:flex;flex-direction:column;gap:11px;padding:26px 22px 18px;border-radius:24px;border:1px solid rgba(74,155,255,.28);background:linear-gradient(180deg,#0e1a30,#0a1324);box-shadow:0 24px 60px rgba(0,0,0,.55)">
     <div style="align-self:center;font-size:10px;font-weight:900;letter-spacing:.2em;color:#7D8AA3">AI-ROBOT SOCIAL COMMAND CENTER</div>
