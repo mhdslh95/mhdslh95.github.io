@@ -195,11 +195,11 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
       if(home) return;
       location.replace('/index.html?next='+encodeURIComponent(location.pathname+location.search));
     }
-    function signedIn(){ if(gate){ gate.classList.add('off'); gate.style.display='none'; } }
+    function signedIn(){ if(gate){ gate.classList.add('off'); gate.style.setProperty('display','none','important'); } }
     function needCode(t){
       if(!gate){ toHome(); return; }
       if(msg) msg.textContent=(t||'');
-      gate.classList.remove('off'); gate.style.display='flex';
+      gate.classList.remove('off'); gate.style.setProperty('display','flex','important');
       if(inp) setTimeout(function(){ try{ inp.focus(); }catch(e){} },80);
     }
     var t0=tok();
