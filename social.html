@@ -206,7 +206,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
   var TT_FEED='https://tiktok-data.surge.sh/data.json';
   var TT_FOL={mouhsalah95:1210,enggrz:9}, TT_FOL_AT='14 ديسمبر 2026 · 9:03 م';
   var PLAT=[{k:'youtube',n:'YouTube',c:'#FF0033'},{k:'facebook',n:'Facebook',c:'#1877F2'},{k:'tiktok',n:'TikTok',c:'#22E0D6'}];
-  var CH=[], ITEMS=[], FB=null, TT=null, cur='youtube';
+  var CH=[], ITEMS=[], FB=null, TT=null, TTQ=null, cur='youtube';
   function get(p){ return fetch(W+p,{credentials:'include'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
   function bdi(v){ return '<bdi dir="ltr">'+v+'</bdi>'; }
   function num(v){ if(v==null||isNaN(v)) return NA; return bdi(Number(v).toLocaleString('en-US')); }
@@ -236,9 +236,13 @@ document.addEventListener('DOMContentLoaded',mark);})();
     } else if(p.k==='facebook'){
       if(FB&&FB.ok){ fol=(FB.followers==null?null:FB.followers); views=(FB.views==null?null:FB.views);
         viewsLabel='مشاهدات آخر ٣٠ يوم';
-        note='منشورات الصفحة مش متاحة: ميتا بترفض قراءة الفيد (كود 10)، فمفيش ليستة تحت.';
-        why='منشورات الصفحة مش راجعة من ميتا: الـAPI بيرفض طلب الفيد بكود 10.';
-        src='المصدر: /api/fb/stats — صفحة '+(FB.pageName||'')+(FB.notes&&FB.notes.length?' · '+FB.notes.join(' · '):'');
+        var fbp=(TTQ||[]).filter(function(x){ return String(x.platform)==='facebook' && x.api && x.url; })
+          .sort(function(a,b){ return String(b.createdAt||'').localeCompare(String(a.createdAt||'')); });
+        posts=fbp.map(function(x){ return {title:(x.title||'ريل منشور من الداشبورد'),at:x.createdAt,link:'https://www.facebook.com'+x.url}; });
+        count=posts.length||null;
+        note='دي المنشورات اللي اتنشرت من الداشبورد على فيسبوك بس، مش قائمة الصفحة الكاملة.';
+        why='منشورات الصفحة نفسها مش راجعة من ميتا: الـAPI بيرفض طلب الفيد بكود 10.';
+        src='المصدر: /api/fb/stats و /api/tt — صفحة '+(FB.pageName||'')+(FB.notes&&FB.notes.length?' · '+FB.notes.join(' · '):'');
       } else { note='مش قادرين نجيب أرقام Facebook دلوقتي.'; }
     } else {
       var vs=ttItems();
@@ -269,6 +273,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
     var box=document.getElementById('mpPosts');
     if(!posts.length){ box.innerHTML='<div class="mp-note">'+(note||'مفيش محتوى منشور راجع من '+p.n+' دلوقتي.')+'</div>'; return; }
     box.innerHTML=posts.slice(0,5).map(function(it){
+      if(it.link){ return '<div class="mp-post"><div class="row"><div class="tx"><div class="ti">'+(it.title||'')+'</div><div class="tm">'+ago(it.at)+' · <a href="'+it.link+'" target="_blank" rel="noopener" style="color:#4A9BFF">افتح البوست</a></div></div></div></div>'; }
       return '<div class="mp-post"><div class="row"><div class="tx"><div class="ti">'+(it.title||'')+'</div><div class="tm">'+ago(it.at)+'</div></div>'+
         (it.thumb?'<img src="'+it.thumb+'" alt="" loading="lazy">':'')+'</div>'+
         '<div class="ft"><span>مشاهدات <b>'+num(it.views)+'</b></span><span>لايكات <b>'+num(it.likes)+'</b></span><span>تعليقات <b>'+num(it.comments)+'</b></span></div></div>';
@@ -291,10 +296,12 @@ document.addEventListener('DOMContentLoaded',mark);})();
     get('/api/channels').then(function(j){ CH=j.channels||[]; }),
     get('/api/mine').then(function(j){ ITEMS=j.items||[]; }),
     get('/api/fb/stats').then(function(j){ FB=j; }),
-    get('/api/media?u='+encodeURIComponent(TT_FEED)).then(function(j){ TT=j; })
+    get('/api/media?u='+encodeURIComponent(TT_FEED)).then(function(j){ TT=j; }),
+    get('/api/tt').then(function(j){ TTQ=j.items||[]; })
   ]).then(function(){ render(); });
 })();
 </script>
+
 
 
 
