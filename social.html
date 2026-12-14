@@ -215,8 +215,8 @@ document.addEventListener('DOMContentLoaded',mark);})();
     var p=platOf();
     document.getElementById('mpCircle').textContent=p.n;
     document.getElementById('mpScope').textContent='أرقام '+p.n+' الحالية';
-    document.getElementById('mpViewsLabel').textContent=(p.k==='facebook')?'مشاهدات آخر ٣٠ يوم':'المشاهدات على '+p.n;
     document.getElementById('mpFollowersLabel').textContent='متابعين '+p.n;
+    var viewsLabel='المشاهدات على '+p.n;
     var fol=null, views=null, second=null, secondLabel='التفاعل', posts=[], count=null, note='', src='';
     if(p.k==='youtube'){
       var chs=CH.filter(function(c){ return String(c.source||'').toLowerCase()==='youtube'; });
@@ -231,12 +231,15 @@ document.addEventListener('DOMContentLoaded',mark);})();
       src='المصدر: /api/channels و /api/mine';
     } else if(p.k==='facebook'){
       if(FB&&FB.ok){ fol=(FB.followers==null?null:FB.followers); views=(FB.views==null?null:FB.views);
+        viewsLabel='مشاهدات آخر ٣٠ يوم';
         note='قائمة منشورات فيسبوك مش متاحة من اللوحة، فمفيش ليستة تحت.';
         src='المصدر: /api/fb/stats — صفحة '+(FB.pageName||'')+(FB.notes&&FB.notes.length?' · '+FB.notes.join(' · '):'');
       } else { note='مش قادرين نجيب أرقام Facebook دلوقتي.'; }
     } else {
       var vs=ttItems();
-      fol=null; views=sum(vs,'views'); second=sum(vs,'likes'); secondLabel='لايكات TikTok';
+      fol=null; views=sum(vs,'views'); second=sum(vs,'likes');
+      viewsLabel='مشاهدات الـ'+vs.length+' فيديو اللي في الفيد';
+      secondLabel='لايكات نفس الـ'+vs.length+' فيديو';
       posts=vs.slice().sort(function(a,b){ return String(b.postedISO||'').localeCompare(String(a.postedISO||'')); }).map(function(v){
         return {title:(v.caption||'').slice(0,90),thumb:v.thumb,at:v.postedISO,views:v.views,likes:v.likes,comments:v.comments};
       });
@@ -245,6 +248,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
       else if(!vs.length) note='الفيد موجود بس مفيش فيديوهات TikTok فيه.';
       src='المصدر: فيد TikTok Studio (تحديث '+(TT&&TT.updated?TT.updated:'')+') — عدد المتابعين مش موجود في الفيد فمش معروض.';
     }
+    document.getElementById('mpViewsLabel').textContent=viewsLabel;
     document.getElementById('mpFollowers').innerHTML=fol==null?NA:num(fol);
     document.getElementById('mpViews').innerHTML=views==null?NA:num(views);
     document.getElementById('mpSecond').innerHTML=second==null?NA:num(second);
@@ -281,6 +285,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
   ]).then(function(){ render(); });
 })();
 </script>
+
 
 
 
@@ -351,7 +356,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
     </div>
   </section>
 
-  <p style="color:var(--mut);font-size:12px;margin:-4px 6px 18px;text-align:center">فيسبوك وتيك توك: غير متاح</p>
+  
 
   <section class="actions">
     <a class="acard" href="social.html#tab=best">
