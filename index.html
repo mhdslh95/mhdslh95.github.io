@@ -260,5 +260,51 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
 
 </script>
 <style id="mvGateFix">#gate{display:flex !important;visibility:visible !important}#gate *{visibility:visible !important}#gate form{display:flex !important}#gate.off{display:none !important}</style>
+<script id="mvAlertsJS">
+(function(){
+  var W='https://mou-tv-publisher.mhdslh95.workers.dev';
+  function tok(){ try{ var j=JSON.parse(localStorage.getItem('mvTok')||'null'); return j&&j.t?j.t:null; }catch(e){ return null; } }
+  function bdi(v){ return '<bdi dir="ltr">'+v+'</bdi>'; }
+  function num(v){ return bdi(Number(v||0).toLocaleString('en-US')); }
+  function line(txt,kind){
+    var c=kind==='warn'?'#F59E0B':(kind==='bad'?'#FF7A7A':'#39D98A');
+    return '<div style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.7;padding:6px 0;border-bottom:1px solid rgba(74,155,255,.10)">'+
+      '<span style="width:7px;height:7px;border-radius:50%;background:'+c+';margin-top:7px;flex:0 0 auto"></span><span>'+txt+'</span></div>';
+  }
+  function render(){
+    var box=document.getElementById('alertsBox'); if(!box) return;
+    var t=tok(); var h={}; if(t) h['x-mou-tv-session']=t;
+    Promise.all([
+      fetch(W+'/api/mine',{credentials:'include',cache:'default',headers:h}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+      fetch(W+'/api/fb/status',{credentials:'include',cache:'default',headers:h}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+    ]).then(function(res){
+      var mine=res[0], fb=res[1], out=[];
+      if(mine && mine.items && mine.items.length){
+        var now=Date.now(), wk=7*864e5, cur=0, prev=0;
+        mine.items.forEach(function(it){
+          var ts=Date.parse(it.publishedAt||'')||0; if(!ts) return;
+          var age=now-ts, v=Number(it.views)||0;
+          if(age>=0 && age<wk) cur+=v; else if(age>=wk && age<2*wk) prev+=v;
+        });
+        if(prev>0 && cur<prev*0.7){
+          var drop=Math.round((1-cur/prev)*100);
+          out.push(line('مشاهدات آخر 7 أيام نزلت <b>'+bdi(drop)+'%</b> عن الأسبوع اللي قبله ('+num(cur)+' مقابل '+num(prev)+').','warn'));
+        } else if(prev>0){
+          out.push(line('مشاهدات آخر 7 أيام: '+num(cur)+' مقابل '+num(prev)+' الأسبوع اللي قبله.','ok'));
+        }
+        var withComments=mine.items.filter(function(it){ return (Number(it.comments)||0)>0; });
+        if(withComments.length){
+          out.push(line('<b>'+bdi(withComments.length)+'</b> فيديو عليهم تعليقات ('+num(withComments.reduce(function(s,it){return s+(Number(it.comments)||0);},0))+' تعليق) — محتاجين مراجعة.','warn'));
+        }
+      }
+      if(fb && fb.connected===false){ out.push(line('صفحة فيسبوك مش متصلة — النشر عليها مش هيشتغل.','bad')); }
+      if(!out.length){ box.innerHTML='<div style="font-size:12.5px;color:#8FA3BF">مفيش تنبيهات</div>'; return; }
+      box.innerHTML=out.join('');
+    }).catch(function(){});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',render); else render();
+  setInterval(render,5000);
+})();
+</script>
 </body>
 </html>
