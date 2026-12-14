@@ -107,3 +107,6 @@ input:focus,select:focus,textarea:focus{border-color:rgba(74,155,255,.55)!import
 .text-gray-400{color:#9aa9c7!important}
 .text-gray-300{color:#c7d0de!important}
 .text-gray-200{color:#e6ecf8!important}
+
+/* nav cleanup: low-daily-use pages live inside «المزيد» */
+button.navItem[data-pg="reports"],button.navItem[data-pg="automation"],button.navItem[data-pg="team"]{display:none!important}
