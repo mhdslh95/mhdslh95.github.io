@@ -1,5 +1,5 @@
 /* Instant tab navigation: cache-first for pages and assets, refresh in the background. */
-const CACHE = 'hub-shell-v270';
+const CACHE = 'hub-shell-v271';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 const TABS = ['/dash.html', '/library.html', '/publish.html', '/social.html', '/more.html'];
 const ASSETS = ['/assets/hub.css', '/assets/hub.js', '/fonts.css', '/design.css'];
