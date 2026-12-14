@@ -54,13 +54,14 @@
             }
           } catch (e) {}
         }
-        var MC = (window.__mvCache = window.__mvCache || {});
-      var _url = typeof input === 'string' ? input : (input && input.url) || '';
+        var _url = typeof input === 'string' ? input : (input && input.url) || '';
       var _m = String(init.method || (input && input.method) || 'GET').toUpperCase();
-      if (_m !== 'GET') { for (var _k in MC) { delete MC[_k]; } }
+      if (_m !== 'GET') { try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('mvc:') === 0) sessionStorage.removeItem(k); }); } catch (e) {} }
       var _cacheable = _m === 'GET' && _url.indexOf('/api/') >= 0;
+      var _ck = 'mvc:' + _url;
       if (_cacheable) {
-        var _hit = MC[_url];
+        var _hit = null;
+        try { _hit = JSON.parse(sessionStorage.getItem(_ck) || 'null'); } catch (e) {}
         if (_hit && (Date.now() - _hit.t) < 45000) {
           return Promise.resolve(new Response(_hit.body, { status: 200, headers: { 'Content-Type': 'application/json' } }));
         }
@@ -70,7 +71,7 @@
         _p = _p.then(function (res) {
           try {
             if (res && res.ok) {
-              return res.clone().text().then(function (txt) { MC[_url] = { t: Date.now(), body: txt }; return res; });
+              return res.clone().text().then(function (txt) { try { sessionStorage.setItem(_ck, JSON.stringify({ t: Date.now(), body: txt })); } catch (e) {} return res; });
             }
           } catch (e) {}
           return res;
