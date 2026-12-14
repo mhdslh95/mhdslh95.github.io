@@ -1,0 +1,111 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f9">
+<title>الاتجاه أ · فاتح ونضيف — AI-Robot</title>
+<link rel="stylesheet" href="../fonts.css"><style>
+:root{--bg:#f6f7f9;--card:#fff;--line:#e6e9ef;--ink:#0f172a;--mut:#64748b;--acc:#1877F2;--acc-soft:#e8f1fe}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 20px 56px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mk{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc)}
+.brand h1{margin:0;font-size:19px;letter-spacing:.2px}
+.brand p{margin:2px 0 0;color:var(--mut);font-size:12.5px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;color:var(--ink)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#16a34a}
+.pill.off i{background:#94a3b8}
+.pill small{display:block;font-weight:600;color:var(--mut);font-size:10.5px;line-height:1}
+.plat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pcard .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc);margin-bottom:12px}
+.pcard h3{margin:0;font-size:15px}
+.pcard small{color:var(--mut);font-size:12px;display:block;margin:3px 0 12px}
+.pcard a{display:inline-block;font-size:13px;font-weight:800;color:var(--acc);text-decoration:none;border-bottom:1px solid transparent}
+.pcard a:hover{border-color:var(--acc)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ncard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ncard .lbl{color:var(--mut);font-size:12.5px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.ncard .val{font-size:32px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
+.ncard .val.na{font-size:20px;color:var(--mut);font-weight:700}
+.note{margin:12px 2px 26px;color:var(--mut);font-size:12px}
+.alerts{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;margin-bottom:26px}
+.alerts .l{display:flex;align-items:center;gap:12px}
+.alerts .b{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc)}
+.alerts b{font-size:15px}
+.alerts small{color:var(--mut);font-size:12px;display:block}
+.alerts a{background:var(--acc);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:10px 16px;border-radius:10px}
+h2.sec{font-size:14px;color:var(--mut);margin:0 0 12px;font-weight:700}
+.pages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.prow:hover{border-color:#c9d6ea}
+.prow .ic{color:var(--acc);flex:0 0 auto;display:grid;place-items:center}
+.prow b{display:block;font-size:14px}
+.prow small{color:var(--mut);font-size:11.5px}
+.prow .chev{margin-inline-start:auto;color:#c3cbd9}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.plat{grid-template-columns:1fr 1fr}.nums{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.plat,.nums,.pages{grid-template-columns:1fr}.ncard .val{font-size:28px}.wrap{padding:20px 14px 44px}}
+</style></head><body><div class="wrap">
+<header><div class="brand"><span class="mk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><h1>AI-Robot · Social Command Center</h1><p>مركز متابعة وإدارة المنصات الاجتماعية</p></div></div><div class="pill" id="connPill"><i></i><span>جاري الفحص<small><bdi dir="ltr">Checking</bdi></small></span></div></header>
+<section class="plat">
+  <div class="pcard"><div class="ic" style="color:#1877F2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-2.9h-2.8V9.2c0-.8.2-1.4 1.5-1.4h1.4V5.2c-.6-.1-1.4-.2-2.3-.2-2.3 0-3.8 1.4-3.8 3.9v2.2H8v2.9h2.3v7z"/></svg></div><h3>Facebook</h3><small>تحليلات شاملة</small><a href="https://mhdslh95.github.io/dash.html">دخول اللوحة ›</a></div>
+  <div class="pcard"><div class="ic" style="color:#e11d2e"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 8.2c-.2-1-.9-1.7-1.8-1.9C18 6 12 6 12 6s-6 0-7.8.3c-.9.2-1.6.9-1.8 1.9C2 10 2 12 2 12s0 2 .4 3.8c.2 1 .9 1.7 1.8 1.9C6 18 12 18 12 18s6 0 7.8-.3c.9-.2 1.6-.9 1.8-1.9.4-1.8.4-3.8.4-3.8s0-2-.4-3.8M10 15V9l5.2 3z"/></svg></div><h3>YouTube</h3><small>إحصائيات متقدمة</small><a href="https://mhdslh95.github.io/dash.html">دخول اللوحة ›</a></div>
+  <div class="pcard"><div class="ic" style="color:#0fb5b0"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8a5 5 0 0 1-1.2-3.3h-3v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.3a5.9 5.9 0 1 0 4.8 5.8V8.6a8 8 0 0 0 4.1 1.2V6.7a5 5 0 0 1-2.9-1z"/></svg></div><h3>TikTok</h3><small>تحليلات ذكية</small><a href="https://mhdslh95.github.io/dash.html">دخول اللوحة ›</a></div>
+  <div class="pcard"><div class="ic" style="color:#4A9BFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>مقارنة المنصات</h3><small>قارن الأداء بينهم</small><a href="https://mhdslh95.github.io/social.html">دخول اللوحة ›</a></div>
+</section>
+<section class="nums">
+  <div class="ncard"><div class="lbl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M2.8 19a6.2 6.2 0 0 1 12.4 0"/><path d="M16.5 6.6a3 3 0 0 1 0 5.8"/><path d="M18.5 19a5.4 5.4 0 0 0-2-4.2"/></svg> متابعين يوتيوب</div><div class="val " id="s1">غير متاح</div></div>
+  <div class="ncard"><div class="lbl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6"/><circle cx="12" cy="12" r="2.6"/></svg> مشاهدات يوتيوب</div><div class="val " id="s2">غير متاح</div></div>
+  <div class="ncard"><div class="lbl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9"/></svg> معدل التفاعل</div><div class="val " id="s3">غير متاح</div></div>
+  <div class="ncard"><div class="lbl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-7 4 3 5-8"/><path d="M14 5h4v4"/></svg> نمو الأداء العام</div><div class="val na" id="s4">غير متاح</div></div>
+</section>
+<p class="note">فيسبوك وتيك توك: غير متاح · الأرقام من API المنصات مباشرة، وأي رقم مش متاح مكتوب «غير متاح» مش صفر.</p>
+<section class="alerts"><div class="l"><span class="b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg></span><div><b>تنبيهات ذكية</b><small id="alertsTxt">بيتم الفحص…</small></div></div><span style="font-size:22px;font-weight:800"><span id="nAlerts">0</span></span><a href="/social.html">عرض التنبيهات</a></section>
+<h2 class="sec">الصفحات</h2>
+<section class="pages">
+  <a class="prow" href="/"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span><b>الرئيسية</b><small>نظرة سريعة على المنصات والأرقام</small></span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span></a>
+  <a class="prow" href="/dash.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><b>لوحة المعلومات</b><small>أرقام القنوات والتنبيهات</small></span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span></a>
+  <a class="prow" href="/library.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v16M16 4v16"/></svg></span><span><b>مكتبة الميديا</b><small>كل الفيديوهات والصور</small></span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span></a>
+  <a class="prow" href="/publish.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4 20h16"/></svg></span><span><b>النشر</b><small>جدولة ونشر الفيديوهات</small></span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span></a>
+  <a class="prow" href="/social.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><b>المركز</b><small>مركز متابعة المنصات</small></span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span></a>
+  <a class="prow" href="/settings.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.4-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg></span><span><b>الإعدادات</b><small>الحسابات والتفضيلات</small></span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span></a>
+  <a class="prow" href="/more.html"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span><span><b>المزيد</b><small>كل الصفحات في مكان واحد</small></span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span></a>
+</section>
+<footer><span>AI-Robot Social Command Center · v1.0</span><span>الاتجاه أ — فاتح ونضيف</span></footer>
+</div>
+<script>
+(function(){
+  var W='https://mou-tv-publisher.mhdslh95.workers.dev';
+  function num(n){ if(n===null||n===undefined||n==='') return null; var v=Number(n); return isFinite(v)? v : null; }
+  function set(id, val){ var e=document.getElementById(id); if(e) e.innerHTML = (val===null||val===undefined)? 'غير متاح' : '<bdi dir="ltr">'+val+'</bdi>'; }
+  function pill(ok){ var p=document.getElementById('connPill'); if(!p) return; p.className = ok? 'pill on' : 'pill off'; p.querySelector('span').innerHTML = ok? 'متصل الآن<small><bdi dir="ltr">Online</bdi></small>' : 'غير متصل<small><bdi dir="ltr">Offline</bdi></small>'; }
+  var now=new Date(), cur0=new Date(Date.now()-28*864e5).toISOString(), prev0=new Date(Date.now()-56*864e5).toISOString();
+  fetch(W+'/api/session',{credentials:'include',cache:'no-store'}).then(function(r){ return r.ok? r.json() : null; }).then(function(s){
+    if(!s){ pill(false); return null; }
+    pill(true);
+    var H={'x-mou-tv-session':(s&&s.token)||''};
+    function g(p){ return fetch(W+p,{credentials:'include',headers:H,cache:'no-store'}).then(function(r){ return r.ok? r.json() : {}; }).catch(function(){ return {}; }); }
+    return Promise.all([g('/api/channels'), g('/api/mine'), g('/api/alerts/queue'), g('/api/fb/status'), g('/api/fb/stats')]);
+  }).then(function(a){
+    if(!a) return;
+    var chs=(a[0]&&a[0].channels)||[], vids=(a[1]&&a[1].items)||[], al=(a[2]&&(a[2].alerts||a[2].queue||a[2]))||[], fbs=a[3]||{}, fbt=a[4]||{};
+    var subs=0, views=0, hs=false, hv=false;
+    chs.forEach(function(c){ var s2=num(c.subs), v2=num(c.views); if(s2!==null){subs+=s2;hs=true;} if(v2!==null){views+=v2;hv=true;} });
+    if(fbs.connected){ var f1=num(fbt.followers), f2=num(fbt.views); if(f1!==null){subs+=f1;hs=true;} if(f2!==null){views+=f2;hv=true;} }
+    set('s1', hs? subs.toLocaleString('en-US') : null);
+    set('s2', hv? views.toLocaleString('en-US') : null);
+    var curV=vids.filter(function(v){ return (v.publishedAt||'')>=cur0; });
+    var prevV=vids.filter(function(v){ return (v.publishedAt||'')>=prev0 && (v.publishedAt||'')<cur0; });
+    var sum=function(arr,f){ return arr.reduce(function(t,v){ return t+(Number(v[f])||0); },0); };
+    var cv=sum(curV,'views'), pv=sum(prevV,'views'), likes=sum(curV,'likes'), comments=sum(curV,'comments');
+    set('s3', cv>0? ((likes+comments)/cv*100).toFixed(1)+'%' : null);
+    set('s4', pv>0? ((cv-pv)/pv*100).toFixed(1)+'%' : null);
+    var list=Array.isArray(al)? al : (al.items||[]);
+    var n=list.length;
+    set('nAlerts', String(n));
+    var t=document.getElementById('alertsTxt'); if(t) t.textContent = n? ('عندك '+n+' تنبيه جديد') : 'مفيش تنبيهات دلوقتي';
+  }).catch(function(){ pill(false); });
+})();
+</script>
+</body></html>
