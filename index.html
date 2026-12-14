@@ -97,7 +97,7 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
   </section>
 </div>
 
-<div id="gate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl;background:radial-gradient(120% 90% at 50% 0%,#12203c 0%,#070d1b 60%,#050b18 100%);font-family:Cairo,system-ui,sans-serif" aria-modal="true" role="dialog" aria-label="كود الدخول">
+<div id="gate" style="position:fixed;inset:0;visibility:visible;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl;background:radial-gradient(120% 90% at 50% 0%,#12203c 0%,#070d1b 60%,#050b18 100%);font-family:Cairo,system-ui,sans-serif" aria-modal="true" role="dialog" aria-label="كود الدخول">
   <form id="gateForm" autocomplete="on" style="width:100%;max-width:352px;margin:0;display:flex;flex-direction:column;gap:11px;padding:26px 22px 18px;border-radius:24px;border:1px solid rgba(74,155,255,.28);background:linear-gradient(180deg,#0e1a30,#0a1324);box-shadow:0 24px 60px rgba(0,0,0,.55)">
     <div style="align-self:center;font-size:10px;font-weight:900;letter-spacing:.2em;color:#7D8AA3">AI-ROBOT SOCIAL COMMAND CENTER</div>
     <h1 style="margin:0;font-size:20px;font-weight:900;color:#EAF2FF;text-align:center">اكتب كود الدخول</h1>
@@ -180,11 +180,11 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
       if(home) return;
       location.replace('/index.html?next='+encodeURIComponent(location.pathname+location.search));
     }
-    function signedIn(){ if(gate){ gate.classList.add('off'); gate.style.setProperty('display','none','important'); } }
+    function signedIn(){ if(gate){ gate.classList.add('off'); gate.style.setProperty('display','none','important'); gate.style.setProperty('visibility','hidden','important'); } }
     function needCode(t){
       if(!gate){ toHome(); return; }
       if(msg) msg.textContent=(t||'');
-      gate.classList.remove('off'); gate.style.setProperty('display','flex','important');
+      gate.classList.remove('off'); gate.style.setProperty('display','flex','important'); gate.style.setProperty('visibility','visible','important');
       if(inp) setTimeout(function(){ try{ inp.focus(); }catch(e){} },80);
     }
     var t0=tok();
