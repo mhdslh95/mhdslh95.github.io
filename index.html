@@ -140,13 +140,25 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
   function bdi(v){ return '<bdi dir="ltr">'+v+'</bdi>'; }
   function num(v){ if(v==null) return NA; return bdi(Number(v).toLocaleString('en-US')); }
   var OFFICES=[['Gemini','Gemini 2.5 Pro'],['Claude','Claude Sonnet'],['ChatGPT','GPT-5'],['Grok','Grok 4'],['Muse','Meta Muse'],['Flo','Flo'],['Instinct','Instinct']];
+  var OK={Gemini:'gemini',Claude:'claude',ChatGPT:'openai',Grok:'grok',Muse:'muse',Flo:'flo',Instinct:'instinct'};
   function offices(){
     var box=document.getElementById('offices'); box.innerHTML='';
     OFFICES.forEach(function(o){
       var a=document.createElement('a'); a.className='of'; a.href='offices.html';
+      a.setAttribute('data-k',OK[o[0]]||'');
       a.innerHTML='<b>'+o[0]+'</b><small>'+NA+'</small>';
       box.appendChild(a);
     });
+  }
+  function paintOffices(j){
+    var m=(j&&j.offices)||{}, run=0, tiles=document.querySelectorAll('#offices .of');
+    for(var i=0;i<tiles.length;i++){
+      var t=tiles[i], d=m[t.getAttribute('data-k')], s=t.querySelector('small');
+      if(!s) continue;
+      if(d){ s.innerHTML=bdi(Number(d.done||0))+' خلص · '+bdi(Number(d.attempts||0))+' محاولة'; if(d.status&&d.status!=='idle') run++; }
+      else { s.textContent=NA; }
+    }
+    var kt=document.getElementById('kTasks'); if(kt) kt.innerHTML=bdi(run);
   }
   function load(){
     get('/api/channels').then(function(j){
@@ -165,7 +177,7 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
       var a=(j.alerts||[]).length; document.getElementById('kAlerts').innerHTML=num(a);
       document.getElementById('alertsBox').innerHTML=a?('<b>'+bdi(a)+'</b> تنبيه في الانتظار'):'مفيش تنبيهات';
     }).catch(function(){ document.getElementById('kAlerts').innerHTML=NA; document.getElementById('alertsBox').textContent=NA; });
-    document.getElementById('kTasks').innerHTML=NA;
+    get('/api/offices').then(paintOffices).catch(function(){ var kt=document.getElementById('kTasks'); if(kt){ kt.textContent=NA; } });
   }
   offices(); load();
   setInterval(load,60000);
