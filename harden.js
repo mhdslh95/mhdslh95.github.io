@@ -171,3 +171,18 @@
     mo.observe(document.documentElement, { childList: true, subtree: true });
   } catch (e) {}
 })();
+
+
+/* 7) instant navigation: drop the boot splash and prefetch the five tabs */
+(function () {
+  try { var s = document.getElementById('hSplash'); if (s && s.parentNode) s.parentNode.removeChild(s); } catch (e) {}
+  try {
+    var P = ['/', '/library.html', '/publish.html', '/social.html', '/more.html'];
+    for (var i = 0; i < P.length; i++) {
+      if (document.querySelector('link[rel="prefetch"][href="' + P[i] + '"]')) continue;
+      var l = document.createElement('link');
+      l.rel = 'prefetch'; l.href = P[i];
+      document.head.appendChild(l);
+    }
+  } catch (e) {}
+})();
