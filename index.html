@@ -195,13 +195,16 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
   function num(v){ return bdi(Number(v||0).toLocaleString('en-US')); }
   function line(txt,kind){
     var c=kind==='warn'?'#F97316':(kind==='bad'?'#FF7A7A':'#39D98A');
-    return '<div style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.7;padding:6px 0;border-bottom:1px solid rgba(74,155,255,.10)">'+
+    return '<div data-kind="'+(kind||'ok')+'" style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.7;padding:6px 0;border-bottom:1px solid rgba(74,155,255,.10)">'+
       '<span style="width:7px;height:7px;border-radius:50%;background:'+c+';margin-top:7px;flex:0 0 auto"></span><span>'+txt+'</span></div>';
   }
   function get(p,h){ return fetch(W+p,{credentials:'include',cache:'default',headers:h}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}); }
   function paint(box,out){
-    if(!out.length){ box.innerHTML='<div style="font-size:12.5px;color:#8FA3BF">مفيش تنبيهات</div>'; return; }
-    box.innerHTML=out.join('');
+    if(!out.length){ box.innerHTML='<div style="font-size:12.5px;color:#8FA3BF">مفيش تنبيهات</div>'; }
+    else { box.innerHTML=out.join(''); }
+    /* keep the alerts KPI on the same numbers as the panel below it */
+    var kb=document.getElementById('kAlerts');
+    if(kb) kb.innerHTML=bdi(String(box.querySelectorAll('[data-kind="warn"],[data-kind="bad"]').length));
   }
   function render(){
     var box=document.getElementById('alertsBox'); if(!box) return;
@@ -255,4 +258,5 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
 </body>
 </html>
 <script src="harden.js"></script>
+
 
