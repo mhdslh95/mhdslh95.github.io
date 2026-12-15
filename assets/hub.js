@@ -24,6 +24,11 @@ window.MOU_TOKEN = function (force) {
 (function () {
   'use strict';
 
+  // This video-hub module is shared by several pages; skip it when its own UI is absent.
+  // In particular, summary.html loads hub.js for other modules but has no video-hub DOM.
+  var hubRequired = ['menuBtn', 'scrim', 'side', 'chips', 'channels', 'postsWrap', 'foot', 'searchForm', 'searchFormM', 'searchInput', 'searchInputM'];
+  if (!hubRequired.every(function (id) { return document.getElementById(id); })) return;
+
   var FEED_URL = 'https://tiktok-data.surge.sh/data.json';
   var SAVED_KEY = 'mouHub.saved.v1';
   var DRAFT_KEY = 'mouHub.drafts.v3';
