@@ -1587,7 +1587,64 @@ window.MOU_API_FETCH = function (path, options) {
     HIST.skip = false;
   });
   window.__hubSetView = setView;
-  var navBtns = document.querySelectorAll('[data-view]');
+  /* Shared Creator Hub sidebar: use local SPA panels when present, otherwise
+     navigate to the page that owns the requested section. */
+  var SIDEBAR_ROUTES = {
+    dashboard: '/',
+    library: '/library.html',
+    publish: '/publish.html',
+    calendar: '/calendar.html',
+    drafts: '/drafts.html',
+    comments: '/comments.html',
+    monitoring: '/monitoring.html',
+    analytics: '/social.html',
+    reports: '/report.html'
+  };
+  function markCurrentSidebarPage() {
+    var path = location.pathname;
+    var active = {
+      '/': 'dashboard',
+      '/index.html': 'dashboard',
+      '/library.html': 'library',
+      '/publish.html': 'publish',
+      '/calendar.html': 'calendar',
+      '/drafts.html': 'drafts',
+      '/comments.html': 'comments',
+      '/monitoring.html': 'monitoring',
+      '/social.html': 'analytics',
+      '/report.html': 'reports'
+    }[path];
+    if (!active) return;
+    var items = document.querySelectorAll('.navItem[data-pg]');
+    for (var i = 0; i < items.length; i++) {
+      var selected = items[i].getAttribute('data-pg') === active;
+      items[i].classList.toggle('active', selected);
+      if (selected) items[i].setAttribute('aria-current', 'page');
+      else items[i].removeAttribute('aria-current');
+    }
+  }
+  markCurrentSidebarPage();
+  document.addEventListener('click', function (e) {
+    var item = e.target && e.target.closest ? e.target.closest('.navItem[data-view]') : null;
+    if (!item) return;
+    var requested = item.getAttribute('data-view') || '';
+    var internal = requested;
+    if (internal === 'library') internal = 'plib';
+    if (internal === 'reports') internal = 'report';
+    var panel = document.getElementById('hv-' + internal);
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (panel) {
+      setView(internal);
+      return;
+    }
+    var destination = SIDEBAR_ROUTES[requested];
+    if (!destination) return;
+    var current = location.pathname;
+    if (current === destination || (destination === '/' && (current === '/index.html' || current === '/dash.html'))) return;
+    location.assign(destination);
+  }, true);
+  var navBtns = document.querySelectorAll('[data-view]:not(.navItem)');
   for (var n = 0; n < navBtns.length; n++) {
     navBtns[n].addEventListener('click', function () { setView(this.getAttribute('data-view')); });
   }
