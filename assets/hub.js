@@ -1644,6 +1644,17 @@ window.MOU_API_FETCH = function (path, options) {
     if (current === destination || (destination === '/' && (current === '/index.html' || current === '/dash.html'))) return;
     location.assign(destination);
   }, true);
+  /* Sections with no panel and no route would be dead buttons: hide them. */
+  (function hideUnavailableSections() {
+    var dead = { accounts: 1, automation: 1, team: 1 };
+    var items = document.querySelectorAll('.navItem[data-view]');
+    for (var i = 0; i < items.length; i++) {
+      var v = items[i].getAttribute('data-view') || '';
+      if (!dead[v]) continue;
+      items[i].style.display = 'none';
+      items[i].setAttribute('aria-hidden', 'true');
+    }
+  })();
   var navBtns = document.querySelectorAll('[data-view]:not(.navItem)');
   for (var n = 0; n < navBtns.length; n++) {
     navBtns[n].addEventListener('click', function () { setView(this.getAttribute('data-view')); });
