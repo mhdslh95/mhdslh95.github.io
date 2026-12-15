@@ -682,7 +682,7 @@ window.MOU_TOKEN = function (force) {
   });
 
   var chList = document.getElementById('wvChList');
-  if (chList && H.CHANNELS) {
+  if (chList && H && H.CHANNELS) {
     chList.innerHTML = H.CHANNELS.map(function (c) { return '<option value="' + esc(c.handle) + '">'; }).join('');
   }
 
