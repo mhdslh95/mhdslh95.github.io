@@ -1,8 +1,10 @@
 /* harden.js - session hygiene, escaping helpers and a DOM guard. Loaded last on every page.
    1) The session token never touches JavaScript-readable storage: reads and writes of the
       legacy 'mvTok' key are blocked and any stored copy is removed.
-   2) Every request goes out with credentials:'include' and the legacy x-mou-tv-session
-      header is stripped, so the httpOnly session cookie is the only credential.
+   2) The session credential stays out of JavaScript-readable storage: the worker API's
+      x-mou-tv-session token is fetched from /api/session and kept in memory by
+      assets/platform-data.js and hub.js, and this file neither reads nor writes it.
+      Same-origin and worker requests carry the httpOnly session cookie.
    3) window.mvEsc(text) escapes HTML; window.mvSafe(el, text) writes outside text as text.
    4) DOM guard: any node inserted after load loses event-handler attributes and
       javascript:/data:text/html URLs, and inline <script>, <iframe>, <object> and <embed>
@@ -35,7 +37,16 @@
     if (rawFetch) {
       window.fetch = function (input, init) {
         init = init || {};
-        if (!init.credentials) init.credentials = 'include';
+        var _url = typeof input === 'string' ? input : (input && input.url) || '';
+        if (!init.credentials) {
+          /* Only same-origin and worker calls need the session cookie. Forcing
+             credentials on a third-party origin makes the browser reject any
+             response that answers with Access-Control-Allow-Origin: * (the
+             TikTok feed does), so those requests stay uncredentialed. */
+          var _sameOrigin = false;
+          try { _sameOrigin = new URL(_url, location.href).origin === location.origin; } catch (e) {}
+          init.credentials = (_sameOrigin || _url.indexOf('mou-tv-publisher') >= 0) ? 'include' : 'same-origin';
+        }
         var h = init.headers;
         if (h) {
           try {
@@ -54,7 +65,6 @@
             }
           } catch (e) {}
         }
-        var _url = typeof input === 'string' ? input : (input && input.url) || '';
       var _m = String(init.method || (input && input.method) || 'GET').toUpperCase();
       if (_m !== 'GET') { try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('mvc:') === 0) sessionStorage.removeItem(k); }); } catch (e) {} }
       var _cacheable = _m === 'GET' && _url.indexOf('/api/') >= 0;
@@ -66,7 +76,6 @@
           return Promise.resolve(new Response(_hit.body, { status: 200, headers: { 'Content-Type': 'application/json' } }));
         }
       }
-      var _tk = null; try { _tk = localStorage.getItem('mvSess'); } catch (e) {} if (_tk) { var _h2 = {}; try { if (init.headers) { if (typeof Headers !== 'undefined' && init.headers instanceof Headers) { init.headers.forEach(function (v, k) { _h2[k] = v; }); } else if (Array.isArray(init.headers)) { init.headers.forEach(function (p) { _h2[p[0]] = p[1]; }); } else { for (var _kk in init.headers) { _h2[_kk] = init.headers[_kk]; } } } } catch (e) {} _h2['x-mou-tv-session'] = _tk; init.headers = _h2; }
       var _p = rawFetch.call(this, input, init);
       if (_cacheable) {
         _p = _p.then(function (res) {
@@ -345,22 +354,5 @@
     }
     function mvCmStart() { try { if ((document.body.getAttribute('data-page') || '') !== 'comments') return; } catch (e) {} chk(); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mvCmStart); else mvCmStart();
-  } catch (e) {}
-})();
-
-
-/* 15) session probe: pages that load their data before this file runs would otherwise sit
-      on "unavailable" placeholders. One lightweight call decides whether to ask for the passcode. */
-(function () {
-  try {
-    var p = location.pathname;
-    if (p.indexOf('status.html') >= 0 || p.indexOf('reset.html') >= 0) return;
-    function probe() {
-      if (document.getElementById('mvGate')) return;
-      fetch('https://mou-tv-publisher.mhdslh95.workers.dev/api/channels', { credentials: 'include', cache: 'no-store' })
-        .then(function (r) { if (r && r.status === 401 && window.mvShowGate) window.mvShowGate(); })
-        .catch(function () { if (window.mvShowGate) window.mvShowGate(); });
-    }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', probe); else probe();
   } catch (e) {}
 })();
