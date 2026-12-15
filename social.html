@@ -172,6 +172,11 @@ document.addEventListener('DOMContentLoaded',mark);})();
 #mvPlat .mp-note{color:#9aa9c7;font-size:13px;line-height:1.9;text-align:center;padding:16px;border:1px dashed rgba(74,155,255,.3);border-radius:12px;background:rgba(74,155,255,.05)}
 #mvPlat .mp-src{font-size:11px;color:#7d8caa;line-height:1.8;margin-top:10px;text-align:center}
 #mvPlat .mp-why{font-size:11px;color:#8ea0c0;line-height:1.8;margin-top:8px;text-align:center}
+#mvPlat .mp-ch{display:none;flex-direction:column;gap:10px;margin-top:12px}
+#mvPlat .mp-chrow{background:#08152f;border:1px solid #1c3158;border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#mvPlat .mp-chrow .nm{font-size:13px;font-weight:700;color:#e6ecf8;line-height:1.6}
+#mvPlat .mp-chrow .fig{display:flex;gap:16px;font-size:11px;color:#9aa9c7;text-align:center}
+#mvPlat .mp-chrow .fig b{display:block;color:#e6ecf8;font-weight:800;font-size:15px;margin-top:2px}
 </style>
 <section id="mvPlat" aria-label="المنصات">
   <div class="mp-hero">
@@ -194,6 +199,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
       <div class="ic" id="mpIcon2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2A5 5 0 0 0 3.2 8.6c0 4 6.4 8 8.8 9.9 2.4-1.9 8.8-5.9 8.8-9.9z"/></svg></div>
     </div>
   </div>
+  <div class="mp-ch" id="mpChannels"></div>
   <div class="mp-why" id="mpWhy"></div>
   <div class="mp-head"><h3>أحدث المحتوى المنشور</h3><span class="mp-pill" id="mpCount">—</span></div>
   <div id="mpPosts"></div>
@@ -224,11 +230,13 @@ document.addEventListener('DOMContentLoaded',mark);})();
   function ttItems(){ return TT&&TT.videos?TT.videos.filter(function(v){ return String(v.platform||'tiktok').toLowerCase()!=='youtube'; }):[]; }
   function render(){
     var p=platOf();
+    var chBox=document.getElementById('mpChannels'), twoBox=document.querySelector('#mvPlat .mp-two');
+    chBox.style.display='none'; chBox.innerHTML=''; twoBox.style.display='';
     var mpc=document.getElementById('mpCircle');
     if(BRAND_ICO[p.k]){ mpc.innerHTML=BRAND_ICO[p.k]; mpc.setAttribute('aria-label',p.n); }
     else { mpc.textContent=p.n; }
     document.getElementById('mpScope').textContent='أرقام '+p.n+' الحالية';
-    document.getElementById('mpFollowersLabel').textContent=(p.k==='tiktok')?'حسابين على تيك توك':('متابعين '+p.n);
+    document.getElementById('mpFollowersLabel').textContent=(p.k==='tiktok')?'حسابين على تيك توك':((p.k==='youtube')?'قنوات YouTube مربوطة':('متابعين '+p.n));
     var viewsLabel='المشاهدات على '+p.n;
     var fol=null, views=null, second=null, secondLabel='التفاعل', posts=[], count=null, note='', src='', why='';
     if(p.k==='youtube'){
@@ -237,15 +245,24 @@ document.addEventListener('DOMContentLoaded',mark);})();
       posts=ITEMS.filter(function(it){ return ids.indexOf(it.channelId)>=0; }).map(function(it){
         return {title:it.title,thumb:it.thumb,at:it.publishedAt,views:it.views,likes:it.likes,comments:it.comments};
       });
-      fol=sum(chs,'subs'); views=sum(chs,'views');
+      fol=chs.length?chs.length:null;
+      twoBox.style.display='none';
+      if(chs.length){
+        chBox.style.display='flex';
+        chBox.innerHTML=chs.map(function(c){
+          return '<div class="mp-chrow"><div class="nm">'+(c.name||c.title||c.id||'قناة')+'</div>'
+            +'<div class="fig"><span>متابعين<b>'+num(c.subs)+'</b></span><span>مشاهدات<b>'+num(c.views)+'</b></span></div></div>';
+        }).join('');
+      }
       secondLabel='مدة المشاهدة (بالساعات)';
       count=posts.length?posts.length:null;
-      why='مدة المشاهدة مش موجودة في بيانات الـAPI بتاعتنا، فمعروض إنها غير متاحة.';
+      why='مدة المشاهدة (بالساعات) مش موجودة في بيانات الـAPI بتاعتنا، فمش معروضة.';
       if(!chs.length) note='مفيش قناة YouTube مربوطة على اللوحة، فالأرقام مش معروضة.';
       src='المصدر: /api/channels و /api/mine';
     } else if(p.k==='facebook'){
       if(FB&&FB.ok){ fol=(FB.followers==null?null:FB.followers); views=(FB.views==null?null:FB.views);
-        viewsLabel='مشاهدات آخر ٣٠ يوم';
+        viewsLabel='مشاهدات وسائط الصفحة — الفترة غير محددة من المصدر';
+        secondLabel='التفاعل — غير متاح من ميتا (صلاحية)';
         var fbp=(TTQ||[]).filter(function(x){ return String(x.platform)==='facebook' && x.api && x.url; })
           .sort(function(a,b){ return String(b.createdAt||'').localeCompare(String(a.createdAt||'')); });
         posts=fbp.map(function(x){ return {title:(x.title||'ريل منشور من الداشبورد'),at:x.createdAt,link:'https://www.facebook.com'+x.url}; });
