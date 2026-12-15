@@ -15,6 +15,21 @@ window.MOU_TOKEN = function (force) {
     .catch(function () { return (c && c.t) || ''; });
 };
 
+/* Prefer the shared platform adapter for authenticated Worker reads.
+   Pages without platform-data.js retain the existing session-token fallback. */
+window.MOU_API_FETCH = function (path, options) {
+  options = options || {};
+  if (window.PlatformData && typeof window.PlatformData.request === 'function') {
+    return window.PlatformData.request(path, options);
+  }
+  return window.MOU_TOKEN(false).then(function (token) {
+    var init = Object.assign({ cache: 'no-store', credentials: 'include' }, options);
+    init.headers = Object.assign({}, options.headers || {});
+    if (token && !init.headers['x-mou-tv-session']) init.headers['x-mou-tv-session'] = token;
+    return fetch('https://mou-tv-publisher.mhdslh95.workers.dev' + path, init);
+  });
+};
+
 ;
 /* every worker call must carry the dashboard session cookie */
 (function(){var of=window.fetch;window.fetch=function(u,o){var s=typeof u==='string'?u:((u&&u.url)||'');if(s.indexOf('mou-tv-publisher')>=0){o=o||{};o.credentials='include';}return of.call(window,u,o);};})();
@@ -1035,12 +1050,10 @@ window.MOU_TOKEN = function (force) {
   }
 
   function probeStatus() {
-    var tk = (window.MOU_TOKEN ? window.MOU_TOKEN(false) : Promise.resolve('')) || Promise.resolve('');
-    Promise.resolve(tk).then(function (tok) {
-      return fetch(RO + '/api/mine', { cache: 'no-store', headers: tok ? { 'x-mou-tv-session': tok } : {} })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .catch(function () { return null; });
-    }).then(function (j) {
+    window.MOU_API_FETCH('/api/mine')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(function (j) {
       var items = (j && j.ok && j.items) || [];
       var byId = {};
       items.forEach(function (v) { if (v && v.channelId && !byId[v.channelId]) byId[v.channelId] = v; });
@@ -1666,7 +1679,7 @@ window.MOU_TOKEN = function (force) {
   }
   function ytSnapLoad(){
     if(YT_SNAP.t&&Date.now()-YT_SNAP.t<600000){ try{renderYtHome()}catch(e){} return; }
-    fetch('https://mou-tv-publisher.mhdslh95.workers.dev/api/channels',{cache:'no-store',credentials:'include'})
+    window.MOU_API_FETCH('/api/channels')
       .then(function(r){return r.ok?r.json():null})
       .then(function(j){
         if(!j||!j.channels) return;
@@ -2338,12 +2351,7 @@ window.MOU_TOKEN = function (force) {
       '<div class="dl-k"><b dir="auto">'+String(window.__nextSch||'—')+'</b><span>أقرب مجدول</span></div>';
   }
   function loadDaily(){
-    fetch(WORKER + '/api/session', {cache:'no-store'})
-      .then(function (r) { return r.ok ? r.json() : {}; })
-      .then(function (j) {
-        var t = (j && j.token) || '';
-        return fetch(WORKER + '/api/daily', {cache:'no-store', headers: t ? {'x-mou-tv-session': t} : {}});
-      })
+    window.MOU_API_FETCH('/api/daily')
       .then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (j) {
         state.daily = (j && j.ok) ? j : null;
@@ -2439,13 +2447,8 @@ window.MOU_TOKEN = function (force) {
   }
 
   function loadMine() {
-    fetch(WORKER + '/api/session', {cache:'no-store'})
-      .then(function (r) { return r.ok ? r.json() : {}; })
-      .then(function (j) {
-        var t = (j && j.token) || '';
-        return fetch(WORKER + '/api/mine', {cache:'no-store', headers: t ? {'x-mou-tv-session': t} : {}});
-      })
-      .then(function (r) { return r.json(); })
+    window.MOU_API_FETCH('/api/mine')
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (j) { state.mine = (j && j.items) || []; state.mineErr = null; renderStats(); })
       .catch(function (e) { state.mine = []; state.mineErr = (e && e.message) || 'network'; renderStats(); });
   }
