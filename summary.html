@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl" class="dark">
 <head>
 <meta charset="utf-8">
+<script src="assets/platform-data.js"></script>
 <script src="assets/hub.js" defer></script>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -161,17 +162,13 @@ setTimeout(hide,2500);})();</script>
     return h;
   }
   function boot(){
-    fetch(W+'/api/session',{credentials:'include',cache:'no-store'}).then(function(r){return r.json()}).then(function(s){
-      var t=(s&&s.token)||''; var H={'x-mou-tv-session':t};
-      function g(p){return fetch(W+p,{credentials:'include',headers:H,cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return {}})}
-      return Promise.all([g('/api/channels'),g('/api/schedule'),g('/api/mine'),g('/api/fb/status'),g('/api/fb/stats'),g('/api/tt')]);
-    }).then(function(a){
-      var d={chs:(a[0]&&a[0].channels)||[], jobs:(a[1]&&a[1].jobs)||[], vids:(a[2]&&a[2].items)||[], fbStatus:a[3]||{}, fbStats:a[4]||{}, tt:(a[5]&&a[5].items)||[]};
-      var wrap=document.getElementById('sumWrap'), out='';
-      CH.forEach(function(c){ out+=section(c,d) });
+    window.PlatformData.load({refresh:true}).then(function(snapshot){
+      var d={chs:snapshot.channels||[],jobs:snapshot.schedule||[],vids:snapshot.posts||[],fbStatus:snapshot.facebookStatus||{},fbStats:snapshot.facebookStats||{},tt:snapshot.tiktokQueue||[]};
+      var wrap=document.getElementById('sumWrap'),out='';
+      CH.forEach(function(c){out+=section(c,d)});
       wrap.innerHTML=out;
-      document.getElementById('sumNote').textContent='كل رقم مكتوب جنبه المنصة اللي جاي منها. مفيش أرقام مجمّعة بين منصتين. التواريخ بصيغة ثابتة Africa/Cairo.';
-    }).catch(function(e){ document.getElementById('sumNote').textContent='مش قادر أقرأ البيانات: '+String(e&&e.message||e); });
+      document.getElementById('sumNote').textContent='المصدر الموحد: بيانات الحسابات والمنشورات والجدولة وحالة Facebook من Worker. أي قيمة غير متاحة تظل غير متاحة.';
+    }).catch(function(e){document.getElementById('sumNote').textContent='مش قادر أقرأ البيانات: '+String(e&&e.message||e);});
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();

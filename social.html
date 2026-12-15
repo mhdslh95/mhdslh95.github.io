@@ -199,13 +199,13 @@ document.addEventListener('DOMContentLoaded',mark);})();
   <div id="mpPosts"></div>
   <div class="mp-src" id="mpSrc"></div>
 </section>
+<script src="assets/platform-data.js"></script>
 <script>
 (function(){
   var W='https://mou-tv-publisher.mhdslh95.workers.dev';
   var NA='غير متاح';
   var ICO_CLOCK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', ICO_HEART='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2A5 5 0 0 0 3.2 8.6c0 4 6.4 8 8.8 9.9 2.4-1.9 8.8-5.9 8.8-9.9z"/></svg>';
   var TT_FEED='https://tiktok-data.surge.sh/data.json';
-  var TT_FOL={mouhsalah95:1210,enggrz:9}, TT_FOL_AT='14 ديسمبر 2026 · 9:03 م';
   var PLAT=[{k:'youtube',n:'YouTube',c:'#FF0033'},{k:'facebook',n:'Facebook',c:'#1877F2'},{k:'tiktok',n:'TikTok',c:'#22E0D6'}];
   var ICO_FB='<svg viewBox="0 0 100 100" role="img" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="50" fill="#0866FF"/><path fill="#fff" d="M48 100C44.8 99.9 41.4 99.4 38.4 98.7L38 98.6L37.9 81.9L37.9 65.3L32.8 65.3L27.6 65.3L27.6 57.7L27.6 50L32.8 50L37.9 50L37.9 45.4C38 41.1 38 40.5 38.1 39C39 29.4 43 23.3 50.2 20.5C52.7 19.5 55.3 18.9 58.9 18.6C59.8 18.6 63.3 18.5 64.4 18.6C66.3 18.7 68.4 18.9 70.2 19.2C71.1 19.3 72.6 19.6 73 19.7L73.2 19.7L73.2 26.7L73.2 33.6L72.8 33.6C70.7 33.4 66.6 33.4 65.3 33.5C59.5 34 56.9 36.5 56.2 41.8C56.1 42.9 56 44.4 56.1 47.2L56.1 50L64.2 50C72 50 72.4 50.1 72.4 50.1C72.4 50.2 71.8 53.6 71 57.7L69.6 65.2L62.8 65.3L56.1 65.3L56.1 82.5L56.1 99.7L55.9 99.7C55.9 99.7 55.5 99.7 55.1 99.8C52.6 100 50.3 100.1 48 100Z"/></svg>';
   var ICO_YT='<svg viewBox="0 0 100 69.3" role="img" aria-hidden="true" focusable="false"><path fill="#FF0033" d="M19.6 69.2C12 68.5 9.2 67.7 6.5 65.6C3.1 62.9 2 59.8 0.9 50.3C-0.5 37.2 -0.2 24.9 1.8 13.2C2.9 7.1 5.2 4.2 10.5 2.2C15 0.5 30.7 -0.2 56 0.2C77.8 0.5 86.1 1 90.5 2.1C92.6 2.7 96.9 6.4 97.7 8.4C99.9 14 100.2 16.6 100.2 33.4C100.3 52.6 99.7 58.5 97 62.4C92.5 69.1 86.8 69.9 50 69.8C36.2 69.7 22.6 69.5 19.6 69.2ZM48.6 45.7C52.7 43.3 56 41.1 56 40.8C56 40.5 55.6 40.6 55.1 41C54 41.9 52.3 42.9 50 44.1C49.2 44.5 47.4 45.5 46.1 46.4C44.8 47.3 43.1 48.2 42.3 48.5L41 48.9L41 35C41 27.3 41.2 21.1 41.5 21.1C41.7 21.1 43.5 22 45.4 23.2C47.4 24.4 49.1 25.3 49.4 25.3C49.6 25.3 50.5 25.8 51.3 26.4C53.3 27.9 62.7 32.9 61 31.5C60.3 30.9 58.4 29.7 56.8 28.9C55.2 28.1 52.2 26.4 50 25.1C42.4 20.5 40.8 19.7 40.4 20.4C40.1 20.9 40 46.6 40.3 49.5C40.4 50.3 40.9 50.1 48.6 45.7ZM60.8 38.6C61.7 37.9 62.6 37.4 63 37.3C63.3 37.3 64.2 36.8 65.1 36.1L66.6 34.9L65.1 33.7C64.2 33.1 63.3 32.6 63 32.6C62.6 32.6 63 33 63.7 33.5C64.5 34.1 65.1 34.7 65.1 35C65.1 35.2 63.6 36.3 61.7 37.3C58.7 39 57.8 39.8 58.9 39.7C59.1 39.7 60 39.2 60.8 38.6Z"/>'
@@ -256,16 +256,16 @@ document.addEventListener('DOMContentLoaded',mark);})();
       } else { note='مش قادرين نجيب أرقام Facebook دلوقتي.'; }
     } else {
       var vs=ttItems();
-      fol=2; views=TT_FOL.mouhsalah95; second=TT_FOL.enggrz;
-      viewsLabel='متابعين <bdi dir="ltr">@mouhsalah95</bdi>';
-      secondLabel='متابعين <bdi dir="ltr">@enggrz</bdi>';
+      fol=null; views=null; second=null;
+      viewsLabel='المتابعون (غير متاح عبر API)';
+      secondLabel='التفاعل';
       posts=vs.slice().sort(function(a,b){ return String(b.postedISO||'').localeCompare(String(a.postedISO||'')); }).map(function(v){
         return {title:(v.caption||'').slice(0,90),thumb:v.thumb,at:v.postedISO,views:v.views,likes:v.likes,comments:v.comments};
       });
       count=posts.length?posts.length:null;
       if(!TT) note='مش قادرين نجيب فيد TikTok دلوقتي.';
       else if(!vs.length) note='الفيد موجود بس مفيش فيديوهات TikTok فيه.';
-      why='المتابعين من بروفايلات تيك توك العامة (آخر فحص '+TT_FOL_AT+'). الفيد نفسه مش فيه عدد متابعين.';
+      why='بيانات المتابعين والتفاعل غير متاحة من واجهة TikTok المتصلة؛ لن نعرض أرقامًا ثابتة أو قديمة.';
       var accMap={};
       vs.forEach(function(v){ var a=String(v.account||'-'); if(!accMap[a]) accMap[a]={n:0,v:0,any:false}; accMap[a].n++; if(v.views!=null&&isFinite(Number(v.views))){accMap[a].v+=Number(v.views);accMap[a].any=true;} });
       var accTxt=Object.keys(accMap).map(function(a){ return a+' ('+accMap[a].n+' فيديو'+(accMap[a].any?' · '+accMap[a].v.toLocaleString('en-US')+' مشاهدة':'')+')'; }).join(' · ');
@@ -302,13 +302,18 @@ document.addEventListener('DOMContentLoaded',mark);})();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',hideOld); else hideOld();
   render();
-  Promise.allSettled([
-    get('/api/channels').then(function(j){ CH=j.channels||[]; }),
-    get('/api/mine').then(function(j){ ITEMS=j.items||[]; }),
-    get('/api/fb/stats').then(function(j){ FB=j; }),
-    get('/api/media?u='+encodeURIComponent(TT_FEED)).then(function(j){ TT=j; }),
-    get('/api/tt').then(function(j){ TTQ=j.items||[]; })
-  ]).then(function(){ render(); });
+  Promise.all([
+    window.PlatformData.load({refresh:true}),
+    window.PlatformData.loadTikTokFeed().catch(function(){ return null; })
+  ]).then(function(results){
+    var snapshot=results[0];
+    CH=snapshot.channels||[];
+    ITEMS=snapshot.posts||[];
+    FB=snapshot.facebookStats||null;
+    TT=results[1];
+    TTQ=snapshot.tiktokQueue||[];
+    render();
+  }).catch(function(){ render(); });
 })();
 </script>
 
@@ -432,31 +437,24 @@ document.addEventListener('DOMContentLoaded',mark);})();
     p.querySelector('span').innerHTML = ok? 'متصل الآن<small><bdi dir="ltr">Online</bdi></small>' : 'غير متصل<small><bdi dir="ltr">Offline</bdi></small>';
   }
   var now=new Date(), cur0=sinceDays(28), prev0=sinceDays(56);
-  fetch(W+'/api/session',{credentials:'include',cache:'no-store'}).then(function(r){ return r.ok? r.json() : null; }).then(function(s){
-    if(!s){ pill(false); return null; }
+  window.PlatformData.load({refresh:true}).then(function(d){
     pill(true);
-    var H={'x-mou-tv-session':(s&&s.token)||''};
-    function g(p){ return fetch(W+p,{credentials:'include',headers:H,cache:'no-store'}).then(function(r){ return r.ok? r.json() : {}; }).catch(function(){ return {}; }); }
-    return Promise.all([g('/api/channels'), g('/api/mine'), g('/api/alerts/queue'), g('/api/fb/status'), g('/api/fb/stats')]);
-  }).then(function(a){
-    if(!a) return;
-    var chs=(a[0]&&a[0].channels)||[], vids=(a[1]&&a[1].items)||[], al=(a[2]&&(a[2].alerts||a[2].queue||a[2]))||[], fbs=a[3]||{}, fbt=a[4]||{};
-    var subs=0, views=0, hasSubs=false, hasViews=false;
-    chs.forEach(function(c){ var s2=num(c.subs), v2=num(c.views); if(s2!==null){subs+=s2;hasSubs=true;} if(v2!==null){views+=v2;hasViews=true;} });
-    if(fbs.connected){ var f1=num(fbt.followers), f2=num(fbt.views); if(f1!==null){subs+=f1;hasSubs=true;} if(f2!==null){views+=f2;hasViews=true;} }
-    set('statFollowers', hasSubs? subs.toLocaleString('en-US') : null);
-    set('statViews', hasViews? views.toLocaleString('en-US') : null);
-    var curV=vids.filter(function(v){ return (v.publishedAt||'')>=cur0; });
-    var prevV=vids.filter(function(v){ return (v.publishedAt||'')>=prev0 && (v.publishedAt||'')<cur0; });
-    var sum=function(arr,f){ return arr.reduce(function(t,v){ return t+(Number(v[f])||0); },0); };
-    var cv=sum(curV,'views'), pv=sum(prevV,'views'), likes=sum(curV,'likes'), comments=sum(curV,'comments');
-    set('statEng', cv>0? ((likes+comments)/cv*100).toFixed(1)+'%' : null);
-    set('statGrowth', pv>0? ((cv-pv)/pv*100).toFixed(1)+'%' : null);
-    var list=Array.isArray(al)? al : (al.items||[]);
-    var n=list.length;
-    document.getElementById('alertCount').textContent = String(n);
-    document.getElementById('alertSub').textContent = n? ('عندك '+n+' تنبيه جديد') : 'مفيش تنبيهات دلوقتي';
-  }).catch(function(){ pill(false); });
+    var chs=d.channels||[],vids=d.posts||[],al=d.alerts||[],fbs=d.facebookStatus||{},fbt=d.facebookStats||{};
+    var subs=0,views=0,hasSubs=false,hasViews=false;
+    chs.forEach(function(x){var s2=num(x.subs),v2=num(x.views);if(s2!==null){subs+=s2;hasSubs=true;}if(v2!==null){views+=v2;hasViews=true;}});
+    if(fbs.connected){var f1=num(fbt.followers),f2=num(fbt.views);if(f1!==null){subs+=f1;hasSubs=true;}if(f2!==null){views+=f2;hasViews=true;}}
+    set('statFollowers',hasSubs?subs.toLocaleString('en-US'):null);
+    set('statViews',hasViews?views.toLocaleString('en-US'):null);
+    var curV=vids.filter(function(v){return (v.publishedAt||'')>=cur0;});
+    var prevV=vids.filter(function(v){return (v.publishedAt||'')>=prev0&&(v.publishedAt||'')<cur0;});
+    var sum=function(arr,f){return arr.reduce(function(t,v){return t+(Number(v[f])||0);},0);};
+    var cv=sum(curV,'views'),pv=sum(prevV,'views'),likes=sum(curV,'likes'),comments=sum(curV,'comments');
+    set('statEng',cv>0?((likes+comments)/cv*100).toFixed(1)+'%':null);
+    set('statGrowth',pv>0?((cv-pv)/pv*100).toFixed(1)+'%':null);
+    var count=Array.isArray(al)?al.length:0;
+    document.getElementById('alertCount').textContent=String(count);
+    document.getElementById('alertSub').textContent=count?'عندك '+count+' تنبيه جديد':'مفيش تنبيهات دلوقتي';
+  }).catch(function(){pill(false);});
 })();
 </script>
 <section id="mvTop" style="margin-top:12px">
@@ -470,11 +468,8 @@ document.addEventListener('DOMContentLoaded',mark);})();
   function bdi(v){ return '<bdi dir="ltr">'+v+'</bdi>'; }
   function num(v){ return v==null?'غير متاح':bdi(Number(v).toLocaleString('en-US')); }
   function render(){
-    var t=tok(); var h={}; if(t) h['x-mou-tv-session']=t;
-    fetch(W+'/api/mine',{credentials:'include',cache:'default',headers:h})
-      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-      .then(function(j){
-        var items=(j.items||[]).slice().sort(function(a,b){return (b.views||0)-(a.views||0);}).slice(0,3);
+    window.PlatformData.load().then(function(snapshot){
+        var items=(snapshot.posts||[]).slice().sort(function(a,b){return (b.views||0)-(a.views||0);}).slice(0,3);
         var box=document.getElementById('mvTopList');
         if(!box) return;
         if(!items.length){ box.innerHTML='<div style="font-size:12px;color:#8FA3BF">غير متاح</div>'; return; }
@@ -484,8 +479,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
             '<div style="min-width:0"><div style="font-size:12.5px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(it.title||'')+'</div>'+
             '<div style="font-size:11px;color:#8FA3BF;margin-top:2px">'+num(it.views)+' مشاهدة · '+num(it.likes)+' لايك</div></div></div>';
         }).join('');
-      })
-      .catch(function(){ var b=document.getElementById('mvTopList'); if(b) b.innerHTML='<div style="font-size:12px;color:#8FA3BF">غير متاح</div>'; });
+      }).catch(function(){ var b=document.getElementById('mvTopList'); if(b) b.innerHTML='<div style="font-size:12px;color:#8FA3BF">غير متاح</div>'; });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',render); else render();
   setInterval(render,60000);

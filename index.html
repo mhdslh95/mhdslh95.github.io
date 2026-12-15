@@ -128,6 +128,7 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
 
 
 
+<script src="assets/platform-data.js"></script>
 <script>
 (function(){
   'use strict';
@@ -162,23 +163,23 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
     var kt=document.getElementById('kTasks'); if(kt) kt.innerHTML=bdi(run);
   }
   function load(){
-    get('/api/channels').then(function(j){
-      var ch=j.channels||[]; document.getElementById('kCh').innerHTML=num(ch.length);
-      var v=0,any=false; ch.forEach(function(c){ if(c.views!=null){ v+=Number(c.views)||0; any=true; } });
+    window.PlatformData.load({refresh:true}).then(function(d){
+      var ch=d.channels||[],items=d.posts||[],alerts=d.alerts||[];
+      document.getElementById('kCh').innerHTML=num(ch.length);
+      var v=0,any=false;ch.forEach(function(x){if(x.views!=null){v+=Number(x.views)||0;any=true;}});
       document.getElementById('kViews').innerHTML=any?num(v):NA;
-    }).catch(function(){ document.getElementById('kCh').innerHTML=NA; document.getElementById('kViews').innerHTML=NA; });
-    get('/api/mine').then(function(j){
-      var it=(j.items||[])[0];
-      var box=document.getElementById('lastVid');
-      if(!it){ box.innerHTML='<div class="t" style="color:#8FA3BF">'+NA+'</div>'; return; }
-      box.innerHTML=(it.thumb?'<img src="'+it.thumb+'" alt="">':'')+
-        '<div><p class="t">'+it.title+'</p><p class="m">'+bdi((it.publishedAt||'').slice(0,10))+' · '+num(it.views)+' مشاهدة · '+num(it.likes)+' لايك</p></div>';
-    }).catch(function(){ document.getElementById('lastVid').innerHTML='<div class="t" style="color:#8FA3BF">'+NA+'</div>'; });
-    get('/api/alerts/queue').then(function(j){
-      var a=(j.alerts||[]).length; document.getElementById('kAlerts').innerHTML=num(a);
-      document.getElementById('alertsBox').innerHTML=a?('<b>'+bdi(a)+'</b> تنبيه في الانتظار'):'مفيش تنبيهات';
-    }).catch(function(){ document.getElementById('kAlerts').innerHTML=NA; document.getElementById('alertsBox').textContent=NA; });
-    get('/api/offices').then(paintOffices).catch(function(){ var kt=document.getElementById('kTasks'); if(kt){ kt.textContent=NA; } });
+      var it=items[0],box=document.getElementById('lastVid');
+      if(!it){box.innerHTML='<div class="t" style="color:#8FA3BF">'+NA+'</div>';}
+      else{box.innerHTML=(it.thumb?'<img src="'+it.thumb+'" alt="">':'')+'<div><p class="t">'+(it.title||'')+'</p><p class="m">'+bdi((it.publishedAt||'').slice(0,10))+' · '+num(it.views)+' مشاهدة · '+num(it.likes)+' لايك</p></div>';}
+      var count=Array.isArray(alerts)?alerts.length:0;
+      document.getElementById('kAlerts').innerHTML=num(count);
+      document.getElementById('alertsBox').innerHTML=count?('<b>'+bdi(count)+'</b> تنبيه في الانتظار'):'مفيش تنبيهات';
+    }).catch(function(){
+      ['kCh','kViews','kAlerts'].forEach(function(id){document.getElementById(id).textContent=NA;});
+      document.getElementById('lastVid').textContent=NA;
+      document.getElementById('alertsBox').textContent=NA;
+    });
+    get('/api/offices').then(paintOffices).catch(function(){var kt=document.getElementById('kTasks');if(kt)kt.textContent=NA;});
   }
   offices(); load();
   setInterval(load,60000);

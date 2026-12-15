@@ -360,8 +360,13 @@ window.MOU_TOKEN = function (force) {
 
   render();
 
-  fetch(FEED_URL + '?_=' + Date.now(), { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  var feedRequest = window.PlatformData && window.PlatformData.loadTikTokFeed
+    ? window.PlatformData.loadTikTokFeed()
+    : fetch(FEED_URL + '?_=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+  feedRequest
     .then(function (data) { state.feed = data; state.error = null; if (window.__hubReady) window.__hubReady(); render(); })
     .catch(function (err) { state.error = (err && err.message) || 'خطأ في الشبكة'; render(); });
 })();
