@@ -9,6 +9,7 @@
   var key = (window.GROUP_KEY === 'b') ? 'b' : 'a';
   var G = GROUPS[key];
   function $(id) { return document.getElementById(id); }
+  function setText(id, v) { var e = $(id); if (e) e.textContent = v; }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function tz(d) { return d.toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); }
   function todayKey() { return tz(new Date()); }
@@ -41,10 +42,11 @@
   }
   function fill(id, items, emptyText) {
     var box = $(id);
+    if (!box) return;
     if (!items.length) { box.innerHTML = '<div class="empty">' + esc(emptyText) + '</div>'; return; }
     box.innerHTML = items.map(row).join('');
   }
-  function count(id, n) { var b = $(id); if (b) b.textContent = n; }
+  function count(id, n) { setText(id, n); }
   async function boot() {
     var sess = await getJSON('/api/session');
     var tok2 = sess.token || '';
@@ -86,7 +88,7 @@
       canceled.push({ platform: x.platform, title: x.title, when: dm(x.when) + ' ' + hm(x.when), link: '', cause: String(x.reason || 'اتلغى من غير سبب مسجّل') });
     });
     var gnameEl = $('gname') || document.querySelector('header h1'); if (gnameEl) gnameEl.textContent = G.name;
-    $('gplat').innerHTML = '<span class="bg yt">YouTube ' + esc(G.yt) + '</span>' + G.tiktok.map(function (a) { return '<span class="bg tt">TikTok ' + esc(a) + '</span>'; }).join('') + (G.fb ? '<span class="bg fb">Facebook صفحة</span>' : '');
+    if ($('gplat')) $('gplat').innerHTML = '<span class="bg yt">YouTube ' + esc(G.yt) + '</span>' + G.tiktok.map(function (a) { return '<span class="bg tt">TikTok ' + esc(a) + '</span>'; }).join('') + (G.fb ? '<span class="bg fb">Facebook صفحة</span>' : '');
     count('cToday', published.length); count('cSched', sched.length); count('cFail', failed.length); count('cCancel', canceled.length);
     fill('today', published, 'مفيش حاجة اتنشرت النهاردة على منصات المجموعة دي.');
     fill('sched', sched, 'مفيش حاجة مجدولة دلوقتي.');
@@ -94,10 +96,10 @@
     fill('canceled', canceled, 'مفيش حاجة اتلغت.');
     var note = 'المصدر: /api/schedule و /api/tt و /api/mine — آخر تحديث ' + hm(new Date().toISOString());
     if (unattr.length) note += ' · ' + unattr.length + ' عنصر في الطابور مش متسجّل عليه منصة ولا حساب، فمش محسوب على أي مجموعة.';
-    $('meta').textContent = note;
+    setText('meta', note);
   }
   boot().catch(function (e) {
-    $('err').textContent = 'تعذر تحميل البيانات: ' + e.message;
-    $('err').style.display = 'block';
+    setText('err', 'تعذر تحميل البيانات: ' + e.message);
+    if ($('err')) $('err').style.display = 'block';
   });
 })();
