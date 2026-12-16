@@ -262,7 +262,7 @@ document.addEventListener('DOMContentLoaded',mark);})();
     } else if(p.k==='facebook'){
       if(FB&&FB.ok){ fol=(FB.followers==null?null:FB.followers); views=(FB.views==null?null:FB.views);
         viewsLabel='مشاهدات وسائط الصفحة — الفترة غير محددة من المصدر';
-        secondLabel='التفاعل — غير متاح من ميتا (صلاحية)';
+        if(FB.engagement!=null){ second=FB.engagement; secondLabel='التفاعل — آخر 30 يوم'; } else { secondLabel='التفاعل — غير متاح'; }
         var fbp=(TTQ||[]).filter(function(x){ return String(x.platform)==='facebook' && x.api && x.url; })
           .sort(function(a,b){ return String(b.createdAt||'').localeCompare(String(a.createdAt||'')); });
         posts=fbp.map(function(x){ return {title:(x.title||'ريل منشور من الداشبورد'),at:x.createdAt,link:'https://www.facebook.com'+x.url}; });
