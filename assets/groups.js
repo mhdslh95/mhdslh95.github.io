@@ -85,7 +85,7 @@
     ttMine.filter(function (x) { return x.status === 'canceled'; }).forEach(function (x) {
       canceled.push({ platform: x.platform, title: x.title, when: dm(x.when) + ' ' + hm(x.when), link: '', cause: String(x.reason || 'اتلغى من غير سبب مسجّل') });
     });
-    $('gname').textContent = G.name;
+    var gnameEl = $('gname') || document.querySelector('header h1'); if (gnameEl) gnameEl.textContent = G.name;
     $('gplat').innerHTML = '<span class="bg yt">YouTube ' + esc(G.yt) + '</span>' + G.tiktok.map(function (a) { return '<span class="bg tt">TikTok ' + esc(a) + '</span>'; }).join('') + (G.fb ? '<span class="bg fb">Facebook صفحة</span>' : '');
     count('cToday', published.length); count('cSched', sched.length); count('cFail', failed.length); count('cCancel', canceled.length);
     fill('today', published, 'مفيش حاجة اتنشرت النهاردة على منصات المجموعة دي.');
