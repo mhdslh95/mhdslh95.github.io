@@ -285,8 +285,14 @@ document.addEventListener('DOMContentLoaded',mark);})();
       why='بيانات المتابعين والتفاعل غير متاحة من واجهة TikTok المتصلة؛ لن نعرض أرقامًا ثابتة أو قديمة.';
       var accMap={};
       vs.forEach(function(v){ var a=String(v.account||'-'); if(!accMap[a]) accMap[a]={n:0,v:0,any:false}; accMap[a].n++; if(v.views!=null&&isFinite(Number(v.views))){accMap[a].v+=Number(v.views);accMap[a].any=true;} });
-      var accTxt=Object.keys(accMap).map(function(a){ return a+' ('+accMap[a].n+' فيديو'+(accMap[a].any?' · '+accMap[a].v.toLocaleString('en-US')+' مشاهدة':'')+')'; }).join(' · ');
-      src='المصدر: فيد TikTok Studio (تحديث '+(TT&&TT.updated?TT.updated:'')+')'+(accTxt?' — الحسابات: '+accTxt:'');
+      var accKeys=Object.keys(accMap);
+      if(accKeys.length){
+        chBox.style.display='flex';
+        chBox.innerHTML=accKeys.map(function(a){
+          return '<div class="mp-chrow"><div class="nm">'+a+'</div><div class="fig"><span>فيديوهات<b>'+num(accMap[a].n)+'</b></span><span>مشاهدات<b>'+(accMap[a].any?num(accMap[a].v):'—')+'</b></span></div></div>';
+        }).join('');
+      }
+      src='المصدر: فيد TikTok Studio — حسب آخر تحديث للفيد: '+(TT&&TT.updated?TT.updated:'غير معروف');
     }
     document.getElementById('mpWhy').textContent=why;
     document.getElementById('mpViewsLabel').innerHTML=viewsLabel;
