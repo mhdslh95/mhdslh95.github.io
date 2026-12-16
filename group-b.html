@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«عندك مشكلة؟» — مساحة العمل</title>
+<style>
+:root{--bg:#06112b;--card:#0b1b39;--line:rgba(74,155,255,.22);--ink:#e8eefb;--mut:#9aa9c7;--acc:#4A9BFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:16px 14px 40px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+header h1{font-size:20px;margin:0}
+.back{margin-inline-start:auto;color:var(--acc);text-decoration:none;font-size:14px;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.plat{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.bg{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.bg.yt{color:#ff6b6b;border-color:rgba(255,80,80,.45)}
+.bg.tt{color:#22e0d6;border-color:rgba(34,224,214,.45)}
+.bg.fb{color:#6aa8ff;border-color:rgba(24,119,242,.5)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+section h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+section h2 b{background:rgba(74,155,255,.16);color:var(--acc);border-radius:999px;padding:2px 10px;font-size:13px}
+.r{border-top:1px solid rgba(255,255,255,.06);padding:10px 0}
+.r:first-child{border-top:0;padding-top:0}
+.rt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ttl{font-size:14px;line-height:1.5}
+.rm{display:flex;gap:10px;align-items:center;margin-top:4px;font-size:12px;color:var(--mut)}
+.lnk{color:var(--acc);text-decoration:none}
+.cause{margin-top:6px;font-size:13px;line-height:1.6;color:#ffd27a;background:rgba(255,210,122,.08);border:1px solid rgba(255,210,122,.25);border-radius:10px;padding:8px 10px}
+.empty{font-size:13px;color:var(--mut)}
+footer{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.7}
+.err{display:none;background:rgba(255,80,80,.12);border:1px solid rgba(255,80,80,.4);color:#ffb3b3;border-radius:12px;padding:10px;margin-bottom:12px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>«عندك مشكلة؟» — مساحة العمل</h1>
+<a class="back" href="social.html">‹ المركز</a>
+<div class="plat" id="gplat"></div>
+</header>
+<div class="err" id="err"></div>
+<main>
+<section><h2>نُشر النهاردة <b id="cToday">0</b></h2><div class="list" id="today"></div></section>
+<section><h2>مجدول <b id="cSched">0</b></h2><div class="list" id="sched"></div></section>
+<section><h2>فشل <b id="cFail">0</b></h2><div class="list" id="failed"></div></section>
+<section><h2>اتلغى <b id="cCancel">0</b></h2><div class="list" id="canceled"></div></section>
+</main>
+<footer id="meta">كل حاجة عن «عندك مشكلة؟» بس: يوتيوب @andakmoshkela · تيك توك @enggrz.</footer>
+<script>window.GROUP_KEY = 'b';</script>
+<script src="assets/groups.js"></script>
+</body>
+</html>
