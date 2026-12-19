@@ -229,6 +229,52 @@
     if (document.body) bootBar(); else document.addEventListener('DOMContentLoaded', bootBar);
   } catch (e) {}
 
+  /* 5b) توحيد مقاسات الأيقونات جوه العناصر الموجودة:
+     تاب بار 18 · أزرار 16 · كروت إحصائيات 22–24، وstroke بين 1.7 و2.
+     مفيش تغيير في التخطيط ولا الألوان — بس المقاس والسُمك. */
+  try {
+    var iconCss = [
+      'button,a.chip,.ln,.add,.ecard,.libitem{transition:background 180ms cubic-bezier(.4,0,.2,1),color 180ms cubic-bezier(.4,0,.2,1),border-color 180ms cubic-bezier(.4,0,.2,1),transform 180ms cubic-bezier(.4,0,.2,1)}',
+      'button:disabled,[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointer-events:none}',
+      'button:not(:disabled):active,a.chip:active,.ln:active{transform:scale(.985)}',
+      '@media (prefers-reduced-motion: reduce){button,a.chip,.ln,.add,.ecard,.libitem{transition:none}button:not(:disabled):active,a.chip:active,.ln:active{transform:none}}'
+    ].join('\n');
+    var st2 = document.getElementById('mvIconSizes');
+    if (!st2) { st2 = document.createElement('style'); st2.id = 'mvIconSizes'; (document.head || document.documentElement).appendChild(st2); }
+    st2.textContent = iconCss;
+
+    var isLine = function (svg) {
+      if (svg.getAttribute('viewBox') !== '0 0 24 24') return false;
+      var st = svg.getAttribute('stroke') || '';
+      if (st !== 'currentColor') return false;
+      var filled = svg.querySelector('path[fill]:not([fill="none"]),circle[fill]:not([fill="none"]),rect[fill]:not([fill="none"])');
+      return !filled;
+    };
+    var setSize = function (svg, n) {
+      if (svg.getAttribute('width') !== String(n)) svg.setAttribute('width', n);
+      if (svg.getAttribute('height') !== String(n)) svg.setAttribute('height', n);
+      var sw = parseFloat(svg.getAttribute('stroke-width') || '1.75');
+      if (!(sw >= 1.7 && sw <= 2)) svg.setAttribute('stroke-width', '1.75');
+    };
+    var normalizeIcons = function () {
+      var svgs = document.querySelectorAll('svg');
+      for (var i = 0; i < svgs.length; i++) {
+        var svg = svgs[i];
+        if (svg.closest('#mvTabBar')) { setSize(svg, 18); continue; }
+        if (svg.closest('.mp-stat,.statcard,.kpi')) { setSize(svg, 22); continue; }
+        if (svg.closest('button,a,[role="button"]')) { if (isLine(svg)) setSize(svg, 16); continue; }
+      }
+    };
+    var run = function () { try { normalizeIcons(); } catch (e) {} };
+    if (document.body) { run(); setTimeout(run, 300); setTimeout(run, 1200); }
+    else document.addEventListener('DOMContentLoaded', function () { run(); setTimeout(run, 300); setTimeout(run, 1200); });
+    try {
+      var mo2 = new MutationObserver(function () { run(); });
+      mo2.observe(document.documentElement, { childList: true, subtree: true });
+      setTimeout(function () { mo2.disconnect(); }, 6000);
+    } catch (e) {}
+  } catch (e) {}
+
   /* 6) shared sidebar. Pages carry <nav class="h-nav" id="mvNav"></nav> instead of a copy of
      the 14-item menu; this fills it at parse time. It must run BEFORE assets/hub.js, because
      hub.js binds its click handlers to these items when it parses (it does not delegate). */
