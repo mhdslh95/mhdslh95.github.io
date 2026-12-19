@@ -167,3 +167,20 @@ footer.foot{font-size:11.5px;color:var(--mut);margin-top:12px;line-height:1.8}
   .grid2{grid-template-columns:1fr}
   .top h1{font-size:1.25rem}
 }
+
+/* ===== شرائح أرقام المحتوى (مشاهدات · لايكات · تعليقات) ===== */
+.sstats{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:7px;font-size:11px;line-height:1;color:var(--mut)}
+.sstats .sstat{display:inline-flex;align-items:center;gap:4px;min-width:0;white-space:nowrap}
+.sstats .sstat-i{display:inline-flex;color:rgba(74,155,255,.75)}
+.sstats .sstat-i svg{display:block}
+.sstats .sstat-l{font-size:10.5px;color:#7d8caa}
+.sstats .sstat b{font-family:var(--font-num);font-weight:var(--fw-num);font-variant-numeric:tabular-nums lining-nums;letter-spacing:0;font-size:12.5px;color:var(--ink);line-height:1.1}
+.sstats .sstat b.dash{color:#6d7b96;font-weight:500}
+#mvPlat .mp-post .sstats{margin-top:10px;border-top:1px solid #14243f;padding-top:9px}
+#mvPlat .mp-post .sstats .sstat b{color:#e6ecf8}
+@media (max-width:420px){
+  .sstats{gap:10px}
+  .sstats .sstat-l{font-size:10px}
+  .sstats .sstat b{font-size:12px}
+}
+.statcard .ssub{font-size:10.5px;color:#7d8caa;margin:-2px 0 6px;line-height:1.5}

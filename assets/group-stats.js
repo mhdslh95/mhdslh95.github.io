@@ -3,8 +3,8 @@
 (function () {
   'use strict';
   var G = {
-    a: { yt: 'UCI3x0OaMS6ldInVmii7Uqag', tt: ['mouhslah'], fb: true },
-    b: { yt: 'UCtSdIZh4bWckBBs4FK0V63A', tt: ['enggrz'], fb: false }
+    a: { yt: 'UCI3x0OaMS6ldInVmii7Uqag', tt: ['mouhslah'], fb: true, fbPath: '/api/fb/stats', fbLabel: 'صفحة المجموعة الدينية' },
+    b: { yt: 'UCtSdIZh4bWckBBs4FK0V63A', tt: ['enggrz'], fb: true, fbPath: '/api/fb-b/stats', fbLabel: 'صفحة «عندك مشكلة؟»' }
   };
   var key = (window.GROUP_KEY === 'b') ? 'b' : 'a';
   var cfg = G[key];
@@ -12,11 +12,13 @@
 
   function $(id) { return document.getElementById(id); }
   function num(v) { return (v == null || isNaN(Number(v))) ? NA : Number(v).toLocaleString('en-US'); }
-  function card(title, cls, rows) {
+  function card(title, cls, rows, sub) {
     var out = '<div class="statcard"><div class="sh"><span class="badge ' + cls + '">' + title + '</span></div>';
+    if (sub) out += '<div class="ssub">' + sub + '</div>';
     rows.forEach(function (r) { out += '<div class="srow"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; });
     return out + '</div>';
   }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function last7(items, dateKey) {
     var now = Date.now(), from = now - 7 * 864e5, n = 0, v = 0, best = null;
     (items || []).forEach(function (it) {
@@ -29,7 +31,7 @@
     return { n: n, v: v, best: best };
   }
 
-  function paint(d, feed) {
+  function paint(d, feed, fbb) {
     var box = $('statsBox');
     if (!box) return;
     d = d || {};
@@ -41,29 +43,34 @@
       ['مشتركين', num(ch ? ch.subs : null)],
       ['مشاهدات', num(ch ? ch.views : null)],
       ['فيديوهات', num(ch ? ch.videos : null)]
-    ]);
+    ], ch ? esc(ch.title || '') : '');
 
     var vids = (feed && feed.videos) || [];
     var mine = vids.filter(function (v) {
       var acc = String(v.account || '').replace(/^@/, '').toLowerCase();
       return String(v.platform) === 'tiktok' && cfg.tt.indexOf(acc) >= 0;
     });
-    var tv = 0;
-    mine.forEach(function (v) { tv += Number(v.views) || 0; });
+    var tv = 0, tl = 0, tvAny = false, tlAny = false;
+    mine.forEach(function (v) {
+      if (v.views != null && isFinite(Number(v.views))) { tv += Number(v.views); tvAny = true; }
+      if (v.likes != null && isFinite(Number(v.likes))) { tl += Number(v.likes); tlAny = true; }
+    });
 
     html += card('TikTok', 'tt', [
       ['متابعين', NA],
       ['فيديوهات في الفيد', mine.length ? num(mine.length) : NA],
-      ['مشاهدات الفيد', mine.length ? num(tv) : NA]
-    ]);
+      ['مشاهدات الفيد', tvAny ? num(tv) : NA],
+      ['لايكات الفيد', tlAny ? num(tl) : NA]
+    ], cfg.tt.map(function (a) { return '@' + a; }).join(' · '));
 
     if (cfg.fb) {
-      var f = d.facebookStats || null;
+      var f = (cfg.fbPath === '/api/fb/stats') ? (d.facebookStats || null) : fbb;
+      var okPage = f && f.ok !== false;
       html += card('Facebook', 'fb', [
-        ['متابعين', num(f ? f.followers : null)],
-        ['مشاهدات', num(f ? f.views : null)],
-        ['تفاعل', num(f ? f.engagement : null)]
-      ]);
+        ['متابعين', num(okPage ? f.followers : null)],
+        ['مشاهدات', num(okPage ? f.views : null)],
+        ['تفاعل', num(okPage ? f.engagement : null)]
+      ], okPage ? esc(f.pageName || cfg.fbLabel) : cfg.fbLabel);
     }
     box.innerHTML = html;
 
@@ -87,10 +94,14 @@
       if (box) box.innerHTML = '<div class="empty">الأرقام مش متاحة دلوقتي.</div>';
       return;
     }
+    var extra = (cfg.fbPath && cfg.fbPath !== '/api/fb/stats')
+      ? window.PlatformData.request(cfg.fbPath).then(function (r) { return r.json(); }).catch(function () { return null; })
+      : Promise.resolve(null);
     Promise.all([
       window.PlatformData.load({ refresh: true }).catch(function () { return null; }),
-      window.PlatformData.loadTikTokFeed().catch(function () { return null; })
-    ]).then(function (r) { paint(r[0], r[1]); }).catch(function () {
+      window.PlatformData.loadTikTokFeed().catch(function () { return null; }),
+      extra
+    ]).then(function (r) { paint(r[0], r[1], r[2]); }).catch(function () {
       var b = $('statsBox');
       if (b) b.innerHTML = '<div class="empty">مقدرتش أجيب الأرقام دلوقتي.</div>';
     });
