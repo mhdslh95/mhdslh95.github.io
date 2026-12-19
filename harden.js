@@ -134,9 +134,9 @@
   try {
     var TABS = [
       { href: '/', label: '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629', icon: 'M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5' },
-      { href: '/library.html', label: '\u0627\u0644\u0645\u0643\u062a\u0628\u0629', icon: 'M4 5h16v14H4zM10 9.5l4.5 2.5L10 14.5z' },
+      { href: '/group-a.html', label: '\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0623', icon: 'M12 3v18M7 7.5c0-1.4 2.2-2.5 5-2.5s5 1.1 5 2.5S14.8 10 12 10 7 11.1 7 12.5 9.2 15 12 15s5 1.1 5 2.5S14.8 20 12 20' },
+      { href: '/group-b.html', label: '\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0628', icon: 'M4 5.5h16v11H8.5L4 20.5z' },
       { href: '/publish.html', label: '\u0627\u0644\u0646\u0634\u0631', icon: 'M12 16V4M7.5 8.5 12 4l4.5 4.5M4 20h16' },
-      { href: '/social.html', label: '\u0627\u0644\u0645\u0631\u0643\u0632', icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
       { href: '/more.html', label: '\u0627\u0644\u0645\u0632\u064a\u062f', icon: 'M5 12h.01M12 12h.01M19 12h.01' }
     ];
     var barCss = 'position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:stretch;' +
@@ -184,7 +184,7 @@
      the 14-item menu; this fills it at parse time. It must run BEFORE assets/hub.js, because
      hub.js binds its click handlers to these items when it parses (it does not delegate). */
   try {
-    var NAV_HTML = "<button class=\"navItem\" data-view=\"dashboard\" data-pg=\"dashboard\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/></svg><span>\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a</span></button><button class=\"navItem\" data-view=\"library\" data-pg=\"library\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z\"/><path d=\"M8 7h7\"/></svg><span>\u0645\u0643\u062a\u0628\u0629 \u0627\u0644\u0645\u064a\u062f\u064a\u0627</span></button><button class=\"navItem\" data-view=\"publish\" data-pg=\"publish\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 16V4\"/><path d=\"m7 9 5-5 5 5\"/><path d=\"M4 20h16\"/></svg><span>\u0627\u0644\u0646\u0634\u0631</span></button><button class=\"navItem\" data-view=\"calendar\" data-pg=\"calendar\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"16\" rx=\"3\"/><path d=\"M8 3v4M16 3v4M3.5 10h17\"/></svg><span>\u0627\u0644\u062a\u0642\u0648\u064a\u0645</span></button><button class=\"navItem\" data-view=\"drafts\" data-pg=\"drafts\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h16\"/><path d=\"M14.5 5.5 18 9 9 18H5.5v-3.5z\"/></svg><span>\u0627\u0644\u0645\u0633\u0648\u062f\u0627\u062a</span></button><button class=\"navItem\" data-view=\"analytics\" data-pg=\"analytics\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/></svg><span>\u0627\u0644\u062a\u062d\u0644\u064a\u0644\u0627\u062a</span></button><button class=\"navItem\" data-view=\"comments\" data-pg=\"comments\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 12a7.5 7.5 0 0 1-7.5 7.5H8L4 22v-4.6A7.5 7.5 0 0 1 12.5 4.5 7.5 7.5 0 0 1 20 12z\"/></svg><span>\u0627\u0644\u062a\u0639\u0644\u064a\u0642\u0627\u062a</span></button><button class=\"navItem\" data-view=\"monitoring\" data-pg=\"monitoring\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"6\" rx=\"2\"/><rect x=\"3\" y=\"14\" width=\"18\" height=\"6\" rx=\"2\"/><path d=\"M7 7h.01M7 17h.01\"/></svg><span>\u0645\u0631\u0627\u0642\u0628\u0629 \u0627\u0644\u0633\u064a\u0631\u0641\u0631</span></button><button class=\"navItem\" data-view=\"reports\" data-pg=\"reports\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M9 12h6M9 16h4\"/></svg><span>\u0627\u0644\u062a\u0642\u0627\u0631\u064a\u0631</span></button><button class=\"navItem\" data-view=\"settings\" data-pg=\"settings\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1\"/></svg><span>\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a</span></button><button class=\"navItem\" data-view=\"more\" data-pg=\"more\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h16M4 12h16M4 17h16\"/></svg><span>\u0627\u0644\u0645\u0632\u064a\u062f</span></button>";
+    var NAV_HTML = "<a class=\"navLink\" href=\"/\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5\"></path></svg><span style=\"flex:1\">الرئيسية</span></a><a class=\"navLink\" href=\"/group-a.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M12 3v18M7 7.5c0-1.4 2.2-2.5 5-2.5s5 1.1 5 2.5S14.8 10 12 10 7 11.1 7 12.5 9.2 15 12 15s5 1.1 5 2.5S14.8 20 12 20\"></path></svg><span style=\"flex:1\">المجموعة أ</span></a><a class=\"navLink\" href=\"/group-b.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M4 5.5h16v11H8.5L4 20.5z\"></path></svg><span style=\"flex:1\">المجموعة ب</span></a><a class=\"navLink\" href=\"/publish.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M12 16V4M7.5 8.5 12 4l4.5 4.5M4 20h16\"></path></svg><span style=\"flex:1\">النشر</span></a><a class=\"navLink\" href=\"/more.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M5 12h.01M12 12h.01M19 12h.01\"></path></svg><span style=\"flex:1\">المزيد</span></a>";
     var fillNav = function () {
       var n = document.getElementById('mvNav');
       if (n) { if (!n.firstChild) n.innerHTML = NAV_HTML; return; }
@@ -193,6 +193,20 @@
     fillNav.t = 0;
     fillNav();
     try { window.mvFillNav = fillNav; } catch (e) {}
+    /* every page's sidebar shows the same five destinations, even the old pages that still
+       carry a copy of the 14-item menu in their markup */
+    try {
+      var syncSide = function () {
+        var navs = document.querySelectorAll('.h-nav');
+        for (var i = 0; i < navs.length; i++) {
+          if (navs[i].getAttribute('data-mvnav') === '1') continue;
+          navs[i].setAttribute('data-mvnav', '1');
+          navs[i].innerHTML = NAV_HTML;
+        }
+      };
+      if (document.body) syncSide(); else document.addEventListener('DOMContentLoaded', syncSide);
+      setTimeout(syncSide, 400);
+    } catch (e) {}
   } catch (e) {}
   try {
     var mo = new MutationObserver(function (muts) {
@@ -210,7 +224,7 @@
 (function () {
   try { var s = document.getElementById('hSplash'); if (s && s.parentNode) s.parentNode.removeChild(s); } catch (e) {}
   try {
-    var P = ['/', '/library.html', '/publish.html', '/social.html', '/more.html'];
+    var P = ['/', '/group-a.html', '/group-b.html', '/publish.html', '/more.html'];
     for (var i = 0; i < P.length; i++) {
       if (document.querySelector('link[rel="prefetch"][href="' + P[i] + '"]')) continue;
       var l = document.createElement('link');
