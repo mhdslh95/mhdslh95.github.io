@@ -8,7 +8,7 @@
 html,body{margin:0}
 body{
   background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,255,.12),transparent 60%),var(--bg);
-  color:var(--ink);font-family:'Cairo',system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);font-family:'IBM Plex Sans Arabic','Cairo',system-ui,-apple-system,"Segoe UI",sans-serif;
   padding:14px 14px 96px;line-height:1.6;
 }
 .wrap{max-width:940px;margin:0 auto}
@@ -93,9 +93,32 @@ a{color:var(--acc)}
 .bg.fb{color:#6aa8ff;border-color:rgba(24,119,242,.5)}
 footer.foot{font-size:11.5px;color:var(--mut);margin-top:12px;line-height:1.8}
 
+
+/* إحصائيات المجموعة */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.statcard{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.badge{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.badge.yt{color:#ff6b6b;border-color:rgba(255,80,80,.45)}
+.badge.tt{color:#22e0d6;border-color:rgba(34,224,214,.45)}
+.badge.fb{color:#6aa8ff;border-color:rgba(24,119,242,.5)}
+.srow{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;padding:5px 0;color:var(--mut);border-top:1px solid rgba(255,255,255,.05)}
+.srow:first-of-type{border-top:0}
+.srow b{color:var(--ink);font-size:14px;font-weight:600}
+.wrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}
+.wrow:first-child{border-top:0;padding-top:0}
+.wrow span{color:var(--mut)}
+.wrow b{font-size:13px;font-weight:600}
+
 @media(max-width:900px){
   body{padding:10px 10px 92px}
   .kpis,.counts{grid-template-columns:1fr 1fr;gap:8px}
+  .stats{grid-template-columns:1fr;gap:8px}
+  body{font-size:15px}
+  .libitem b,.ln{font-size:13.5px}
+  .libitem small,.ln small{font-size:11.5px}
+  .srow{font-size:12.5px}
+  .srow b{font-size:15px}
   .kpi b,.cnt b{font-size:19px}
   .offices{grid-template-columns:repeat(4,1fr);gap:6px}
   .entry{grid-template-columns:1fr}
