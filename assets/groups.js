@@ -4,7 +4,7 @@
   var W = 'https://mou-tv-publisher.mhdslh95.workers.dev';
   var GROUPS = {
     a: { name: 'المجموعة الدينية', channelId: 'UCI3x0OaMS6ldInVmii7Uqag', yt: '@MOuhSalah95', tiktok: ['@mouhsalah95'], fb: true, fbPage: '1453768341158545' },
-    b: { name: '«عندك مشكلة؟»', channelId: 'UCtSdIZh4bWckBBs4FK0V63A', yt: '@andakmoshkela', tiktok: ['@enggrz'], fb: false, fbPage: '' }
+    b: { name: '«عندك مشكلة؟»', channelId: 'UCtSdIZh4bWckBBs4FK0V63A', yt: '@andakmoshkela', tiktok: ['@enggrz'], fb: true, fbPage: '1507521432448768' }
   };
   var key = (window.GROUP_KEY === 'b') ? 'b' : 'a';
   var G = GROUPS[key];
@@ -54,6 +54,24 @@
     var jobs = res[0].jobs || [];
     var items = res[1].items || [];
     var mine = res[2].items || [];
+    try {
+      var fbPath = (key === 'b') ? '/api/fb-b/stats' : '/api/fb/stats';
+      var fbS = await getJSON(fbPath + '?cb=' + Date.now(), tok2);
+      var host = document.querySelector('main');
+      if (host) {
+        var sec = document.createElement('section');
+        var nm = (fbS && fbS.pageName) ? fbS.pageName : (G.fbPage || 'مش مربوطة');
+        var body = (fbS && fbS.ok)
+          ? ('<div class="r"><div class="rt">' + badge('facebook') + '<span class="ttl">' + esc(nm) + '</span></div>' +
+             '<div class="rm"><span>متابعون: ' + (fbS.followers == null ? '—' : fbS.followers) + '</span>' +
+             '<span>مشاهدات ٣٠ يوم: ' + (fbS.views == null ? '—' : fbS.views) + '</span>' +
+             '<span>تفاعل: ' + (fbS.engagement == null ? '—' : fbS.engagement) + '</span></div></div>')
+          : ('<div class="empty">صفحة فيسبوك مش مربوطة للمجموعة دي: ' + esc((fbS && fbS.reason) || 'مفيش بيانات') + '</div>');
+        sec.innerHTML = '<h2>فيسبوك</h2>' + body;
+        host.insertBefore(sec, host.firstChild);
+      }
+    } catch (e) {}
+
     var today = todayKey();
     var ytJobs = jobs.filter(function (j) { return j.channelId === G.channelId; });
     var ytMine = mine.filter(function (v) { return v.channelId === G.channelId; });
