@@ -137,7 +137,8 @@
       { href: '/group-a.html', label: '\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0623', icon: 'M12 3v18M7 7.5c0-1.4 2.2-2.5 5-2.5s5 1.1 5 2.5S14.8 10 12 10 7 11.1 7 12.5 9.2 15 12 15s5 1.1 5 2.5S14.8 20 12 20' },
       { href: '/group-b.html', label: '\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0628', icon: 'M4 5.5h16v11H8.5L4 20.5z' },
       { href: '/publish.html', label: '\u0627\u0644\u0646\u0634\u0631', icon: 'M12 16V4M7.5 8.5 12 4l4.5 4.5M4 20h16' },
-      { href: '/more.html', label: '\u0627\u0644\u0645\u0632\u064a\u062f', icon: 'M5 12h.01M12 12h.01M19 12h.01' }
+      { href: '/more.html', label: '\u0627\u0644\u0645\u0632\u064a\u062f', icon: 'M5 12h.01M12 12h.01M19 12h.01' },
+      { href: '/library.html', label: '\u0627\u0644\u0645\u0643\u062a\u0628\u0629', icon: 'M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5zM8 7h7' }
     ];
     var barCss = 'position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:stretch;' +
       'height:64px;background:rgba(6,17,43,.97);border-top:1px solid rgba(74,155,255,.22);z-index:99998;padding:0 2px;' +
@@ -184,7 +185,7 @@
      the 14-item menu; this fills it at parse time. It must run BEFORE assets/hub.js, because
      hub.js binds its click handlers to these items when it parses (it does not delegate). */
   try {
-    var NAV_HTML = "<a class=\"navLink\" href=\"/\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5\"></path></svg><span style=\"flex:1\">الرئيسية</span></a><a class=\"navLink\" href=\"/group-a.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M12 3v18M7 7.5c0-1.4 2.2-2.5 5-2.5s5 1.1 5 2.5S14.8 10 12 10 7 11.1 7 12.5 9.2 15 12 15s5 1.1 5 2.5S14.8 20 12 20\"></path></svg><span style=\"flex:1\">المجموعة أ</span></a><a class=\"navLink\" href=\"/group-b.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M4 5.5h16v11H8.5L4 20.5z\"></path></svg><span style=\"flex:1\">المجموعة ب</span></a><a class=\"navLink\" href=\"/publish.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M12 16V4M7.5 8.5 12 4l4.5 4.5M4 20h16\"></path></svg><span style=\"flex:1\">النشر</span></a><a class=\"navLink\" href=\"/more.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M5 12h.01M12 12h.01M19 12h.01\"></path></svg><span style=\"flex:1\">المزيد</span></a>";
+    var NAV_HTML = "<a class=\"navLink\" href=\"/\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5\"></path></svg><span style=\"flex:1\">الرئيسية</span></a><a class=\"navLink\" href=\"/group-a.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M12 3v18M7 7.5c0-1.4 2.2-2.5 5-2.5s5 1.1 5 2.5S14.8 10 12 10 7 11.1 7 12.5 9.2 15 12 15s5 1.1 5 2.5S14.8 20 12 20\"></path></svg><span style=\"flex:1\">المجموعة أ</span></a><a class=\"navLink\" href=\"/group-b.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M4 5.5h16v11H8.5L4 20.5z\"></path></svg><span style=\"flex:1\">المجموعة ب</span></a><a class=\"navLink\" href=\"/publish.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M12 16V4M7.5 8.5 12 4l4.5 4.5M4 20h16\"></path></svg><span style=\"flex:1\">النشر</span></a><a class=\"navLink\" href=\"/more.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M5 12h.01M12 12h.01M19 12h.01\"></path></svg><span style=\"flex:1\">المزيد</span></a><a class=\"navLink\" href=\"/library.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5zM8 7h7\"></path></svg><span style=\"flex:1\">المكتبة</span></a>";
     var fillNav = function () {
       var n = document.getElementById('mvNav');
       if (n) { if (!n.firstChild) n.innerHTML = NAV_HTML; return; }
@@ -224,7 +225,7 @@
 (function () {
   try { var s = document.getElementById('hSplash'); if (s && s.parentNode) s.parentNode.removeChild(s); } catch (e) {}
   try {
-    var P = ['/', '/group-a.html', '/group-b.html', '/publish.html', '/more.html'];
+    var P = ['/', '/group-a.html', '/group-b.html', '/publish.html', '/more.html', '/library.html'];
     for (var i = 0; i < P.length; i++) {
       if (document.querySelector('link[rel="prefetch"][href="' + P[i] + '"]')) continue;
       var l = document.createElement('link');
@@ -368,5 +369,19 @@
     }
     function mvCmStart() { try { if ((document.body.getAttribute('data-page') || '') !== 'comments') return; } catch (e) {} chk(); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mvCmStart); else mvCmStart();
+  } catch (e) {}
+})();
+
+/* 9) خط عربي مقروء على كل الصفحات (الخط القديم كان بيرجع لخط نسخ تقليدي على الموبايل) */
+(function () {
+  try {
+    var css = 'body,button,input,select,textarea,h1,h2,h3,h4,h5,p,span,a,b,small,div,li,td,th,label,summary{' +
+      'font-family:"IBM Plex Sans Arabic","Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif !important}' +
+      '@media(max-width:600px){body{font-size:15px;line-height:1.7}' +
+      '.h-nav span,.navItem span{font-size:13px}}';
+    var st = document.createElement('style');
+    st.id = 'mvFont';
+    st.appendChild(document.createTextNode(css));
+    (document.head || document.documentElement).appendChild(st);
   } catch (e) {}
 })();
