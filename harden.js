@@ -378,11 +378,12 @@
     var css = 'body,button,input,select,textarea,h2,h3,h4,h5,p,span,a,b,small,div,li,td,th,label,summary{' +
       'font-family:"IBM Plex Sans Arabic","Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif !important}' +
       /* خط الثلث للعناوين الكبيرة بس: أصغر من ١٨px بيبقى صعب يتقري */
-      'h1,.kpi b,.cnt b,#mvPlat .mp-hero .n,.hero-brand h1{font-family:"LaylaThuluth","IBM Plex Sans Arabic",system-ui,sans-serif !important;font-weight:400 !important}' +
+      'h1,h2,h3,h4,h5{font-family:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif !important;font-weight:700 !important;line-height:1.5 !important;letter-spacing:0 !important}' +
+      'h2,h3,h4,h5{font-weight:600 !important}' +
+      '.kpi b,.cnt b,.mp-hero .n,.scard b,.srow b,.wrow b,.statcard b,#mvPlat .mp-hero .n{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif !important;font-variant-numeric:tabular-nums lining-nums !important;letter-spacing:0 !important}' +
       'html{-webkit-text-size-adjust:100%}' +
       'body{font-synthesis:none;letter-spacing:0;font-variant-numeric:tabular-nums lining-nums}' +
       'h1,h2,h3,h4,h5,span,a,b,button,.navItem,#mvTabBar{letter-spacing:0}' +
-      'h1,.kpi b,.cnt b,#mvPlat .mp-hero .n,.hero-brand h1{line-height:1.9 !important;padding-block:2px !important;overflow:visible !important}' +
       '#mvTabBar a{line-height:1.35 !important;padding:7px 2px !important;overflow:visible !important}' +
       '#mvTabBar span{line-height:1.35 !important;font-size:10.5px !important;overflow:visible !important;display:block}' +
       '@media(max-width:600px){body{font-size:15px;line-height:1.7}' +
