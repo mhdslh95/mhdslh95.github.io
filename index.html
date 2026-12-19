@@ -3,71 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الرئيسية — AI Robot Social Command Center</title>
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="design.css">
+<title>الرئيسية — لوحة مو</title>
+<meta name="theme-color" content="#050B18">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-
-<style>
-:root{--acc:#4A9BFF;--acc2:#1877F2;--line:rgba(74,155,255,.18);--mut:#8FA3BF;--card:linear-gradient(170deg,rgba(14,34,68,.75),rgba(8,20,44,.9))}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,255,.12),transparent 60%),#050B18;color:#EAF2FF;font-family:'Cairo',system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 34px}
-.top{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
-.top .mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(74,155,255,.12);border:1px solid var(--line);color:var(--acc);flex:0 0 auto}
-.top h1{margin:0;font-size:17px}
-.top p{margin:2px 0 0;font-size:11px;color:var(--mut)}
-.top .sp{flex:1}
-.chip{font-size:11px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut);display:inline-flex;align-items:center;gap:5px}
-.dot{width:7px;height:7px;border-radius:50%;background:#39D98A;box-shadow:0 0 8px #39D98A}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
-.kpi{border:1px solid var(--line);border-radius:16px;padding:11px 12px;background:var(--card)}
-.kpi i{display:block;color:var(--acc);margin-bottom:4px}
-.kpi b{display:block;font-size:21px;line-height:1.25}
-.kpi span{font-size:11px;color:var(--mut)}
-.sec{margin-top:12px}
-.sec h2{font-size:12px;color:var(--mut);margin:0 0 8px;font-weight:700}
-.card{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:12px}
-.vid{display:flex;gap:10px;align-items:center}
-.vid img{width:92px;height:52px;object-fit:cover;border-radius:10px;background:#0a1424;flex:0 0 auto}
-.vid .t{font-size:13px;line-height:1.5;margin:0}
-.vid .m{font-size:11px;color:var(--mut);margin:3px 0 0}
-.offices{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-.of{border:1px solid var(--line);border-radius:14px;background:rgba(8,20,44,.6);padding:9px 6px;text-align:center;text-decoration:none;color:#EAF2FF}
-.of b{display:block;font-size:11px}
-.of small{display:block;font-size:9px;color:var(--mut);margin-top:2px}
-.links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.ln{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;background:rgba(8,20,44,.6);padding:10px;text-decoration:none;color:#EAF2FF;font-size:12px}
-.ln svg{color:var(--acc);flex:0 0 auto}
-.alerts{font-size:12px;color:var(--mut)}
-.alerts b{color:#EAF2FF}
-@media(max-width:900px){
- .wrap{padding:10px 10px 26px}
- .kpis{grid-template-columns:1fr 1fr;gap:8px}
- .kpi b{font-size:19px}
- .offices{grid-template-columns:repeat(4,1fr);gap:6px}
- .links{grid-template-columns:1fr 1fr;gap:6px}
- .top h1{font-size:15px}
-}
-</style>
-
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
 <div class="wrap">
+
   <header class="top">
     <div class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/><path d="M9.5 17h5"/></svg></div>
-    <div><h1>الرئيسية</h1><p>ملخص كل حاجة في مكان واحد</p></div>
+    <div><h1>الرئيسية</h1><p>من هنا تدخل على اللي انت عايزه</p></div>
     <div class="sp"></div>
     <span class="chip"><span class="dot"></span> متصل</span>
-    
   </header>
 
-  <section class="kpis">
-    <div class="kpi"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></i><b id="kCh">—</b><span>قنوات متصلة</span></div>
-    <div class="kpi"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 3 3 4-6 6 8"/></svg></i><b id="kViews">—</b><span>مشاهدات</span></div>
-    <div class="kpi"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></i><b id="kTasks">—</b><span>مهام شغّالة</span></div>
-    <div class="kpi"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a5 5 0 0 1 5 5v3l2 3H5l2-3V9a5 5 0 0 1 5-5z"/><path d="M10 19h4"/></svg></i><b id="kAlerts">—</b><span>تنبيهات</span></div>
+  <section class="sec">
+    <h2>ابدأ من هنا</h2>
+    <div class="entry">
+      <a class="ecard a" href="group-a.html">
+        <span class="tag">المجموعة أ</span>
+        <h3>المجموعة الدينية</h3>
+        <p>يوتيوب @MOuhSalah95 · تيك توك @mouhsalah95 · صفحة الفيسبوك. اللي نزل النهاردة، المجدول، والفشل — كل حاجة لوحدها.</p>
+        <div class="go">افتح المجموعة ›</div>
+      </a>
+      <a class="ecard b" href="group-b.html">
+        <span class="tag">المجموعة ب</span>
+        <h3>«عندك مشكلة؟»</h3>
+        <p>يوتيوب @andakmoshkela · تيك توك @enggrz. مشاكل وحلول وتريند، منفصلة تمامًا عن الديني.</p>
+        <div class="go">افتح المجموعة ›</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>الأرقام</h2>
+    <div class="kpis">
+      <div class="kpi"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></i><b id="kCh">—</b><span>قنوات متصلة</span></div>
+      <div class="kpi"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 3 3 4-6 6 8"/></svg></i><b id="kViews">—</b><span>مشاهدات</span></div>
+      <div class="kpi"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></i><b id="kTasks">—</b><span>مهام شغّالة</span></div>
+      <div class="kpi"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a5 5 0 0 1 5 5v3l2 3H5l2-3V9a5 5 0 0 1 5-5z"/><path d="M10 19h4"/></svg></i><b id="kAlerts">—</b><span>تنبيهات</span></div>
+    </div>
   </section>
 
   <section class="sec">
@@ -78,29 +57,16 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
   </section>
 
   <section class="sec">
-    <h2>المكاتب السبعة</h2>
-    <div class="offices" id="offices"></div>
-  </section>
-
-  <section class="sec">
     <h2>تنبيهات</h2>
     <div class="card alerts" id="alertsBox">—</div>
   </section>
 
   <section class="sec">
-    <h2>الصفحات</h2>
-    <div class="links">
-      <a class="ln" href="offices.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 10h6M9 14h4"/></svg> المكاتب</a>
-      <a class="ln" href="https://ai-robot-social-command-center-tts2.onrender.com/agents"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 10h8M8 14h5"/><circle cx="12" cy="2.8" r="1"/></svg> مركز الوكلاء</a>
-      <a class="ln" href="platform-center.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 4 3 12 0 16"/></svg> المنصات</a>
-      <a class="ln" href="office.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg> المكتب</a>
-      <a class="ln" href="library.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="16" rx="2"/><rect x="13" y="4" width="7" height="10" rx="2"/></svg> المكتبة</a>
-      <a class="ln" href="more.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></svg> المزيد</a>
-    </div>
+    <h2>المكاتب السبعة</h2>
+    <div class="offices" id="offices"></div>
   </section>
-</div>
 
-  <section class="sec" id="mvSys">
+<section class="sec" id="mvSys">
     <h2>حالة النظام</h2>
     <div class="card" style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#8FA3BF">
       <span>آخر نشر: <b id="mvDep" style="color:#EAF2FF">—</b></span>
@@ -252,8 +218,7 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(74,155,25
   setInterval(render,15000);
 })();
 </script>
+</div>
+<script src="harden.js"></script>
 </body>
 </html>
-<script src="harden.js"></script>
-
-
