@@ -7,6 +7,15 @@
 <meta name="theme-color" content="#050B18">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="assets/app.css">
+<style>
+.tools{border:1px solid rgba(74,155,255,.18);border-radius:18px;background:linear-gradient(170deg,rgba(14,34,68,.55),rgba(8,20,44,.75));padding:2px 14px}
+.tools summary{cursor:pointer;list-style:none;font-size:12.5px;color:#8FA3BF;padding:12px 2px;display:flex;align-items:center;gap:8px}
+.tools summary::-webkit-details-marker{display:none}
+.tools summary::after{content:"›";margin-inline-start:auto;color:#4A9BFF;font-size:16px;transition:transform .15s}
+.tools[open] summary::after{transform:rotate(90deg)}
+.tools[open]{padding-bottom:14px}
+.tools .ln small{display:none}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -31,20 +40,12 @@
   </section>
 
   <section class="sec">
-    <h2>المكاتب</h2>
-    <div class="grid2">
-      <a class="ln" href="offices.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 10h6M9 14h4"/></svg><span class="tx"><b>المكاتب السبعة</b><small>كل مكتب وآخر مخرَج منه وتقييمه</small></span></a>
-      <a class="ln" href="office.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg><span class="tx"><b>المكتب</b><small>موديلات المكتب واسأل من هنا</small></span></a>
-    </div>
-  </section>
-
-  <section class="sec">
     <h2>النشر والجدولة</h2>
     <div class="grid2">
-      <a class="ln" href="calendar.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="tx"><b>تقويم النشر</b><small>إيه اللي نازل وإمتى</small></span></a>
-      <a class="ln" href="drafts.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20h16"/><path d="M14.5 5.5 18 9 9 18H5.5v-3.5z"/></svg><span class="tx"><b>المسودات</b><small>فيديوهات لسه ما نزلتش</small></span></a>
-      <a class="ln" href="ideas.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg><span class="tx"><b>مخزن الأفكار</b><small>أفكار محتوى مستنية</small></span></a>
-      <a class="ln" href="comments.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 12a7.5 7.5 0 0 1-7.5 7.5H8L4 22v-4.6A7.5 7.5 0 0 1 12.5 4.5 7.5 7.5 0 0 1 20 12z"/></svg><span class="tx"><b>التعليقات</b><small>اللي مستني رد</small></span></a>
+      <a class="ln" href="publish.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5M4 20h16"/></svg><span class="tx"><b>النشر</b><small>ارفع وجدول فيديو</small></span></a>
+      <a class="ln" href="manage.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 10h6M9 14h4"/></svg><span class="tx"><b>إدارة الفيديو</b><small>تعديل بيانات الفيديو</small></span></a>
+      <a class="ln" href="shorts.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="3" width="10" height="18" rx="3"/><path d="M11 8l4 4-4 4z"/></svg><span class="tx"><b>قص شورتات</b><small>تقطيع فيديو لشورت</small></span></a>
+      <a class="ln" href="captions.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 12h3M14 12h2"/></svg><span class="tx"><b>سبتايتل</b><small>نص على الفيديو</small></span></a>
     </div>
   </section>
 
@@ -53,21 +54,38 @@
     <div class="grid2">
       <a class="ln" href="report.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h4"/></svg><span class="tx"><b>تقرير شهري</b><small>أرقام الشهر في صفحة واحدة</small></span></a>
       <a class="ln" href="daily.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span class="tx"><b>ملخص اليوم</b><small>كل اللي حصل النهاردة</small></span></a>
-      <a class="ln" href="social.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 4 3 12 0 16"/></svg><span class="tx"><b>كل المنصات</b><small>مقارنة يوتيوب وتيك توك وفيسبوك</small></span></a>
-      <a class="ln" href="search.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="tx"><b>بحث</b><small>دوّر في كل المحتوى</small></span></a>
     </div>
   </section>
 
   <section class="sec">
-    <h2>الإعدادات والصيانة</h2>
+    <h2>الإعدادات</h2>
     <div class="grid2">
       <a class="ln" href="settings.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="tx"><b>الإعدادات</b><small>تثبيت اللوحة كتطبيق وباقي الإعدادات</small></span></a>
-      <a class="ln" href="backup.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7"/><path d="M4 7l8-4 8 4"/><path d="M12 12v6"/></svg><span class="tx"><b>نسخة احتياطية</b><small>حفظ واسترجاع</small></span></a>
-      <a class="ln" href="monitoring.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span class="tx"><b>مراقبة السيرفر</b><small>حالة الخدمات</small></span></a>
-      <a class="ln" href="status.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h4l2 5 4-10 2 5h6"/></svg><span class="tx"><b>فحص الاتصال</b><small>لو حاجة مش راضية تحمّل</small></span></a>
       <a class="ln" href="reset.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg><span class="tx"><b>تحديث الموقع</b><small>لو الصفحة بايتة عندك</small></span></a>
-      <a class="ln" href="https://ai-robot-social-command-center-tts2.onrender.com/agents"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 10h8M8 14h5"/><circle cx="12" cy="2.8" r="1"/></svg><span class="tx"><b>مركز الوكلاء</b><small>برّه اللوحة — على Render</small></span></a>
     </div>
+  </section>
+
+  <section class="sec">
+    <details class="tools">
+      <summary>أدوات إضافية</summary>
+      <div class="grid2" style="margin-top:10px">
+        <a class="ln" href="calendar.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="tx"><b>تقويم النشر</b></span></a>
+        <a class="ln" href="drafts.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20h16"/><path d="M14.5 5.5 18 9 9 18H5.5v-3.5z"/></svg><span class="tx"><b>المسودات</b></span></a>
+        <a class="ln" href="comments.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 12a7.5 7.5 0 0 1-7.5 7.5H8L4 22v-4.6A7.5 7.5 0 0 1 12.5 4.5 7.5 7.5 0 0 1 20 12z"/></svg><span class="tx"><b>التعليقات</b></span></a>
+        <a class="ln" href="ideas.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg><span class="tx"><b>مخزن الأفكار</b></span></a>
+        <a class="ln" href="offices.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 10h6M9 14h4"/></svg><span class="tx"><b>المكاتب السبعة</b></span></a>
+        <a class="ln" href="office.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg><span class="tx"><b>المكتب</b></span></a>
+        <a class="ln" href="social.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 4 3 12 0 16"/></svg><span class="tx"><b>كل المنصات</b></span></a>
+        <a class="ln" href="search.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="tx"><b>بحث</b></span></a>
+        <a class="ln" href="monitoring.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span class="tx"><b>مراقبة السيرفر</b></span></a>
+        <a class="ln" href="backup.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7"/><path d="M4 7l8-4 8 4"/><path d="M12 12v6"/></svg><span class="tx"><b>نسخة احتياطية</b></span></a>
+        <a class="ln" href="status.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h4l2 5 4-10 2 5h6"/></svg><span class="tx"><b>فحص الاتصال</b></span></a>
+        <a class="ln" href="similar.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M4 19c.8-2.6 2.6-4 5-4s4.2 1.4 5 4"/></svg><span class="tx"><b>قنوات شبهه</b></span></a>
+        <a class="ln" href="addvideo.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg><span class="tx"><b>إضافة فيديو</b></span></a>
+        <a class="ln" href="suggest.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3M5 8l2 2M19 8l-2 2"/><rect x="5" y="12" width="14" height="8" rx="3"/></svg><span class="tx"><b>اقتراحات العنوان</b></span></a>
+        <a class="ln" href="https://ai-robot-social-command-center-tts2.onrender.com/agents"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 10h8M8 14h5"/><circle cx="12" cy="2.8" r="1"/></svg><span class="tx"><b>مركز الوكلاء</b></span></a>
+      </div>
+    </details>
   </section>
 
   <footer class="foot">لو محتاج حاجة مش هنا، قولها وأنا أضيفها في نفس المكان ده.</footer>
