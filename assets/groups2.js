@@ -3,8 +3,8 @@
   'use strict';
   var W = 'https://mou-tv-publisher.mhdslh95.workers.dev';
   var GROUPS = {
-    a: { name: 'المجموعة الدينية', channelId: 'UCI3x0OaMS6ldInVmii7Uqag', yt: '@MOuhSalah95', tiktok: ['@mouhsalah95'], fb: true, fbPage: '1453768341158545', fbAcc: 'fb:page' },
-    b: { name: '«عندك مشكلة؟»', channelId: 'UCtSdIZh4bWckBBs4FK0V63A', yt: '@andakmoshkela', tiktok: ['@enggrz'], fb: true, fbPage: '1507521432448768', fbAcc: 'fb:page:b' }
+    a: { name: 'المجموعة الدينية', channelId: 'UCI3x0OaMS6ldInVmii7Uqag', yt: '@MOuhSalah95', tiktok: ['@mouhsalah95'], fb: true, fbPage: '1453768341158545', fbAcc: ['fb:page', 'fb:personal'] },
+    b: { name: '«عندك مشكلة؟»', channelId: 'UCtSdIZh4bWckBBs4FK0V63A', yt: '@andakmoshkela', tiktok: ['@enggrz'], fb: true, fbPage: '1507521432448768', fbAcc: ['fb:page:b'] }
   };
   var key = (window.GROUP_KEY === 'b') ? 'b' : 'a';
   var G = GROUPS[key];
@@ -24,7 +24,7 @@
   function isTiktok(x) { return String(x.platform) === 'tiktok'; }
   function belongsTt(x) {
     if (isTiktok(x)) return G.tiktok.indexOf(String(x.account || '')) !== -1;
-    if (String(x.platform) === 'facebook') { var fa = String(x.account || ''); if (!G.fb) return false; if (fa) return fa === G.fbAcc; return G.fbAcc === 'fb:page'; }
+    if (String(x.platform) === 'facebook') { if (!G.fb) return false; var fa = String(x.account || 'fb:page'); return G.fbAcc.indexOf(fa) !== -1; }
     return false;
   }
   function badge(p) {
