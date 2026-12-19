@@ -39,22 +39,204 @@
     </div>
   </section>
 
-  <section class="sec">
-    <h2>الأرقام</h2>
-    <div class="kpis">
-      <div class="kpi"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></i><b id="kCh">—</b><span>قنوات متصلة</span></div>
-      <div class="kpi"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 3 3 4-6 6 8"/></svg></i><b id="kViews">—</b><span>مشاهدات</span></div>
-      <div class="kpi"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></i><b id="kTasks">—</b><span>مهام شغّالة</span></div>
-      <div class="kpi"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a5 5 0 0 1 5 5v3l2 3H5l2-3V9a5 5 0 0 1 5-5z"/><path d="M10 19h4"/></svg></i><b id="kAlerts">—</b><span>تنبيهات</span></div>
+<style>
+#mvPlat{padding:0 14px 6px;font-family:Cairo,system-ui,sans-serif}
+#mvPlat .mp-hero{background:#08152f;border:1px solid #1c3158;border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+#mvPlat .mp-hero .t{font-size:15px;font-weight:700;color:#e6ecf8}
+#mvPlat .mp-hero .n{font-size:30px;font-weight:800;color:#4A9BFF;line-height:1.1;margin-top:4px}
+#mvPlat .mp-hero .s{font-size:12px;color:#9aa9c7;margin-top:2px}
+#mvPlat .mp-circle{width:92px;height:92px;border-radius:50%;border:2px solid rgba(74,155,255,.55);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,rgba(74,155,255,.22),rgba(74,155,255,.04));font-size:15px;font-weight:800;color:#4A9BFF;flex:0 0 auto;text-align:center;line-height:1.3;padding:6px;box-sizing:border-box}
+#mvPlat .mp-circle svg{width:56px;height:auto;display:block}
+#mvPlat .mp-chips{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+#mvPlat .mp-chip{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:12px;background:#0a1a38;border:1px solid #1c3158;color:#c7d0de;font-size:13px;cursor:pointer}
+#mvPlat .mp-chip.on{border-color:rgba(74,155,255,.6);background:rgba(74,155,255,.16);color:#4A9BFF;font-weight:700}
+#mvPlat .mp-dot{width:10px;height:10px;border-radius:50%}
+#mvPlat .mp-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
+#mvPlat .mp-head h3{font-size:15px;color:#e6ecf8;margin:0}
+#mvPlat .mp-pill{font-size:11px;color:#9aa9c7;border:1px solid #1c3158;border-radius:10px;padding:4px 10px;background:#0a1a38}
+#mvPlat .mp-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#mvPlat .mp-stat{background:#08152f;border:1px solid #1c3158;border-radius:14px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#mvPlat .mp-stat .v{font-size:22px;font-weight:800;color:#e6ecf8}
+#mvPlat .mp-stat .l{font-size:12px;color:#9aa9c7;margin-top:4px}
+#mvPlat .mp-stat .ic{color:#4A9BFF}
+#mvPlat .mp-post{background:#08152f;border:1px solid #1c3158;border-radius:14px;padding:12px;margin-bottom:12px}
+#mvPlat .mp-post .row{display:flex;gap:12px;align-items:flex-start}
+#mvPlat .mp-post .tx{flex:1;min-width:0}
+#mvPlat .mp-post .ti{font-size:13px;color:#e6ecf8;line-height:1.7}
+#mvPlat .mp-post .tm{font-size:11px;color:#9aa9c7;margin-top:6px}
+#mvPlat .mp-post img{width:78px;height:58px;object-fit:cover;border-radius:10px;border:1px solid #1c3158;flex:0 0 auto;background:#0a1a38}
+#mvPlat .mp-post .ft{display:flex;gap:16px;border-top:1px solid #14243f;margin-top:10px;padding-top:8px;font-size:12px;color:#9aa9c7}
+#mvPlat .mp-post .ft b{color:#e6ecf8;font-weight:600}
+#mvPlat .mp-note{color:#9aa9c7;font-size:13px;line-height:1.9;text-align:center;padding:16px;border:1px dashed rgba(74,155,255,.3);border-radius:12px;background:rgba(74,155,255,.05)}
+#mvPlat .mp-src{font-size:11px;color:#7d8caa;line-height:1.8;margin-top:10px;text-align:center}
+#mvPlat .mp-why{font-size:11px;color:#8ea0c0;line-height:1.8;margin-top:8px;text-align:center}
+#mvPlat .mp-ch{display:none;flex-direction:column;gap:10px;margin-top:12px}
+#mvPlat .mp-chrow{background:#08152f;border:1px solid #1c3158;border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#mvPlat .mp-chrow .nm{font-size:13px;font-weight:700;color:#e6ecf8;line-height:1.6}
+#mvPlat .mp-chrow .fig{display:flex;gap:16px;font-size:11px;color:#9aa9c7;text-align:center}
+#mvPlat .mp-chrow .fig b{display:block;color:#e6ecf8;font-weight:800;font-size:15px;margin-top:2px}
+</style>
+<section id="mvPlat" aria-label="المنصات">
+  <div class="mp-hero">
+    <div>
+      <div class="t" id="mpTitle">حساباتك الاجتماعية</div>
+      <div class="n" id="mpFollowers">غير متاح</div>
+      <div class="s" id="mpFollowersLabel">المتابعين</div>
     </div>
-  </section>
-
-  <section class="sec">
-    <h2>آخر فيديو نزل</h2>
-    <div class="card vid" id="lastVid">
-      <div class="t" style="color:#8FA3BF">بنجيب آخر فيديو…</div>
+    <div class="mp-circle" id="mpCircle" role="img" aria-label="YouTube">—</div>
+  </div>
+  <div class="mp-chips" id="mpChips"></div>
+  <div class="mp-head"><h3>نظرة عامة</h3><span class="mp-pill" id="mpScope">أرقام المنصة الحالية</span></div>
+  <div class="mp-two">
+    <div class="mp-stat">
+      <div><div class="v" id="mpViews">غير متاح</div><div class="l" id="mpViewsLabel">المشاهدات</div></div>
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
     </div>
-  </section>
+    <div class="mp-stat">
+      <div><div class="v" id="mpSecond">غير متاح</div><div class="l" id="mpSecondLabel">التفاعل</div></div>
+      <div class="ic" id="mpIcon2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2A5 5 0 0 0 3.2 8.6c0 4 6.4 8 8.8 9.9 2.4-1.9 8.8-5.9 8.8-9.9z"/></svg></div>
+    </div>
+  </div>
+  <div class="mp-ch" id="mpChannels"></div>
+  <div class="mp-why" id="mpWhy"></div>
+  <div class="mp-head"><h3>أحدث المحتوى المنشور</h3><span class="mp-pill" id="mpCount">—</span></div>
+  <div id="mpPosts"></div>
+  <div class="mp-src" id="mpSrc"></div>
+</section>
+<script src="assets/platform-data.js"></script>
+<script>
+(function(){
+  var W='https://mou-tv-publisher.mhdslh95.workers.dev';
+  var NA='غير متاح';
+  var ICO_CLOCK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', ICO_HEART='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2A5 5 0 0 0 3.2 8.6c0 4 6.4 8 8.8 9.9 2.4-1.9 8.8-5.9 8.8-9.9z"/></svg>';
+  var TT_FEED='https://tiktok-data.surge.sh/data.json';
+  var PLAT=[{k:'youtube',n:'YouTube',c:'#FF0033'},{k:'facebook',n:'Facebook',c:'#1877F2'},{k:'tiktok',n:'TikTok',c:'#22E0D6'}];
+  var ICO_FB='<svg viewBox="0 0 100 100" role="img" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="50" fill="#0866FF"/><path fill="#fff" d="M48 100C44.8 99.9 41.4 99.4 38.4 98.7L38 98.6L37.9 81.9L37.9 65.3L32.8 65.3L27.6 65.3L27.6 57.7L27.6 50L32.8 50L37.9 50L37.9 45.4C38 41.1 38 40.5 38.1 39C39 29.4 43 23.3 50.2 20.5C52.7 19.5 55.3 18.9 58.9 18.6C59.8 18.6 63.3 18.5 64.4 18.6C66.3 18.7 68.4 18.9 70.2 19.2C71.1 19.3 72.6 19.6 73 19.7L73.2 19.7L73.2 26.7L73.2 33.6L72.8 33.6C70.7 33.4 66.6 33.4 65.3 33.5C59.5 34 56.9 36.5 56.2 41.8C56.1 42.9 56 44.4 56.1 47.2L56.1 50L64.2 50C72 50 72.4 50.1 72.4 50.1C72.4 50.2 71.8 53.6 71 57.7L69.6 65.2L62.8 65.3L56.1 65.3L56.1 82.5L56.1 99.7L55.9 99.7C55.9 99.7 55.5 99.7 55.1 99.8C52.6 100 50.3 100.1 48 100Z"/></svg>';
+  var ICO_YT='<svg viewBox="0 0 100 69.3" role="img" aria-hidden="true" focusable="false"><path fill="#FF0033" d="M19.6 69.2C12 68.5 9.2 67.7 6.5 65.6C3.1 62.9 2 59.8 0.9 50.3C-0.5 37.2 -0.2 24.9 1.8 13.2C2.9 7.1 5.2 4.2 10.5 2.2C15 0.5 30.7 -0.2 56 0.2C77.8 0.5 86.1 1 90.5 2.1C92.6 2.7 96.9 6.4 97.7 8.4C99.9 14 100.2 16.6 100.2 33.4C100.3 52.6 99.7 58.5 97 62.4C92.5 69.1 86.8 69.9 50 69.8C36.2 69.7 22.6 69.5 19.6 69.2ZM48.6 45.7C52.7 43.3 56 41.1 56 40.8C56 40.5 55.6 40.6 55.1 41C54 41.9 52.3 42.9 50 44.1C49.2 44.5 47.4 45.5 46.1 46.4C44.8 47.3 43.1 48.2 42.3 48.5L41 48.9L41 35C41 27.3 41.2 21.1 41.5 21.1C41.7 21.1 43.5 22 45.4 23.2C47.4 24.4 49.1 25.3 49.4 25.3C49.6 25.3 50.5 25.8 51.3 26.4C53.3 27.9 62.7 32.9 61 31.5C60.3 30.9 58.4 29.7 56.8 28.9C55.2 28.1 52.2 26.4 50 25.1C42.4 20.5 40.8 19.7 40.4 20.4C40.1 20.9 40 46.6 40.3 49.5C40.4 50.3 40.9 50.1 48.6 45.7ZM60.8 38.6C61.7 37.9 62.6 37.4 63 37.3C63.3 37.3 64.2 36.8 65.1 36.1L66.6 34.9L65.1 33.7C64.2 33.1 63.3 32.6 63 32.6C62.6 32.6 63 33 63.7 33.5C64.5 34.1 65.1 34.7 65.1 35C65.1 35.2 63.6 36.3 61.7 37.3C58.7 39 57.8 39.8 58.9 39.7C59.1 39.7 60 39.2 60.8 38.6Z"/>'
+    +'<path fill="#fff" d="M41 35C41 27.3 41.1 21.1 41.3 21.1C41.7 21.1 44.9 22.8 48.9 25.2C50.5 26.1 54.2 28.2 57.3 29.9C60.4 31.7 63.5 33.5 64.2 34C65.3 35 65.3 35 64.2 35.7C58.9 39.2 56 40.9 56 40.6C56 40.4 55.6 40.6 55.1 41C54 41.9 52.3 42.9 50 44.1C49.2 44.5 47.4 45.5 46.1 46.4C44.8 47.3 43.1 48.2 42.3 48.5L41 48.9L41 35Z"/></svg>';
+  var ICO_TT='<svg viewBox="0 0 100 113.2" role="img" aria-hidden="true" focusable="false"><path fill="#25F4EE" d="M13.6 101.5C7.2 96.7 2.6 89.4 0.9 81.5C0.1 78.1 -0.1 73.2 0.3 69.8C1.9 58.3 9.1 48.3 19.5 43.3C22.7 41.7 25.9 40.7 29.3 40.2C31 39.9 36.8 39.8 38.4 40L39.2 40.2L39.2 42.4L39.2 44.5L37.7 44.6C29.1 45.2 21 48.9 15 55.2C10.3 60.2 7.2 66.3 6 73.2C5.5 75.6 5.4 80.4 5.8 83C6.6 89.8 9.4 96.2 13.6 101.1C14.2 101.7 14.6 102.2 14.5 102.2C14.5 102.2 14.1 101.9 13.6 101.5ZM38.5 94.5C34.7 94.1 31.1 92.3 28.5 89.6C27.2 88.1 27.2 88 28.5 88.6C32.6 90.3 37.3 90.2 41.4 88.1C45 86.3 47.8 83.1 49.2 79.3C50.1 76.7 50 79.4 50 37.8L50 0L59.4 0L68.9 0L68.9 1.1C68.9 1.8 69 2.8 69.1 3.5L69.3 4.7L62.4 4.7C58.6 4.7 55.5 4.7 55.5 4.8C55.5 4.8 55.5 22 55.4 43.1L55.3 81.5L55 82.8C54.2 85.6 52.8 88.1 50.6 90.1C48.4 92.3 45.9 93.6 42.9 94.2C41.8 94.4 39.5 94.6 38.5 94.5ZM93.2 29.7C88.7 28.4 84.6 25.9 81.3 22.5L80.6 21.8L81.2 22.1C82.5 22.9 85.3 24.2 86.7 24.6C88.7 25.3 90.5 25.7 92.8 25.9L94.7 26L94.7 28.1C94.7 29.2 94.7 30.1 94.7 30.1C94.7 30.1 94 29.9 93.2 29.7Z"/>'
+    +'<path fill="#FE2C55" d="M36.7 113.2C28.7 112.4 21.6 109.1 15.9 103.6L14.7 102.4L15.8 103.1C17.3 104.1 20.2 105.6 21.9 106.2C35 111.3 49.7 108 59.4 97.9C64.4 92.7 67.4 86.2 68.6 78.7C68.8 77.3 68.8 75.2 68.9 56.8L68.9 36.5L70.6 37.6C77 41.8 84.9 44.3 92.7 44.7L94.7 44.8L94.7 37.5C94.7 33.4 94.8 30.1 94.8 30.1C94.9 30.1 95.5 30.2 96.1 30.3C96.8 30.5 98 30.6 98.8 30.6L100.1 30.7L100.1 40.1L100.1 49.5L98.1 49.4C93.5 49.2 89 48.3 84.5 46.7C82.3 45.8 78 43.7 76 42.4L74.3 41.3L74.3 60.5C74.3 72.6 74.3 80.5 74.2 81.6C73.5 89.8 70.2 97.1 64.5 103C59.1 108.4 52.4 111.9 44.7 113C43 113.2 38.3 113.4 36.7 113.2ZM25.9 87.2C24.5 86.3 22.5 84.3 21.5 82.9C18.5 78.3 18 72.5 20.3 67.7C22.6 62.9 26.8 59.7 32.1 58.8C33.8 58.5 36.2 58.6 37.9 59C38.5 59.2 39.1 59.3 39.1 59.3C39.1 59.3 39.2 56 39.2 51.9L39.2 44.5L41.3 44.6C42.4 44.7 43.7 44.8 44 44.8L44.6 44.9L44.6 54.5L44.6 64.1L44.2 64C38.2 62.4 32.7 64 28.6 68.3C23.8 73.4 22.9 81 26.5 86.9C26.8 87.4 27.1 87.8 27 87.9C27 87.9 26.5 87.6 25.9 87.2ZM79.2 20.7C77.7 19.6 75.2 17.1 74 15.5C72.1 12.9 70.5 9.7 69.7 6.6C69.5 5.8 69.3 5 69.3 4.9C69.3 4.8 69.9 4.7 71.8 4.7L74.3 4.7L74.3 6.4C74.6 11.5 76.7 17 80 21C80.3 21.4 80.6 21.7 80.5 21.7C80.5 21.7 79.9 21.3 79.2 20.7Z"/>'
+    +'<path fill="#fff" d="M32.1 108.5C26.6 108 22.9 107 18.7 104.7C15.9 103.3 14.8 102.5 13.6 101.1C9.2 95.9 6.6 89.8 5.8 83C5.4 80.4 5.5 75.6 6 73.2C7.2 66.3 10.3 60.2 15 55.2C21 48.9 29.1 45.2 37.7 44.6L39.2 44.5L39.2 51.9C39.2 56 39.1 59.3 39.1 59.3C39.1 59.3 38.5 59.2 37.9 59C32.8 57.8 27.2 59.4 23.4 63.2C20.7 66 19.1 69.6 18.9 73.5C18.8 77 19.6 80 21.5 82.9C22.5 84.3 24.7 86.4 26 87.2C26.5 87.6 27.2 88.1 27.5 88.4C29.6 90.8 30.8 91.8 32.7 92.7C35.1 94 37.2 94.5 39.9 94.5C44.1 94.5 47.6 93.1 50.6 90.1C52.8 88.1 54.2 85.6 55 82.8L55.3 81.5L55.4 43.1C55.5 22 55.5 4.8 55.5 4.8C55.5 4.7 58.6 4.7 62.4 4.7L69.2 4.7L69.7 6.4C70.5 9.6 72 12.8 74 15.5C75.2 17.1 77.9 19.8 79.4 20.9C80.1 21.3 80.9 22.1 81.3 22.5C84.5 25.8 88.8 28.5 93.2 29.7L94.7 30.1L94.7 37.4L94.7 44.8L92.7 44.7C84.9 44.3 77 41.8 70.6 37.6L68.9 36.5L68.9 56.8C68.8 78.8 68.8 78 68 81.7C67.3 84.9 65.6 89.1 63.9 92C58.8 100.5 50 106.5 40.2 108.1C37.8 108.5 34.1 108.7 32.1 108.5Z"/></svg>';
+  var BRAND_ICO={facebook:ICO_FB,youtube:ICO_YT,tiktok:ICO_TT};
+  var CH=[], ITEMS=[], FB=null, TT=null, TTQ=null, cur='youtube';
+  function get(p){ return fetch(W+p,{credentials:'include'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+  function bdi(v){ return '<bdi dir="ltr">'+v+'</bdi>'; }
+  function num(v){ if(v==null||isNaN(v)) return NA; return bdi(Number(v).toLocaleString('en-US')); }
+  function ago(iso){ if(!iso) return ''; var d=(Date.now()-new Date(iso).getTime())/60000; if(d<1) return 'الآن'; if(d<60) return 'قبل '+Math.round(d)+' دقيقة'; if(d<1440) return 'قبل '+Math.round(d/60)+' ساعة'; return 'قبل '+Math.round(d/1440)+' يوم'; }
+  function platOf(){ for(var i=0;i<PLAT.length;i++){ if(PLAT[i].k===cur) return PLAT[i]; } return PLAT[0]; }
+  function sum(arr,key){ var s=0,any=false; arr.forEach(function(x){ if(x&&x[key]!=null&&isFinite(Number(x[key]))){ s+=Number(x[key]); any=true; } }); return any?s:null; }
+  function ttItems(){ return TT&&TT.videos?TT.videos.filter(function(v){ return String(v.platform||'tiktok').toLowerCase()!=='youtube'; }):[]; }
+  function render(){
+    var p=platOf();
+    var chBox=document.getElementById('mpChannels'), twoBox=document.querySelector('#mvPlat .mp-two');
+    chBox.style.display='none'; chBox.innerHTML=''; twoBox.style.display='';
+    var mpc=document.getElementById('mpCircle');
+    if(BRAND_ICO[p.k]){ mpc.innerHTML=BRAND_ICO[p.k]; mpc.setAttribute('aria-label',p.n); }
+    else { mpc.textContent=p.n; }
+    document.getElementById('mpScope').textContent='أرقام '+p.n+' الحالية';
+    document.getElementById('mpFollowersLabel').textContent=(p.k==='tiktok')?'حسابين على تيك توك':((p.k==='youtube')?'قنوات YouTube مربوطة':('متابعين '+p.n));
+    var viewsLabel='المشاهدات على '+p.n;
+    var fol=null, views=null, second=null, secondLabel='التفاعل', posts=[], count=null, note='', src='', why='';
+    if(p.k==='youtube'){
+      var chs=CH.filter(function(c){ return String(c.source||'').toLowerCase()==='youtube'; });
+      var ids=chs.map(function(c){ return c.id; });
+      posts=ITEMS.filter(function(it){ return ids.indexOf(it.channelId)>=0; }).map(function(it){
+        return {title:it.title,thumb:it.thumb,at:it.publishedAt,views:it.views,likes:it.likes,comments:it.comments};
+      });
+      fol=chs.length?chs.length:null;
+      twoBox.style.display='none';
+      if(chs.length){
+        chBox.style.display='flex';
+        chBox.innerHTML=chs.map(function(c){
+          return '<div class="mp-chrow"><div class="nm">'+(c.name||c.title||c.id||'قناة')+'</div>'
+            +'<div class="fig"><span>متابعين<b>'+num(c.subs)+'</b></span><span>مشاهدات<b>'+num(c.views)+'</b></span></div></div>';
+        }).join('');
+      }
+      secondLabel='مدة المشاهدة (بالساعات)';
+      count=posts.length?posts.length:null;
+      why='مدة المشاهدة (بالساعات) مش موجودة في بيانات الـAPI بتاعتنا، فمش معروضة.';
+      if(!chs.length) note='مفيش قناة YouTube مربوطة على اللوحة، فالأرقام مش معروضة.';
+      src='المصدر: /api/channels و /api/mine';
+    } else if(p.k==='facebook'){
+      if(FB&&FB.ok){ fol=(FB.followers==null?null:FB.followers); views=(FB.views==null?null:FB.views);
+        viewsLabel='مشاهدات وسائط الصفحة — الفترة غير محددة من المصدر';
+        if(FB.engagement!=null){ second=FB.engagement; secondLabel='التفاعل — آخر 30 يوم'; } else { secondLabel='التفاعل — غير متاح'; }
+        var fbp=(TTQ||[]).filter(function(x){ return String(x.platform)==='facebook' && x.api && x.url; })
+          .sort(function(a,b){ return String(b.createdAt||'').localeCompare(String(a.createdAt||'')); });
+        posts=fbp.map(function(x){ return {title:(x.title||'ريل منشور من الداشبورد'),at:x.createdAt,link:'https://www.facebook.com'+x.url}; });
+        count=posts.length||null;
+        note='دي المنشورات اللي اتنشرت من الداشبورد على فيسبوك بس، مش قائمة الصفحة الكاملة.';
+        why='منشورات الصفحة نفسها مش راجعة من ميتا: الـAPI بيرفض طلب الفيد بكود 10.';
+        src='المصدر: /api/fb/stats و /api/tt — صفحة '+(FB.pageName||'')+(FB.notes&&FB.notes.length?' · '+FB.notes.join(' · '):'');
+      } else { note='مش قادرين نجيب أرقام Facebook دلوقتي.'; }
+    } else {
+      var vs=ttItems();
+      fol=null; views=null; second=null;
+      viewsLabel='المتابعون (غير متاح عبر API)';
+      secondLabel='التفاعل';
+      posts=vs.slice().sort(function(a,b){ return String(b.postedISO||'').localeCompare(String(a.postedISO||'')); }).map(function(v){
+        return {title:(v.caption||'').slice(0,90),thumb:v.thumb,at:v.postedISO,views:v.views,likes:v.likes,comments:v.comments};
+      });
+      count=posts.length?posts.length:null;
+      if(!TT) note='مش قادرين نجيب فيد TikTok دلوقتي.';
+      else if(!vs.length) note='الفيد موجود بس مفيش فيديوهات TikTok فيه.';
+      why='بيانات المتابعين والتفاعل غير متاحة من واجهة TikTok المتصلة؛ لن نعرض أرقامًا ثابتة أو قديمة.';
+      var accMap={};
+      vs.forEach(function(v){ var a=String(v.account||'-'); if(!accMap[a]) accMap[a]={n:0,v:0,any:false}; accMap[a].n++; if(v.views!=null&&isFinite(Number(v.views))){accMap[a].v+=Number(v.views);accMap[a].any=true;} });
+      var accKeys=Object.keys(accMap);
+      if(accKeys.length){
+        chBox.style.display='flex';
+        chBox.innerHTML=accKeys.map(function(a){
+          return '<div class="mp-chrow"><div class="nm">'+a+'</div><div class="fig"><span>فيديوهات<b>'+num(accMap[a].n)+'</b></span><span>مشاهدات<b>'+(accMap[a].any?num(accMap[a].v):'—')+'</b></span></div></div>';
+        }).join('');
+      }
+      src='المصدر: فيد TikTok Studio — حسب آخر تحديث للفيد: '+(TT&&TT.updated?TT.updated:'غير معروف');
+    }
+    document.getElementById('mpWhy').textContent=why;
+    document.getElementById('mpViewsLabel').innerHTML=viewsLabel;
+    document.getElementById('mpFollowers').innerHTML=fol==null?NA:num(fol);
+    document.getElementById('mpViews').innerHTML=views==null?NA:num(views);
+    document.getElementById('mpSecond').innerHTML=second==null?NA:num(second);
+    document.getElementById('mpSecondLabel').innerHTML=secondLabel;
+    document.getElementById('mpIcon2').innerHTML=(p.k==='youtube')?ICO_CLOCK:ICO_HEART;
+    document.getElementById('mpCount').innerHTML=count==null?NA:(bdi(count)+' منشور');
+    document.getElementById('mpSrc').innerHTML=src;
+    var box=document.getElementById('mpPosts');
+    if(!posts.length){ box.innerHTML='<div class="mp-note">'+(note||'مفيش محتوى منشور راجع من '+p.n+' دلوقتي.')+'</div>'; return; }
+    box.innerHTML=posts.slice(0,5).map(function(it){
+      if(it.link){ return '<div class="mp-post"><div class="row"><div class="tx"><div class="ti">'+(it.title||'')+'</div><div class="tm">'+ago(it.at)+' · <a href="'+it.link+'" target="_blank" rel="noopener" style="color:#4A9BFF">افتح البوست</a></div></div></div></div>'; }
+      return '<div class="mp-post"><div class="row"><div class="tx"><div class="ti">'+(it.title||'')+'</div><div class="tm">'+ago(it.at)+'</div></div>'+
+        (it.thumb?'<img src="'+it.thumb+'" alt="" loading="lazy">':'')+'</div>'+
+        '<div class="ft"><span>مشاهدات <b>'+num(it.views)+'</b></span><span>لايكات <b>'+num(it.likes)+'</b></span><span>تعليقات <b>'+num(it.comments)+'</b></span></div></div>';
+    }).join('')+(note?'<div class="mp-src">'+note+'</div>':'');
+  }
+  var chips=document.getElementById('mpChips');
+  PLAT.forEach(function(p,i){
+    var b=document.createElement('div'); b.className='mp-chip'+(i===0?' on':''); b.setAttribute('data-k',p.k);
+    b.innerHTML='<span class="mp-dot" style="background:'+p.c+'"></span>'+p.n;
+    b.addEventListener('click',function(){ var all=chips.querySelectorAll('.mp-chip'); for(var k=0;k<all.length;k++) all[k].className='mp-chip'; b.className='mp-chip on'; cur=p.k; render(); });
+    chips.appendChild(b);
+  });
+  function hideOld(){
+    var st=document.querySelector('section.stats'); if(st&&st.parentNode) st.style.display='none';
+    var cards=document.querySelectorAll('.pcard'); if(cards.length&&cards[0].parentNode) cards[0].parentNode.style.display='none';
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',hideOld); else hideOld();
+  render();
+  Promise.all([
+    window.PlatformData.load({refresh:true}),
+    window.PlatformData.loadTikTokFeed().catch(function(){ return null; })
+  ]).then(function(results){
+    var snapshot=results[0];
+    CH=snapshot.channels||[];
+    ITEMS=snapshot.posts||[];
+    FB=snapshot.facebookStats||null;
+    TT=results[1];
+    TTQ=snapshot.tiktokQueue||[];
+    render();
+  }).catch(function(){ render(); });
+})();
+</script>
 
   <section class="sec">
     <h2>تنبيهات</h2>
@@ -97,7 +279,7 @@
 
 
 
-<script src="assets/platform-data.js"></script>
+
 <script>
 (function(){
   'use strict';
@@ -128,27 +310,8 @@
     }
     var kt=document.getElementById('kTasks'); if(kt) kt.innerHTML=bdi(run);
   }
-  function load(){
-    window.PlatformData.load({refresh:true}).then(function(d){
-      var ch=d.channels||[],items=d.posts||[],alerts=d.alerts||[];
-      document.getElementById('kCh').innerHTML=num(ch.length);
-      var v=0,any=false;ch.forEach(function(x){if(x.views!=null){v+=Number(x.views)||0;any=true;}});
-      document.getElementById('kViews').innerHTML=any?num(v):NA;
-      var it=items[0],box=document.getElementById('lastVid');
-      if(!it){box.innerHTML='<div class="t" style="color:#8FA3BF">'+NA+'</div>';}
-      else{box.innerHTML=(it.thumb?'<img src="'+it.thumb+'" alt="">':'')+'<div><p class="t">'+(it.title||'')+'</p><p class="m">'+bdi((it.publishedAt||'').slice(0,10))+' · '+num(it.views)+' مشاهدة · '+num(it.likes)+' لايك</p></div>';}
-      var count=Array.isArray(alerts)?alerts.length:0;
-      document.getElementById('kAlerts').innerHTML=num(count);
-      document.getElementById('alertsBox').innerHTML=count?('<b>'+bdi(count)+'</b> تنبيه في الانتظار'):'مفيش تنبيهات';
-    }).catch(function(){
-      ['kCh','kViews','kAlerts'].forEach(function(id){document.getElementById(id).textContent=NA;});
-      document.getElementById('lastVid').textContent=NA;
-      document.getElementById('alertsBox').textContent=NA;
-    });
-    get('/api/offices').then(paintOffices).catch(function(){var kt=document.getElementById('kTasks');if(kt)kt.textContent=NA;});
-  }
-  offices(); load();
-  setInterval(load,60000);
+  offices();
+
 })();
 </script>
 
