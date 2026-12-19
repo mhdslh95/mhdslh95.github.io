@@ -128,26 +128,79 @@
   }
   window.mvScrub = scrub;
 
-  /* 5) one fixed bottom tab bar on every page: home / library / publish / center / more.
-     Rendered here so every page has the same bar in the same place. The page's own bar, if
-     it has one, is hidden; the floating back button is gone because the bar replaces it. */
+  /* 5) نظام أيقونات موحّد + شريط تبويبات واحد ثابت أسفل كل صفحة.
+     أيقونات Lucide بس (خط 1.75، بدون إيموجي): التبويبات 18px، السايدبار 20px،
+     الأزرار 16px، كروت الإحصائيات 22–24px. */
   try {
+    var ICONS = {
+      home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+      groupA: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+      groupB: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.1 9.3a3 3 0 0 1 5.8.9c0 2-3 2.4-3 3.6"/><path d="M12 17h.01"/>',
+      publish: '<path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
+      more: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+      library: '<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>'
+    };
     var TABS = [
-      { href: '/', label: '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629', icon: 'M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5' },
-      { href: '/group-a.html', label: '\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0623', icon: 'M12 3v18M7 7.5c0-1.4 2.2-2.5 5-2.5s5 1.1 5 2.5S14.8 10 12 10 7 11.1 7 12.5 9.2 15 12 15s5 1.1 5 2.5S14.8 20 12 20' },
-      { href: '/group-b.html', label: '\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0628', icon: 'M4 5.5h16v11H8.5L4 20.5z' },
-      { href: '/publish.html', label: '\u0627\u0644\u0646\u0634\u0631', icon: 'M12 16V4M7.5 8.5 12 4l4.5 4.5M4 20h16' },
-      { href: '/more.html', label: '\u0627\u0644\u0645\u0632\u064a\u062f', icon: 'M5 12h.01M12 12h.01M19 12h.01' },
-      { href: '/library.html', label: '\u0627\u0644\u0645\u0643\u062a\u0628\u0629', icon: 'M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5zM8 7h7' }
+      { key: 'home', href: '/', label: '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629' },
+      { key: 'groupA', href: '/group-a.html', label: '\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0623' },
+      { key: 'groupB', href: '/group-b.html', label: '\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0628' },
+      { key: 'publish', href: '/publish.html', label: '\u0627\u0644\u0646\u0634\u0631' },
+      { key: 'more', href: '/more.html', label: '\u0627\u0644\u0645\u0632\u064a\u062f' },
+      { key: 'library', href: '/library.html', label: '\u0627\u0644\u0645\u0643\u062a\u0628\u0629' }
     ];
-    var barCss = 'position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:stretch;' +
-      'height:64px;background:rgba(6,17,43,.97);border-top:1px solid rgba(74,155,255,.22);z-index:99998;padding:0 2px;' +
-      'box-shadow:0 -6px 18px rgba(0,0,0,.35);font-family:Cairo,system-ui,sans-serif';
-    var tabCss = 'flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;' +
-      'text-decoration:none;font-size:10.5px;font-weight:600;color:#8FA3BF;padding:6px 2px;border-radius:12px;line-height:1';
-    var activeCss = 'color:#4A9BFF;background:rgba(74,155,255,.14)';
+    var ic = function (key, size, cls) {
+      return '<svg class="mv-ic' + (cls ? ' ' + cls : '') + '" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" ' +
+        'fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" ' +
+        'aria-hidden="true" focusable="false">' + (ICONS[key] || ICONS.more) + '</svg>';
+    };
+    try { window.mvIcon = ic; } catch (e) {}
+
+    var css = [
+      ':root{--mv-t:180ms;--mv-ease:cubic-bezier(.4,0,.2,1)}',
+      '#mvTabBar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:stretch;gap:2px;',
+      '  height:64px;background:rgba(6,17,43,.97);border-top:1px solid rgba(74,155,255,.22);z-index:99998;',
+      '  padding:0 4px;box-shadow:0 -6px 18px rgba(0,0,0,.35);font-family:var(--font-body,Cairo,system-ui,sans-serif);',
+      '  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain}',
+      '#mvTabBar::-webkit-scrollbar{display:none}',
+      '.mv-tab{position:relative;flex:1 0 auto;min-width:58px;display:flex;flex-direction:column;align-items:center;',
+      '  justify-content:center;gap:3px;text-decoration:none;font-size:10.5px;font-weight:600;color:#8FA3BF;',
+      '  padding:6px 4px;border-radius:12px;line-height:1;transition:color var(--mv-t) var(--mv-ease),background var(--mv-t) var(--mv-ease),transform var(--mv-t) var(--mv-ease)}',
+      '.mv-tab .mv-ic{transition:transform var(--mv-t) var(--mv-ease),opacity var(--mv-t) var(--mv-ease)}',
+      '.mv-tab:hover{color:#C9D7EE;background:rgba(74,155,255,.08)}',
+      '.mv-tab:active{transform:scale(.96)}',
+      '.mv-tab:focus-visible{outline:2px solid rgba(74,155,255,.8);outline-offset:-2px}',
+      '.mv-tab[aria-current="page"]{color:#4A9BFF;background:rgba(74,155,255,.14)}',
+      '.mv-tab[aria-current="page"]::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);',
+      '  width:22px;height:2px;border-radius:0 0 2px 2px;background:#4A9BFF}',
+      '.mv-tab[aria-disabled="true"]{opacity:.45;pointer-events:none}',
+      '.mv-nav-link{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;',
+      '  text-decoration:none;font-size:12.5px;transition:background var(--mv-t) var(--mv-ease),color var(--mv-t) var(--mv-ease)}',
+      '.mv-nav-link .mv-ic{flex:0 0 20px}',
+      '.mv-nav-link:hover{background:rgba(74,155,255,.10);color:#E4ECFA}',
+      '.mv-nav-link:active{background:rgba(74,155,255,.16)}',
+      '.mv-nav-link:focus-visible{outline:2px solid rgba(74,155,255,.7);outline-offset:-2px}',
+      '.mv-nav-link[aria-current="page"]{color:#4A9BFF;background:rgba(74,155,255,.14);box-shadow:inset -3px 0 0 #4A9BFF}',
+      '.mv-nav-link[aria-disabled="true"]{opacity:.45;pointer-events:none}',
+      'body.mv-nav-collapsed .mv-nav-link{justify-content:center;padding:11px 0}',
+      'body.mv-nav-collapsed .mv-nav-link span{display:none}',
+      'body.mv-nav-collapsed .mv-nav-link{box-shadow:none}',
+      'body.mv-nav-collapsed .mv-nav-link[aria-current="page"]{box-shadow:inset -3px 0 0 #4A9BFF}',
+      '@media (prefers-reduced-motion: reduce){.mv-tab,.mv-tab .mv-ic,.mv-nav-link{transition:none}.mv-tab:active{transform:none}}'
+    ].join('\n');
+    var styleEl = document.getElementById('mvIconSystem');
+    if (!styleEl) {
+      styleEl = document.createElement('style');
+      styleEl.id = 'mvIconSystem';
+      (document.head || document.documentElement).appendChild(styleEl);
+    }
+    styleEl.textContent = css;
+
     var here = location.pathname.replace(/\/index\.html$/, '/');
     if (here === '') here = '/';
+    var isOn = function (href) {
+      return href === here || (href !== '/' && here.indexOf(href.replace('.html', '')) === 0);
+    };
+
     var buildBar = function () {
       var old = document.getElementById('hBottom') || document.querySelector('.h-bottom');
       if (old) old.style.display = 'none';
@@ -155,16 +208,15 @@
       var nav = document.createElement('nav');
       nav.id = 'mvTabBar';
       nav.setAttribute('aria-label', '\u0627\u0644\u062a\u0646\u0642\u0644 \u0627\u0644\u0633\u0631\u064a\u0639');
-      nav.style.cssText = barCss;
       for (var i = 0; i < TABS.length; i++) {
         var t = TABS[i];
         var a = document.createElement('a');
         a.href = t.href;
-        var isOn = (t.href === here) || (t.href !== '/' && here.indexOf(t.href.replace('.html', '')) === 0);
-        a.style.cssText = tabCss + (isOn ? ';' + activeCss : '');
-        if (isOn) a.setAttribute('aria-current', 'page');
-        var svg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + t.icon + '"></path></svg>';
-        a.innerHTML = svg + '<span>' + t.label + '</span>';
+        a.className = 'mv-tab';
+        a.title = t.label;
+        a.setAttribute('aria-label', t.label);
+        if (isOn(t.href)) a.setAttribute('aria-current', 'page');
+        a.innerHTML = ic(t.key, 18) + '<span>' + t.label + '</span>';
         nav.appendChild(a);
       }
       document.body.appendChild(nav);
@@ -185,7 +237,22 @@
      the 14-item menu; this fills it at parse time. It must run BEFORE assets/hub.js, because
      hub.js binds its click handlers to these items when it parses (it does not delegate). */
   try {
-    var NAV_HTML = "<a class=\"navLink\" href=\"/\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5\"></path></svg><span style=\"flex:1\">الرئيسية</span></a><a class=\"navLink\" href=\"/group-a.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M12 3v18M7 7.5c0-1.4 2.2-2.5 5-2.5s5 1.1 5 2.5S14.8 10 12 10 7 11.1 7 12.5 9.2 15 12 15s5 1.1 5 2.5S14.8 20 12 20\"></path></svg><span style=\"flex:1\">المجموعة أ</span></a><a class=\"navLink\" href=\"/group-b.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M4 5.5h16v11H8.5L4 20.5z\"></path></svg><span style=\"flex:1\">المجموعة ب</span></a><a class=\"navLink\" href=\"/publish.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M12 16V4M7.5 8.5 12 4l4.5 4.5M4 20h16\"></path></svg><span style=\"flex:1\">النشر</span></a><a class=\"navLink\" href=\"/more.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M5 12h.01M12 12h.01M19 12h.01\"></path></svg><span style=\"flex:1\">المزيد</span></a><a class=\"navLink\" href=\"/library.html\" style=\"display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#b9c2d6;text-decoration:none;font-size:12.5px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex:0 0 18px\"><path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5zM8 7h7\"></path></svg><span style=\"flex:1\">المكتبة</span></a>";
+    var NAV_ITEMS = (typeof TABS !== 'undefined' && TABS) ? TABS : [
+      { key: 'home', href: '/', label: '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629' },
+      { key: 'groupA', href: '/group-a.html', label: '\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0623' },
+      { key: 'groupB', href: '/group-b.html', label: '\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0628' },
+      { key: 'publish', href: '/publish.html', label: '\u0627\u0644\u0646\u0634\u0631' },
+      { key: 'more', href: '/more.html', label: '\u0627\u0644\u0645\u0632\u064a\u062f' },
+      { key: 'library', href: '/library.html', label: '\u0627\u0644\u0645\u0643\u062a\u0628\u0629' }
+    ];
+    var navIcon = (typeof ic === 'function') ? ic : function () { return ''; };
+    var navHere = location.pathname.replace(/\/index\.html$/, '/');
+    if (navHere === '') navHere = '/';
+    var NAV_HTML = NAV_ITEMS.map(function (t) {
+      var on = t.href === navHere || (t.href !== '/' && navHere.indexOf(t.href.replace('.html', '')) === 0);
+      return '<a class="mv-nav-link" href="' + t.href + '" title="' + t.label + '" aria-label="' + t.label + '"' +
+        (on ? ' aria-current="page"' : '') + '>' + navIcon(t.key, 20) + '<span>' + t.label + '</span></a>';
+    }).join('');
     var fillNav = function () {
       var n = document.getElementById('mvNav');
       if (n) { if (!n.firstChild) n.innerHTML = NAV_HTML; return; }
@@ -207,6 +274,32 @@
       };
       if (document.body) syncSide(); else document.addEventListener('DOMContentLoaded', syncSide);
       setTimeout(syncSide, 400);
+      /* طي القائمة: أيقونات بس مع tooltip، والحالة بتتحفظ */
+      var addToggle = function () {
+        var navs = document.querySelectorAll('.h-nav, #mvNav');
+        for (var k = 0; k < navs.length; k++) {
+          var n = navs[k];
+          if (n.getAttribute('data-mvtoggle') === '1') continue;
+          n.setAttribute('data-mvtoggle', '1');
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'mv-nav-link';
+          b.id = 'mvNavToggle';
+          b.title = 'طي القائمة';
+          b.setAttribute('aria-label', 'طي القائمة');
+          b.setAttribute('aria-expanded', document.body.classList.contains('mv-nav-collapsed') ? 'false' : 'true');
+          b.style.cssText = 'width:100%;background:none;border:0;cursor:pointer;font-family:inherit';
+          b.innerHTML = navIcon('more', 20) + '<span>طي القائمة</span>';
+          b.addEventListener('click', function () {
+            var off = document.body.classList.toggle('mv-nav-collapsed');
+            try { localStorage.setItem('mvNavCollapsed', off ? '1' : '0'); } catch (e) {}
+            this.setAttribute('aria-expanded', off ? 'false' : 'true');
+          });
+          n.appendChild(b);
+        }
+      };
+      try { if (localStorage.getItem('mvNavCollapsed') === '1') document.body.classList.add('mv-nav-collapsed'); } catch (e) {}
+      if (document.body) addToggle(); else document.addEventListener('DOMContentLoaded', addToggle);
     } catch (e) {}
   } catch (e) {}
   try {
