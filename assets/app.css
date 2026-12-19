@@ -1,4 +1,13 @@
 /* تصميم موحّد للوحة: نفس الأزرق و نفس الكروت في كل الصفحات */
+/* --- ضبط الأرقام والحروف --- */
+html{-webkit-text-size-adjust:100%}
+body{font-synthesis:none;letter-spacing:0;font-variant-numeric:tabular-nums lining-nums}
+h1,h2,h3,h4,h5,.kpi b,.cnt b,.srow b,.wrow b,.libitem b,.ln b,.ttl,.ti{letter-spacing:0}
+/* الثلث محتاج مساحة فوق وتحت عشان النقاط والحروف النازلة */
+h1,.kpi b,.cnt b{line-height:1.9;padding-block:2px;overflow:visible}
+button,.ln,.libitem,.ecard,a{font-synthesis:none}
+.ln,.libitem,.ecard,.add,button{line-height:1.6}
+
 /* خط الثلث للعناوين والأرقام الكبيرة بس — النصوص والأزرار تفضل IBM Plex */
 @font-face{font-family:'LaylaThuluth';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/LaylaThuluth.woff2) format('woff2')}
 h1,.top h1,.kpi b,.cnt b{font-family:'LaylaThuluth','IBM Plex Sans Arabic',system-ui,sans-serif;font-weight:400;letter-spacing:0}
