@@ -32,10 +32,29 @@
     var m = map[p] || [String(p || '؟'), 'na'];
     return '<span class="bg ' + m[1] + '">' + m[0] + '</span>';
   }
+  var PLAT_ICON = {
+    youtube: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.2 9.6 5 2.4-5 2.4z" fill="currentColor" stroke="none"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-2.9h-2.8V9.2c0-.8.2-1.4 1.5-1.4h1.4V5.2c-.6-.1-1.4-.2-2.3-.2-2.3 0-3.8 1.4-3.8 3.9v2.2H8v2.9h2.3v7z"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16.6 5.8a5 5 0 0 1-1.2-3.3h-3v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.3a5.9 5.9 0 1 0 4.8 5.8V8.6a8 8 0 0 0 4.1 1.2V6.7a5 5 0 0 1-2.9-1z"/></svg>'
+  };
+  function thumb(o) {
+    var icon = PLAT_ICON[o.platform] || PLAT_ICON.youtube;
+    var ph = '<span class="ph">' + icon + '</span>';
+    if (o.platform === 'youtube' && o.vid) {
+      return '<span class="th"><img src="https://i.ytimg.com/vi/' + esc(o.vid) + '/mqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">' + ph + '</span>';
+    }
+    if (o.lib && /\.(mp4|mov|webm)(\?|$)/i.test(o.lib)) {
+      return '<span class="th"><video src="' + esc(o.lib) + '#t=1" preload="metadata" muted playsinline aria-hidden="true" onerror="this.remove()"></video>' + ph + '</span>';
+    }
+    return '<span class="th pending">' + ph + '</span>';
+  }
   function row(o) {
-    var parts = ['<div class="r">'];
+    var parts = ['<div class="r"><div class="rrow">'];
+    parts.push(thumb(o));
+    parts.push('<div class="rmain">');
     parts.push('<div class="rt">' + badge(o.platform) + '<span class="ttl">' + esc(o.title) + '</span></div>');
     parts.push('<div class="rm">' + (o.when ? '<span class="when">' + esc(o.when) + '</span>' : '') + (o.link ? '<a class="lnk" href="' + esc(o.link) + '" target="_blank" rel="noopener">فتح</a>' : '') + '</div>');
+    parts.push('</div></div>');
     if (o.cause) parts.push('<div class="cause">' + esc(o.cause) + '</div>');
     parts.push('</div>');
     return parts.join('');
@@ -61,31 +80,31 @@
     var unattr = items.filter(function (x) { return !x.platform; });
     var published = [];
     ytMine.filter(function (v) { return dayOf(v.publishedAt) === today; }).forEach(function (v) {
-      published.push({ platform: 'youtube', title: v.title, when: hm(v.publishedAt), link: 'https://youtu.be/' + v.videoId });
+      published.push({ platform: 'youtube', title: v.title, when: hm(v.publishedAt), link: 'https://youtu.be/' + v.videoId, vid: v.videoId, lib: v.libraryUrl || '' });
     });
     ttMine.filter(function (x) { return x.status === 'done' && dayOf(x.updatedAt || x.when) === today; }).forEach(function (x) {
-      published.push({ platform: x.platform, title: x.title, when: hm(x.updatedAt || x.when), link: x.url || '' });
+      published.push({ platform: x.platform, title: x.title, when: hm(x.updatedAt || x.when), link: x.url || '', lib: x.libraryUrl || '' });
     });
     var sched = [];
     ytJobs.filter(function (j) { return j.status !== 'published' && j.status !== 'canceled' && j.status !== 'failed'; }).forEach(function (j) {
-      sched.push({ platform: 'youtube', title: j.title, when: dm(j.when) + ' ' + hm(j.when), link: '', cause: '' });
+      sched.push({ platform: 'youtube', title: j.title, when: dm(j.when) + ' ' + hm(j.when), link: '', cause: '', vid: j.videoId || '', lib: j.libraryUrl || '' });
     });
     ttMine.filter(function (x) { return x.status === 'requested'; }).forEach(function (x) {
-      sched.push({ platform: x.platform, title: x.title, when: x.when ? dm(x.when) + ' ' + hm(x.when) : 'بانتظار التنفيذ', link: '', cause: x.reason || '' });
+      sched.push({ platform: x.platform, title: x.title, when: x.when ? dm(x.when) + ' ' + hm(x.when) : 'بانتظار التنفيذ', link: '', cause: x.reason || '', lib: x.libraryUrl || '' });
     });
     var failed = [];
     ytJobs.filter(function (j) { return j.status === 'failed' || j.error; }).forEach(function (j) {
-      failed.push({ platform: 'youtube', title: j.title, when: dm(j.when) + ' ' + hm(j.when), link: '', cause: String(j.error || 'فشل من غير رسالة') });
+      failed.push({ platform: 'youtube', title: j.title, when: dm(j.when) + ' ' + hm(j.when), link: '', cause: String(j.error || 'فشل من غير رسالة'), vid: j.videoId || '', lib: j.libraryUrl || '' });
     });
     ttMine.filter(function (x) { return x.status === 'failed'; }).forEach(function (x) {
-      failed.push({ platform: x.platform, title: x.title, when: dm(x.when) + ' ' + hm(x.when), link: '', cause: String(x.reason || 'فشل من غير رسالة') });
+      failed.push({ platform: x.platform, title: x.title, when: dm(x.when) + ' ' + hm(x.when), link: '', cause: String(x.reason || 'فشل من غير رسالة'), lib: x.libraryUrl || '' });
     });
     var canceled = [];
     ytJobs.filter(function (j) { return j.status === 'canceled'; }).forEach(function (j) {
-      canceled.push({ platform: 'youtube', title: j.title, when: dm(j.when) + ' ' + hm(j.when), link: '', cause: String(j.error || j.note || 'اتلغى من غير سبب مسجّل') });
+      canceled.push({ platform: 'youtube', title: j.title, when: dm(j.when) + ' ' + hm(j.when), link: '', cause: String(j.error || j.note || 'اتلغى من غير سبب مسجّل'), vid: j.videoId || '', lib: j.libraryUrl || '' });
     });
     ttMine.filter(function (x) { return x.status === 'canceled'; }).forEach(function (x) {
-      canceled.push({ platform: x.platform, title: x.title, when: dm(x.when) + ' ' + hm(x.when), link: '', cause: String(x.reason || 'اتلغى من غير سبب مسجّل') });
+      canceled.push({ platform: x.platform, title: x.title, when: dm(x.when) + ' ' + hm(x.when), link: '', cause: String(x.reason || 'اتلغى من غير سبب مسجّل'), lib: x.libraryUrl || '' });
     });
     var gnameEl = $('gname') || document.querySelector('header h1'); if (gnameEl) gnameEl.textContent = G.name;
     if ($('gplat')) $('gplat').innerHTML = '<span class="bg yt">YouTube ' + esc(G.yt) + '</span>' + G.tiktok.map(function (a) { return '<span class="bg tt">TikTok ' + esc(a) + '</span>'; }).join('') + (G.fb ? '<span class="bg fb">Facebook صفحة</span>' : '');
