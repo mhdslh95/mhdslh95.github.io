@@ -1,14 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>المكتبة — بنحوّلك على الصفحة الصح</title>
-<link rel="canonical" href="more.html">
-<meta http-equiv="refresh" content="0;url=more.html">
-<script>location.replace("more.html");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المكتبة — لوحة مو</title>
+<meta name="theme-color" content="#050B18">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="assets/app.css">
 </head>
-<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#050B18;color:#EAF2FF;font-family:Cairo,system-ui,sans-serif;text-align:center;padding:24px">
-<div><p style="font-size:15px;line-height:1.9">المكتبة بقت جوه صفحة «المزيد» — بنوديك عليها…</p><p><a href="more.html" style="color:#4A9BFF">اضغط هنا لو مافتحتش</a></p></div>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="16" rx="2"/><rect x="13" y="4" width="7" height="10" rx="2"/></svg></div>
+    <div><h1>المكتبة</h1><p>كل الفيديوهات المرفوعة — من library.json</p></div>
+    <div class="sp"></div>
+    <a class="chip" href="index.html">‹ الرئيسية</a>
+  </header>
+
+  <section class="sec">
+    <h2>الفيديوهات المرفوعة</h2>
+    <div class="card">
+      <div class="libbar">
+        <input id="libQ" type="search" placeholder="دوّر باسم الفيديو…" autocomplete="off">
+        <a class="add" href="addvideo.html">+ إضافة فيديو</a>
+      </div>
+      <div class="liblist" id="libList"><div class="empty">بنجهّز المكتبة…</div></div>
+      <p class="libnote" id="libNote"></p>
+    </div>
+  </section>
+
+  <footer class="foot">لو فيديو مش لاقيه هنا، يبقى لسه ما اترفعش من صفحة النشر.</footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var box=document.getElementById('libList'), note=document.getElementById('libNote'), q=document.getElementById('libQ');
+  var all=[];
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function mb(n){ if(!n) return ''; return (n/1048576).toFixed(1)+' ميجا'; }
+  function row(it){
+    var meta=[it.date||'', it.duration||'', mb(it.sizeBytes)].filter(Boolean).join(' · ');
+    return '<a class="libitem" href="'+esc(it.url||'#')+'" target="_blank" rel="noopener">'+
+      '<span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></span>'+
+      '<span class="tx"><b>'+esc(it.title||it.name||'فيديو')+'</b><small>'+esc(meta)+'</small></span></a>';
+  }
+  function paint(){
+    var t=(q&&q.value||'').trim().toLowerCase();
+    var items=all.filter(function(it){ if(!t) return true; return String(it.title||it.name||'').toLowerCase().indexOf(t)>=0; });
+    if(!items.length){ box.innerHTML='<div class="empty">'+(all.length?'مفيش فيديو بالاسم ده.':'المكتبة فاضية دلوقتي.')+'</div>'; return; }
+    box.innerHTML=items.map(row).join('');
+  }
+  if(q) q.addEventListener('input',paint);
+  fetch('library.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
+    all=(j&&j.items)||[]; paint();
+    if(note) note.textContent='آخر تحديث للمكتبة: '+String(j.generatedAt||'').slice(0,10)+' · '+all.length+' فيديو';
+  }).catch(function(){
+    box.innerHTML='<div class="empty">مقدرتش أقرأ المكتبة دلوقتي. جرّب تحديث الصفحة.</div>';
+  });
+})();
+</script>
+<script src="harden.js"></script>
 </body>
 </html>
