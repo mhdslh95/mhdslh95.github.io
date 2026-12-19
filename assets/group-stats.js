@@ -6,7 +6,9 @@
     a: { yt: 'UCI3x0OaMS6ldInVmii7Uqag', tt: ['mouhslah'], fb: true, fbPath: '/api/fb/stats', fbLabel: 'صفحة المجموعة الدينية' },
     b: { yt: 'UCtSdIZh4bWckBBs4FK0V63A', tt: ['enggrz'], fb: true, fbPath: '/api/fb-b/stats', fbLabel: 'صفحة «عندك مشكلة؟»' }
   };
-  var key = (window.GROUP_KEY === 'b') ? 'b' : 'a';
+  var key = (window.GROUP_KEY === 'b' ||
+    (document.body && document.body.getAttribute('data-group')) === 'b' ||
+    /group-b\.html/i.test(location.pathname)) ? 'b' : 'a';
   var cfg = G[key];
   var NA = 'غير متاح';
 
