@@ -110,6 +110,15 @@ footer.foot{font-size:11.5px;color:var(--mut);margin-top:12px;line-height:1.8}
 .wrow span{color:var(--mut)}
 .wrow b{font-size:13px;font-weight:600}
 
+
+/* صورة مصغرة جنب كل سطر فيديو */
+.rrow{display:flex;gap:10px;align-items:flex-start}
+.rmain{flex:1;min-width:0}
+.th{position:relative;width:78px;height:45px;flex:0 0 auto;border-radius:9px;overflow:hidden;background:rgba(74,155,255,.10);border:1px solid var(--line);display:block}
+.th img,.th video{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1;background:#0a1424}
+.th .ph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(74,155,255,.8);z-index:0}
+.th.pending .ph{color:rgba(143,163,191,.75)}
+
 @media(max-width:900px){
   body{padding:10px 10px 92px}
   .kpis,.counts{grid-template-columns:1fr 1fr;gap:8px}
@@ -119,6 +128,7 @@ footer.foot{font-size:11.5px;color:var(--mut);margin-top:12px;line-height:1.8}
   .libitem small,.ln small{font-size:11.5px}
   .srow{font-size:12.5px}
   .srow b{font-size:15px}
+  .th{width:66px;height:38px}
   .kpi b,.cnt b{font-size:19px}
   .offices{grid-template-columns:repeat(4,1fr);gap:6px}
   .entry{grid-template-columns:1fr}
