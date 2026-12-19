@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="assets/app.css">
 <style>
+.libmore{display:block;width:100%;margin-top:10px;background:rgba(74,155,255,.10);border:1px solid rgba(74,155,255,.18);color:#4A9BFF;border-radius:12px;padding:10px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
 .tools{border:1px solid rgba(74,155,255,.18);border-radius:18px;background:linear-gradient(170deg,rgba(14,34,68,.55),rgba(8,20,44,.75));padding:2px 14px}
 .tools summary{cursor:pointer;list-style:none;font-size:12.5px;color:#8FA3BF;padding:12px 2px;display:flex;align-items:center;gap:8px}
 .tools summary::-webkit-details-marker{display:none}
@@ -35,6 +36,7 @@
         <a class="add" href="addvideo.html">+ إضافة فيديو</a>
       </div>
       <div class="liblist" id="libList"><div class="empty">بنجهّز المكتبة…</div></div>
+      <button class="libmore" id="libMore" type="button" hidden></button>
       <p class="libnote" id="libNote"></p>
     </div>
   </section>
@@ -94,8 +96,8 @@
 <script>
 (function(){
   'use strict';
-  var box=document.getElementById('libList'), note=document.getElementById('libNote'), q=document.getElementById('libQ');
-  var all=[];
+  var box=document.getElementById('libList'), note=document.getElementById('libNote'), q=document.getElementById('libQ'), moreBtn=document.getElementById('libMore');
+  var all=[], showAll=false, LIMIT=6;
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function mb(n){ if(!n) return ''; return (n/1048576).toFixed(1)+' ميجا'; }
   function row(it){
@@ -109,9 +111,17 @@
     var t=(q&&q.value||'').trim().toLowerCase();
     var items=all.filter(function(it){ if(!t) return true; return String((it.title||it.name||'')).toLowerCase().indexOf(t)>=0; });
     if(!items.length){ box.innerHTML='<div class="empty">'+(all.length?'مفيش فيديو بالاسم ده.':'المكتبة فاضية دلوقتي.')+'</div>'; return; }
-    box.innerHTML=items.slice(0,40).map(row).join('');
+    var lim=showAll?items.length:LIMIT;
+    box.innerHTML=items.slice(0,lim).map(row).join('');
+    if(moreBtn){
+      if(items.length>LIMIT){
+        moreBtn.hidden=false;
+        moreBtn.textContent=showAll?('اقفل القائمة — '+items.length+' فيديو'):('كل الفيديوهات — '+items.length+' فيديو');
+      } else { moreBtn.hidden=true; }
+    }
   }
   if(q) q.addEventListener('input',paint);
+  if(moreBtn) moreBtn.addEventListener('click',function(){ showAll=!showAll; paint(); });
   fetch('library.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
     all=(j&&j.items)||[];
     paint();
