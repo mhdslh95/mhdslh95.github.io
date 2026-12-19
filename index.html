@@ -109,6 +109,7 @@
   <div class="mp-src" id="mpSrc"></div>
 </section>
 <script src="assets/platform-data.js"></script>
+<script src="assets/stats-chips.js"></script>
 <script>
 (function(){
   var W='https://mou-tv-publisher.mhdslh95.workers.dev';
@@ -184,7 +185,7 @@
         posts=fbp.map(function(x){ return {title:(x.title||'ريل منشور من الداشبورد'),at:x.createdAt,link:'https://www.facebook.com'+x.url}; });
         count=posts.length||null;
         note='دي المنشورات اللي اتنشرت من الداشبورد على فيسبوك بس، مش قائمة الصفحة الكاملة.';
-        why='منشورات الصفحة نفسها مش راجعة من ميتا: الـAPI بيرفض طلب الفيد بكود 10.';
+        why='منشورات الصفحة نفسها مش راجعة من ميتا: الـAPI بيرفض طلب الفيد بكود 10. وأرقام كل منشور لوحده (مشاهدات/لايكات/تعليقات) مش متاحة من ميتا، فبتظهر «—».';
         src='المصدر: /api/fb/stats و /api/fb-b/stats و /api/tt — '+pages.length+' صفحة متوصلة';
       } else { note='مش قادرين نجيب أرقام Facebook دلوقتي.'; }
     } else {
@@ -226,9 +227,9 @@
       return '<span class="mp-phbox">'+(it.thumb?'<img src="'+it.thumb+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'')+'<span class="mp-ph">'+ic+'</span></span>';
     }
     box.innerHTML=posts.slice(0,5).map(function(it){
-      if(it.link){ return '<div class="mp-post"><div class="row"><div class="tx"><div class="ti">'+(it.title||'')+'</div><div class="tm">'+ago(it.at)+' · <a href="'+it.link+'" target="_blank" rel="noopener" style="color:#4A9BFF">افتح البوست</a></div></div>'+pThumb(it)+'</div></div>'; }
-      return '<div class="mp-post"><div class="row"><div class="tx"><div class="ti">'+(it.title||'')+'</div><div class="tm">'+ago(it.at)+'</div></div>'+pThumb(it)+'</div>'+
-        '<div class="ft"><span>مشاهدات <b>'+num(it.views)+'</b></span><span>لايكات <b>'+num(it.likes)+'</b></span><span>تعليقات <b>'+num(it.comments)+'</b></span></div></div>';
+      var chips=window.StatChips?window.StatChips.html({views:it.views,likes:it.likes,comments:it.comments}):'';
+      var meta=ago(it.at)+(it.link?' · <a href="'+it.link+'" target="_blank" rel="noopener" style="color:#4A9BFF">افتح البوست</a>':'');
+      return '<div class="mp-post"><div class="row"><div class="tx"><div class="ti">'+(it.title||'')+'</div><div class="tm">'+meta+'</div></div>'+pThumb(it)+'</div>'+chips+'</div>';
     }).join('')+(note?'<div class="mp-src">'+note+'</div>':'');
   }
   var chips=document.getElementById('mpChips');
