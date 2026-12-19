@@ -7811,11 +7811,11 @@ window.MOU_API_FETCH = function (path, options) {
   var MIRR3={'up_1e66a802b4344c5a88527f0fa4642a60':'ramadan-coming','up_aba5b17dbed8477aa8c937a7714256ce':'three-rajab','up_4eb1abb51c6d4ff0b48f48ae274fc967':'rajab-sin'};
   var CH={
     tiktok:[{a:'@mouhslah',t:'@mouhslah'},{a:'@enggrs',t:'@enggrs'}],
-    facebook:[{a:'fb:page',t:'صفحة @mouhsalah95'},{a:'fb:personal',t:'الحساب الشخصي'}]
+    facebook:[{a:'fb:page',t:'صفحة @mouhsalah95'},{a:'fb:page:b',t:'صفحة «عندك مشكلة؟»'},{a:'fb:personal',t:'الحساب الشخصي'}]
   };
   function toUrl(v){ var k=String(v||'').replace(/^srv:/,''); if(MIRR3[k]) return 'https://tiktok-data.surge.sh/media/'+MIRR3[k]+'.mp4'; if(/^up_/.test(k)) return RO3+'/media/'+k; if(/\.mp4$/.test(k)) return 'https://tiktok-numbers.surge.sh/library/'+k; return ''; }
   function el(id){ return ov.querySelector('#'+id) }
-  function isPage(){ return plat==='facebook' && acc==='fb:page' }
+  function isPage(){ return plat==='facebook' && (acc==='fb:page'||acc==='fb:page:b') }
   function curVideo(){ var s=document.getElementById('pubFile'), o=s&&s.options[s.selectedIndex]; return {url:toUrl(s&&s.value), name:o?o.text:'اختار الفيديو'} }
   function paintVid(){ var v=curVideo(); el('ttVidName').textContent=v.name; el('ttVid').setAttribute('data-ok', v.url?'1':'') }
   function btns(){
@@ -7901,8 +7901,11 @@ window.MOU_API_FETCH = function (path, options) {
     if(sched && !v.iso){ m.className='tt-msg err'; m.textContent='اختار اليوم والساعة الأول عشان تجدول.'; return }
     if(sched && v.ms && v.ms < Date.now()+60000){ m.className='tt-msg err'; m.textContent='وقت الجدولة لازم يكون بعد دقيقة على الأقل.'; return }
     var iso = sched ? v.iso : '';
-    m.className='tt-msg'; m.textContent= iso ? 'بنجدول على صفحة @mouhsalah95…' : 'بننشر على صفحة @mouhsalah95…';
-    tok().then(function(t){ return fetch(RO3+'/api/fb/reel',{method:'POST',headers:{'content-type':'application/json','x-mou-tv-session':t},body:JSON.stringify({libraryUrl:v.url,caption:v.cap,title:v.title,when:iso})}) })
+    var isB = acc==='fb:page:b';
+    var ep = isB ? '/api/fb-b/reel' : '/api/fb/reel';
+    var who = isB ? 'صفحة «عندك مشكلة؟»' : 'صفحة @mouhsalah95';
+    m.className='tt-msg'; m.textContent= iso ? ('بنجدول على '+who+'…') : ('بننشر على '+who+'…');
+    tok().then(function(t){ return fetch(RO3+ep,{method:'POST',headers:{'content-type':'application/json','x-mou-tv-session':t},body:JSON.stringify({libraryUrl:v.url,caption:v.cap,title:v.title,when:iso})}) })
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
       .then(function(x){
         if(x.ok&&x.j.ok){ m.className='tt-msg ok';
