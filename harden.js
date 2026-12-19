@@ -375,8 +375,10 @@
 /* 9) خط عربي مقروء على كل الصفحات (الخط القديم كان بيرجع لخط نسخ تقليدي على الموبايل) */
 (function () {
   try {
-    var css = 'body,button,input,select,textarea,h1,h2,h3,h4,h5,p,span,a,b,small,div,li,td,th,label,summary{' +
+    var css = 'body,button,input,select,textarea,h2,h3,h4,h5,p,span,a,b,small,div,li,td,th,label,summary{' +
       'font-family:"IBM Plex Sans Arabic","Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif !important}' +
+      /* خط الثلث للعناوين الكبيرة بس: أصغر من ١٨px بيبقى صعب يتقري */
+      'h1,.kpi b,.cnt b,#mvPlat .mp-hero .n,.hero-brand h1{font-family:"LaylaThuluth","IBM Plex Sans Arabic",system-ui,sans-serif !important;font-weight:400 !important}' +
       '@media(max-width:600px){body{font-size:15px;line-height:1.7}' +
       '.h-nav span,.navItem span{font-size:13px}}';
     var st = document.createElement('style');
