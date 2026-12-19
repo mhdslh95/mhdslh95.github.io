@@ -181,10 +181,6 @@
       '.mv-nav-link:focus-visible{outline:2px solid rgba(74,155,255,.7);outline-offset:-2px}',
       '.mv-nav-link[aria-current="page"]{color:#4A9BFF;background:rgba(74,155,255,.14);box-shadow:inset -3px 0 0 #4A9BFF}',
       '.mv-nav-link[aria-disabled="true"]{opacity:.45;pointer-events:none}',
-      'body.mv-nav-collapsed .mv-nav-link{justify-content:center;padding:11px 0}',
-      'body.mv-nav-collapsed .mv-nav-link span{display:none}',
-      'body.mv-nav-collapsed .mv-nav-link{box-shadow:none}',
-      'body.mv-nav-collapsed .mv-nav-link[aria-current="page"]{box-shadow:inset -3px 0 0 #4A9BFF}',
       '@media (prefers-reduced-motion: reduce){.mv-tab,.mv-tab .mv-ic,.mv-nav-link{transition:none}.mv-tab:active{transform:none}}'
     ].join('\n');
     var styleEl = document.getElementById('mvIconSystem');
@@ -274,32 +270,6 @@
       };
       if (document.body) syncSide(); else document.addEventListener('DOMContentLoaded', syncSide);
       setTimeout(syncSide, 400);
-      /* طي القائمة: أيقونات بس مع tooltip، والحالة بتتحفظ */
-      var addToggle = function () {
-        var navs = document.querySelectorAll('.h-nav, #mvNav');
-        for (var k = 0; k < navs.length; k++) {
-          var n = navs[k];
-          if (n.getAttribute('data-mvtoggle') === '1') continue;
-          n.setAttribute('data-mvtoggle', '1');
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'mv-nav-link';
-          b.id = 'mvNavToggle';
-          b.title = 'طي القائمة';
-          b.setAttribute('aria-label', 'طي القائمة');
-          b.setAttribute('aria-expanded', document.body.classList.contains('mv-nav-collapsed') ? 'false' : 'true');
-          b.style.cssText = 'width:100%;background:none;border:0;cursor:pointer;font-family:inherit';
-          b.innerHTML = navIcon('more', 20) + '<span>طي القائمة</span>';
-          b.addEventListener('click', function () {
-            var off = document.body.classList.toggle('mv-nav-collapsed');
-            try { localStorage.setItem('mvNavCollapsed', off ? '1' : '0'); } catch (e) {}
-            this.setAttribute('aria-expanded', off ? 'false' : 'true');
-          });
-          n.appendChild(b);
-        }
-      };
-      try { if (localStorage.getItem('mvNavCollapsed') === '1') document.body.classList.add('mv-nav-collapsed'); } catch (e) {}
-      if (document.body) addToggle(); else document.addEventListener('DOMContentLoaded', addToggle);
     } catch (e) {}
   } catch (e) {}
   try {
