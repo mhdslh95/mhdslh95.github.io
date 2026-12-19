@@ -43,9 +43,6 @@
     if (o.platform === 'youtube' && o.vid) {
       return '<span class="th"><img src="https://i.ytimg.com/vi/' + esc(o.vid) + '/mqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">' + ph + '</span>';
     }
-    if (o.lib && /\.(mp4|mov|webm)(\?|$)/i.test(o.lib)) {
-      return '<span class="th"><video src="' + esc(o.lib) + '#t=1" preload="metadata" muted playsinline aria-hidden="true" onerror="this.remove()"></video>' + ph + '</span>';
-    }
     return '<span class="th pending">' + ph + '</span>';
   }
   function row(o) {
