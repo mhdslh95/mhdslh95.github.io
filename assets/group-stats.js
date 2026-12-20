@@ -56,8 +56,12 @@
        لأن مفتاح الحساب في الفيد مختصر مش دايمًا نفس الهاندل. */
     var ttHandle = '';
     for (var vi = 0; vi < mine.length && !ttHandle; vi++) {
-      var mu = String(mine[vi].url || '').match(/tiktok\.com\/@([\w.\-]+)/i);
-      if (mu) ttHandle = '@' + mu[1];
+      var u = String(mine[vi].url || '');
+      var at = u.indexOf('tiktok.com/@');
+      if (at >= 0) {
+        var h = u.slice(at + 11).split('/')[0].split('?')[0];
+        if (h) ttHandle = '@' + h;
+      }
     }
     if (!ttHandle) ttHandle = '@' + cfg.tt[0];
     var tv = 0, tl = 0, tvAny = false, tlAny = false;
