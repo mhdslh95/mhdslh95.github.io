@@ -11,14 +11,25 @@
     /group-b\.html/i.test(location.pathname)) ? 'b' : 'a';
   var cfg = G[key];
   var NA = 'غير متاح';
+  /* أرقام تيك توك الرسمية من TikTok Display API عن طريق الوركر. */
+  var TT_STATS = 'https://tt-stats.mhdslh95.workers.dev/stats';
 
   function $(id) { return document.getElementById(id); }
   function num(v) { return (v == null || isNaN(Number(v))) ? NA : Number(v).toLocaleString('en-US'); }
-  function card(title, cls, rows, sub) {
+  function card(title, cls, rows, sub, foot) {
     var out = '<div class="statcard"><div class="sh"><span class="badge ' + cls + '">' + title + '</span></div>';
     if (sub) out += '<div class="ssub">' + sub + '</div>';
     rows.forEach(function (r) { out += '<div class="srow"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; });
+    if (foot) out += '<div class="ssub" style="margin:8px 0 0">' + foot + '</div>';
     return out + '</div>';
+  }
+  function clock(iso) {
+    if (!iso) return '';
+    var dt = new Date(iso);
+    if (isNaN(dt.getTime())) return '';
+    try {
+      return dt.toLocaleString('ar-EG', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return String(iso).slice(0, 16).replace('T', ' '); }
   }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function last7(items, dateKey) {
@@ -33,7 +44,7 @@
     return { n: n, v: v, best: best };
   }
 
-  function paint(d, feed, fbb) {
+  function paint(d, feed, fbb, ttStats) {
     var box = $('statsBox');
     if (!box) return;
     d = d || {};
@@ -70,12 +81,28 @@
       if (v.likes != null && isFinite(Number(v.likes))) { tl += Number(v.likes); tlAny = true; }
     });
 
-    html += card('TikTok', 'tt', [
-      ['متابعين', NA],
-      ['فيديوهات في الفيد', mine.length ? num(mine.length) : NA],
-      ['مشاهدات الفيد', tvAny ? num(tv) : NA],
-      ['لايكات الفيد', tlAny ? num(tl) : NA]
-    ], esc(ttHandle) + ' · فيد TikTok');
+    var accs = (ttStats && ttStats.accounts) ? ttStats.accounts : null;
+    var ttA = accs ? accs.a : null;
+    var ttB = accs ? accs.b : null;
+    if (key === 'a') {
+      /* المجموعة أ: أرقام تيك توك الرسمية من الوركر (TikTok Display API). */
+      var handleA = '@' + ((ttA && ttA.username) ? ttA.username : 'mouhsalah95');
+      html += card('TikTok', 'tt', [
+        ['متابعين', num(ttA ? ttA.followers : null)],
+        ['فيديوهات في الفيد', num(ttA ? ttA.videos : null)],
+        ['مشاهدات الفيد', num(ttA ? ttA.views : null)],
+        ['لايكات الفيد', num(ttA ? ttA.likes : null)]
+      ], esc(handleA) + ' · TikTok API', ttA && ttA.updated_at ? 'آخر تحديث: ' + esc(clock(ttA.updated_at)) : '');
+    } else {
+      /* المجموعة ب: لسه على الفيد لحد ما الحساب يتحدد. */
+      var connB = '@' + ((ttB && ttB.username) ? ttB.username : 'enggrs');
+      html += card('TikTok', 'tt', [
+        ['متابعين', NA],
+        ['فيديوهات في الفيد', mine.length ? num(mine.length) : NA],
+        ['مشاهدات الفيد', tvAny ? num(tv) : NA],
+        ['لايكات الفيد', tlAny ? num(tl) : NA]
+      ], esc(ttHandle) + ' · فيد TikTok', 'الحساب المتوصل: ' + esc(connB));
+    }
 
     if (cfg.fb) {
       var f = (cfg.fbPath === '/api/fb/stats') ? (d.facebookStats || null) : fbb;
@@ -108,14 +135,18 @@
       if (box) box.innerHTML = '<div class="empty">الأرقام مش متاحة دلوقتي.</div>';
       return;
     }
+    var ttP = fetch(TT_STATS + '?_=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
     var extra = (cfg.fbPath && cfg.fbPath !== '/api/fb/stats')
       ? window.PlatformData.request(cfg.fbPath).then(function (r) { return r.json(); }).catch(function () { return null; })
       : Promise.resolve(null);
     Promise.all([
       window.PlatformData.load({ refresh: true }).catch(function () { return null; }),
       window.PlatformData.loadTikTokFeed().catch(function () { return null; }),
-      extra
-    ]).then(function (r) { paint(r[0], r[1], r[2]); }).catch(function () {
+      extra,
+      ttP
+    ]).then(function (r) { paint(r[0], r[1], r[2], r[3]); }).catch(function () {
       var b = $('statsBox');
       if (b) b.innerHTML = '<div class="empty">مقدرتش أجيب الأرقام دلوقتي.</div>';
     });
