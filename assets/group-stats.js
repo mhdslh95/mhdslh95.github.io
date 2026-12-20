@@ -68,9 +68,10 @@
     var ttHandle = '';
     for (var vi = 0; vi < mine.length && !ttHandle; vi++) {
       var u = String(mine[vi].url || '');
-      var at = u.indexOf('tiktok.com/@');
+      var MARK = 'tiktok.com/@';
+      var at = u.indexOf(MARK);
       if (at >= 0) {
-        var h = u.slice(at + 11).split('/')[0].split('?')[0];
+        var h = u.slice(at + MARK.length).split('/')[0].split('?')[0];
         if (h) ttHandle = '@' + h;
       }
     }
