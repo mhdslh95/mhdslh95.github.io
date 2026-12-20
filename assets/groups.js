@@ -48,8 +48,18 @@
     }
     return '<span class="th pending">' + ph + '</span>';
   }
+  function watchHref(o) {
+    if (!o) return '';
+    if (o.platform === 'youtube' && o.vid) return 'watch.html?platform=youtube&id=' + encodeURIComponent(o.vid);
+    if (o.platform === 'tiktok' && o.feedId) return 'watch.html?platform=tiktok&id=' + encodeURIComponent(o.feedId);
+    if (o.platform === 'facebook' && o.link) return 'watch.html?platform=facebook&url=' + encodeURIComponent(o.link) + '&title=' + encodeURIComponent(o.title || '');
+    return '';
+  }
   function row(o) {
-    var parts = ['<div class="r"><div class="rrow">'];
+    var w = watchHref(o);
+    var open = w ? '<a class="r" href="' + esc(w) + '" style="display:block;text-decoration:none;color:inherit">' : '<div class="r">';
+    var close = w ? '</a>' : '</div>';
+    var parts = [open + '<div class="rrow">'];
     parts.push(thumb(o));
     parts.push('<div class="rmain">');
     parts.push('<div class="rt">' + badge(o.platform) + '<span class="ttl">' + esc(o.title) + '</span></div>');
@@ -57,7 +67,7 @@
     parts.push(window.StatChips ? window.StatChips.html(o.stats) : '');
     parts.push('</div></div>');
     if (o.cause) parts.push('<div class="cause">' + esc(o.cause) + '</div>');
-    parts.push('</div>');
+    parts.push(close);
     return parts.join('');
   }
   function fill(id, items, emptyText) {
