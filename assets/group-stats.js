@@ -3,15 +3,14 @@
 (function () {
   'use strict';
   var G = {
-    a: { yt: 'UCI3x0OaMS6ldInVmii7Uqag', tt: ['mouhslah'], ttApi: 'a', fb: true, fbPath: '/api/fb/stats', fbLabel: 'صفحة المجموعة الدينية' },
-    b: { yt: 'UCtSdIZh4bWckBBs4FK0V63A', tt: ['enggrz'], ttApi: 'b', fb: true, fbPath: '/api/fb-b/stats', fbLabel: 'صفحة «عندك مشكلة؟»' }
+    a: { yt: 'UCI3x0OaMS6ldInVmii7Uqag', tt: ['mouhslah'], fb: true, fbPath: '/api/fb/stats', fbLabel: 'صفحة المجموعة الدينية' },
+    b: { yt: 'UCtSdIZh4bWckBBs4FK0V63A', tt: ['enggrz'], fb: true, fbPath: '/api/fb-b/stats', fbLabel: 'صفحة «عندك مشكلة؟»' }
   };
   var key = (window.GROUP_KEY === 'b' ||
     (document.body && document.body.getAttribute('data-group')) === 'b' ||
     /group-b\.html/i.test(location.pathname)) ? 'b' : 'a';
   var cfg = G[key];
   var NA = 'غير متاح';
-  var TT_API = 'https://tt-stats.mhdslh95.workers.dev/stats';
 
   function $(id) { return document.getElementById(id); }
   function num(v) { return (v == null || isNaN(Number(v))) ? NA : Number(v).toLocaleString('en-US'); }
@@ -34,7 +33,7 @@
     return { n: n, v: v, best: best };
   }
 
-  function paint(d, feed, fbb, tt) {
+  function paint(d, feed, fbb) {
     var box = $('statsBox');
     if (!box) return;
     d = d || {};
@@ -46,7 +45,7 @@
       ['مشتركين', num(ch ? ch.subs : null)],
       ['مشاهدات', num(ch ? ch.views : null)],
       ['فيديوهات', num(ch ? ch.videos : null)]
-    ], ch ? esc(ch.title || '') : '');
+    ], ch ? esc((ch.title || '') + (ch.handle ? ' · ' + ch.handle : '')) : '');
 
     var vids = (feed && feed.videos) || [];
     var mine = vids.filter(function (v) {
@@ -59,19 +58,12 @@
       if (v.likes != null && isFinite(Number(v.likes))) { tl += Number(v.likes); tlAny = true; }
     });
 
-    var tta = (tt && tt.accounts) ? tt.accounts[cfg.ttApi] : null;
-    var ttOk = tta && !tta.error;
-    var ttHandle = ttOk && tta.username ? '@' + tta.username : cfg.tt.map(function (a) { return '@' + a; }).join(' · ');
     html += card('TikTok', 'tt', [
-      ['متابعين', ttOk ? num(tta.followers) : NA],
-      ['فيديوهات', ttOk ? num(tta.videos) : NA],
-      ['لايكات', ttOk ? num(tta.likes) : NA],
-      ['تعليقات', ttOk ? num(tta.comments) : NA],
-      ['مشاهدات', ttOk ? num(tta.views) : NA],
+      ['متابعين', NA],
       ['فيديوهات في الفيد', mine.length ? num(mine.length) : NA],
       ['مشاهدات الفيد', tvAny ? num(tv) : NA],
       ['لايكات الفيد', tlAny ? num(tl) : NA]
-    ], ttHandle);
+    ], cfg.tt.map(function (a) { return '@' + a + ' · فيد TikTok'; }).join(' · '));
 
     if (cfg.fb) {
       var f = (cfg.fbPath === '/api/fb/stats') ? (d.facebookStats || null) : fbb;
@@ -107,14 +99,11 @@
     var extra = (cfg.fbPath && cfg.fbPath !== '/api/fb/stats')
       ? window.PlatformData.request(cfg.fbPath).then(function (r) { return r.json(); }).catch(function () { return null; })
       : Promise.resolve(null);
-    var ttStats = fetch(TT_API + '?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.json(); }).catch(function () { return null; });
     Promise.all([
       window.PlatformData.load({ refresh: true }).catch(function () { return null; }),
       window.PlatformData.loadTikTokFeed().catch(function () { return null; }),
-      extra,
-      ttStats
-    ]).then(function (r) { paint(r[0], r[1], r[2], r[3]); }).catch(function () {
+      extra
+    ]).then(function (r) { paint(r[0], r[1], r[2]); }).catch(function () {
       var b = $('statsBox');
       if (b) b.innerHTML = '<div class="empty">مقدرتش أجيب الأرقام دلوقتي.</div>';
     });
