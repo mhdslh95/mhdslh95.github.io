@@ -45,7 +45,8 @@
   function mb(n){ if(!n) return ''; return (n/1048576).toFixed(1)+' ميجا'; }
   function row(it){
     var meta=[it.date||'', it.duration||'', mb(it.sizeBytes)].filter(Boolean).join(' · ');
-    return '<a class="libitem" href="'+esc(it.url||'#')+'" target="_blank" rel="noopener">'+
+    var w = it.url ? ('watch.html?platform=file&src='+encodeURIComponent(it.url)+'&title='+encodeURIComponent(it.title||it.name||'')) : '#';
+    return '<a class="libitem" href="'+w+'">'+
       '<span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></span>'+
       '<span class="tx"><b>'+esc(it.title||it.name||'فيديو')+'</b><small>'+esc(meta)+'</small></span></a>';
   }
