@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مشاهدة — لوحة مو</title>
+<meta name="theme-color" content="#050B18">
+<link rel="preload" href="fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys43PWrfQ.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .wplayer{position:relative;width:100%;aspect-ratio:9/16;max-height:80vh;background:#000;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .wplayer iframe,.wplayer video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+  .wplayer .empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:13px;text-align:center;padding:20px}
+  .wtitle{font-size:1.05rem;line-height:1.7;margin:0 0 6px;color:var(--ink)}
+  .wrow{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:12.5px;padding:7px 0;color:var(--mut);border-top:1px solid rgba(255,255,255,.06)}
+  .wrow:first-of-type{border-top:0}
+  .wrow b{color:var(--ink);font-weight:600;text-align:left;max-width:65%}
+  .wopen{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;color:var(--acc);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h18v13H3z"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></div>
+    <div><h1 id="wHead">مشاهدة</h1><p id="wSub">بيانات الفيديو</p></div>
+    <div class="sp"></div>
+    <a class="chip" href="index.html">‹ الرئيسية</a>
+  </header>
+
+  <div class="err" id="err"></div>
+
+  <section class="sec">
+    <div class="wplayer" id="player"><div class="empty">بنحمّل الفيديو…</div></div>
+  </section>
+
+  <section class="sec">
+    <h2>التفاصيل</h2>
+    <div class="card" id="wMeta"><div class="empty">بنحمّل…</div></div>
+  </section>
+
+</div>
+<script src="harden.js"></script>
+<script src="assets/platform-data.js"></script>
+<script src="assets/stats-chips.js"></script>
+<script src="assets/watch.js"></script>
+</body>
+</html>
