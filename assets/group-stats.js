@@ -52,6 +52,14 @@
       var acc = String(v.account || '').replace(/^@/, '').toLowerCase();
       return String(v.platform) === 'tiktok' && cfg.tt.indexOf(acc) >= 0;
     });
+    /* هاندل تيك توك الحقيقي من رابط الفيديو نفسه (tiktok.com/@handle)،
+       لأن مفتاح الحساب في الفيد مختصر مش دايمًا نفس الهاندل. */
+    var ttHandle = '';
+    for (var vi = 0; vi < mine.length && !ttHandle; vi++) {
+      var mu = String(mine[vi].url || '').match(/tiktok\.com\/@([\w.\-]+)/i);
+      if (mu) ttHandle = '@' + mu[1];
+    }
+    if (!ttHandle) ttHandle = '@' + cfg.tt[0];
     var tv = 0, tl = 0, tvAny = false, tlAny = false;
     mine.forEach(function (v) {
       if (v.views != null && isFinite(Number(v.views))) { tv += Number(v.views); tvAny = true; }
@@ -63,7 +71,7 @@
       ['فيديوهات في الفيد', mine.length ? num(mine.length) : NA],
       ['مشاهدات الفيد', tvAny ? num(tv) : NA],
       ['لايكات الفيد', tlAny ? num(tl) : NA]
-    ], cfg.tt.map(function (a) { return '@' + a + ' · فيد TikTok'; }).join(' · '));
+    ], esc(ttHandle) + ' · فيد TikTok');
 
     if (cfg.fb) {
       var f = (cfg.fbPath === '/api/fb/stats') ? (d.facebookStats || null) : fbb;
