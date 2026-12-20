@@ -59,10 +59,21 @@
     }
   }
 
+  function ytAvailable(vid, cb) {
+    var img = new Image();
+    img.onload = function () { cb(!(img.naturalWidth <= 120)); };
+    img.onerror = function () { cb(false); };
+    img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(vid) + '/hqdefault.jpg';
+  }
+
   function showYoutube() {
     if (!id) { fail('الفيديو مش محدد.'); render({}); return; }
     player('<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) + '?rel=0&playsinline=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" title="YouTube"></iframe>');
     render({ title: titleHint, open: 'https://youtu.be/' + id });
+    ytAvailable(id, function (ok) {
+      if (ok) return;
+      fail('الفيديو ده غير متاح على يوتيوب — غالبًا اتشال أو خاص.');
+    });
     if (!window.PlatformData) return;
     window.PlatformData.load().then(function (snap) {
       var items = (snap && snap.posts) || [];
