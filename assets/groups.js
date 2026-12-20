@@ -48,10 +48,22 @@
     }
     return '<span class="th pending">' + ph + '</span>';
   }
+  /* معرّف الفيديو من الرابط نفسه لو مش جاي من الرد — عشان كل عنصر منشور يفتح صفحة مشاهدة. */
+  function ytIdOf(o) {
+    if (o.vid) return String(o.vid);
+    var m = String(o.link || '').match(/(?:shorts\/|watch\?v=|&v=|youtu\.be\/|live\/)([A-Za-z0-9_-]{8,})/);
+    return m ? m[1] : '';
+  }
+  function ttIdOf(o) {
+    if (o.feedId) return String(o.feedId);
+    var m = String(o.link || '').match(/\/video\/(\d{6,})/);
+    return m ? m[1] : '';
+  }
   function watchHref(o) {
     if (!o) return '';
-    if (o.platform === 'youtube' && o.vid) return 'watch.html?platform=youtube&id=' + encodeURIComponent(o.vid);
-    if (o.platform === 'tiktok' && o.feedId) return 'watch.html?platform=tiktok&id=' + encodeURIComponent(o.feedId);
+    var yv = ytIdOf(o), tv = ttIdOf(o);
+    if (o.platform === 'youtube' && yv) return 'watch.html?platform=youtube&id=' + encodeURIComponent(yv);
+    if (o.platform === 'tiktok' && tv) return 'watch.html?platform=tiktok&id=' + encodeURIComponent(tv);
     if (o.platform === 'facebook' && o.link) return 'watch.html?platform=facebook&url=' + encodeURIComponent(o.link) + '&title=' + encodeURIComponent(o.title || '');
     return '';
   }
