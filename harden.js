@@ -105,8 +105,15 @@
   function scrub(el) {
     if (!el || el.nodeType !== 1) return;
     if (DROP_TAGS[el.tagName]) {
-      if (el.parentNode) el.parentNode.removeChild(el);
-      return;
+      /* استثناء واحد مقصود: مشغّل الفيديو في صفحة المشاهدة (#player) —
+         الـiframe بتاعه هو الوظيفة الأساسية للصفحة، ومصدره ثابت على منصات معروفة. */
+      var host = el.parentNode && el.parentNode.closest ? el.parentNode.closest('#player') : null;
+      var srcAttr = String(el.getAttribute('src') || '');
+      var okHost = host && /^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com|tiktok\.com|facebook\.com)\//i.test(srcAttr);
+      if (!okHost) {
+        if (el.parentNode) el.parentNode.removeChild(el);
+        return;
+      }
     }
     if (el.tagName === 'SCRIPT' && !el.getAttribute('src')) {
       if (el.parentNode) el.parentNode.removeChild(el);
