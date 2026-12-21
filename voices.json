@@ -1,0 +1,303 @@
+{
+ "sentence": "فيديو انتشر على السوشيال ميديا لطالبة في سنتر تعليمي بقليوب، والوزارة أعلنت ضبط الطالبة وصاحب السنتر.",
+ "generated_at": "2026-12-21T04:43:07.149365Z",
+ "voices": [
+  {
+   "id": "ar-EG-ShakirNeural",
+   "engine": "edge-tts",
+   "accent": "مصري",
+   "gender": "رجل",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/f5c9e9d683e4c7ddd20f0285.wav",
+   "bytes": 396366
+  },
+  {
+   "id": "ar-EG-SalmaNeural",
+   "engine": "edge-tts",
+   "accent": "مصري",
+   "gender": "ست",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/7a2aaaa79251ce912ea3ec88.wav",
+   "bytes": 457422
+  },
+  {
+   "id": "ar-SA-HamedNeural",
+   "engine": "edge-tts",
+   "accent": "سعودي",
+   "gender": "رجل",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/8c7a4dcf53e977101ee162fa.wav",
+   "bytes": 445902
+  },
+  {
+   "id": "ar-SA-ZariyahNeural",
+   "engine": "edge-tts",
+   "accent": "سعودي",
+   "gender": "ست",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/ef2efe5c13ee925c4bd1c281.wav",
+   "bytes": 448206
+  },
+  {
+   "id": "ar-AE-HamdanNeural",
+   "engine": "edge-tts",
+   "accent": "إماراتي",
+   "gender": "رجل",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/c8efad13467b34c38897ea48.wav",
+   "bytes": 468942
+  },
+  {
+   "id": "ar-AE-FatimaNeural",
+   "engine": "edge-tts",
+   "accent": "إماراتي",
+   "gender": "ست",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/b71944e1b237e47df79735c1.wav",
+   "bytes": 472398
+  },
+  {
+   "id": "ar-JO-TaimNeural",
+   "engine": "edge-tts",
+   "accent": "أردني",
+   "gender": "رجل",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/d152bfadce9c8c17c7c43a82.wav",
+   "bytes": 419406
+  },
+  {
+   "id": "ar-JO-SanaNeural",
+   "engine": "edge-tts",
+   "accent": "أردني",
+   "gender": "ست",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/2540d8606cc60450107f953b.wav",
+   "bytes": 481614
+  },
+  {
+   "id": "ar-LB-RamiNeural",
+   "engine": "edge-tts",
+   "accent": "لبناني",
+   "gender": "رجل",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/b1d409603cd7f9132975cf87.wav",
+   "bytes": 468942
+  },
+  {
+   "id": "ar-LB-LaylaNeural",
+   "engine": "edge-tts",
+   "accent": "لبناني",
+   "gender": "ست",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/ad393b7bbcf312712ccb51a9.wav",
+   "bytes": 472398
+  },
+  {
+   "id": "ar-SY-LaithNeural",
+   "engine": "edge-tts",
+   "accent": "سوري",
+   "gender": "رجل",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/26b14b777a68b65935aa2c06.wav",
+   "bytes": 362958
+  },
+  {
+   "id": "ar-SY-AmanyNeural",
+   "engine": "edge-tts",
+   "accent": "سوري",
+   "gender": "ست",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/1e0549f6f464491ec631fb5b.wav",
+   "bytes": 390606
+  },
+  {
+   "id": "ar-IQ-BasselNeural",
+   "engine": "edge-tts",
+   "accent": "عراقي",
+   "gender": "رجل",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/547442398dda5dec06e4f398.wav",
+   "bytes": 418254
+  },
+  {
+   "id": "ar-IQ-RanaNeural",
+   "engine": "edge-tts",
+   "accent": "عراقي",
+   "gender": "ست",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/1959b813fa91614c2bf51d22.wav",
+   "bytes": 481614
+  },
+  {
+   "id": "ar-KW-FahedNeural",
+   "engine": "edge-tts",
+   "accent": "كويتي",
+   "gender": "رجل",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/155d0c9f58c536abda17f334.wav",
+   "bytes": 424014
+  },
+  {
+   "id": "ar-KW-NouraNeural",
+   "engine": "edge-tts",
+   "accent": "كويتي",
+   "gender": "ست",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/04927de2b864dafa736b2b4d.wav",
+   "bytes": 427470
+  },
+  {
+   "id": "ar-QA-MoazNeural",
+   "engine": "edge-tts",
+   "accent": "قطري",
+   "gender": "رجل",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/acf16e27f553fc3e50dc2fb7.wav",
+   "bytes": 417102
+  },
+  {
+   "id": "ar-QA-AmalNeural",
+   "engine": "edge-tts",
+   "accent": "قطري",
+   "gender": "ست",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/151e844556c2be098b94e1c9.wav",
+   "bytes": 415950
+  },
+  {
+   "id": "ar-BH-AliNeural",
+   "engine": "edge-tts",
+   "accent": "بحريني",
+   "gender": "رجل",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/530941b1c35411b5d8372f02.wav",
+   "bytes": 390606
+  },
+  {
+   "id": "ar-BH-LailaNeural",
+   "engine": "edge-tts",
+   "accent": "بحريني",
+   "gender": "ست",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/13e6003b0602659023c984dc.wav",
+   "bytes": 435534
+  },
+  {
+   "id": "ar-OM-AbdullahNeural",
+   "engine": "edge-tts",
+   "accent": "عماني",
+   "gender": "رجل",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/0d3bdafda35ab34bf25571ce.wav",
+   "bytes": 379086
+  },
+  {
+   "id": "ar-OM-AyshaNeural",
+   "engine": "edge-tts",
+   "accent": "عماني",
+   "gender": "ست",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/22dba14ee6a9b89755febbab.wav",
+   "bytes": 388302
+  },
+  {
+   "id": "ar-MA-JamalNeural",
+   "engine": "edge-tts",
+   "accent": "مغربي",
+   "gender": "رجل",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/0ccbe65580944433d5795ce6.wav",
+   "bytes": 425166
+  },
+  {
+   "id": "ar-MA-MounaNeural",
+   "engine": "edge-tts",
+   "accent": "مغربي",
+   "gender": "ست",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/8f7922e8dd4f650798859e8c.wav",
+   "bytes": 427470
+  },
+  {
+   "id": "ar-DZ-IsmaelNeural",
+   "engine": "edge-tts",
+   "accent": "جزائري",
+   "gender": "رجل",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/4183b281d512f51cedb31faf.wav",
+   "bytes": 468942
+  },
+  {
+   "id": "ar-DZ-AminaNeural",
+   "engine": "edge-tts",
+   "accent": "جزائري",
+   "gender": "ست",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/b557902aa8988d782e96e90d.wav",
+   "bytes": 472398
+  },
+  {
+   "id": "ar-TN-HediNeural",
+   "engine": "edge-tts",
+   "accent": "تونسي",
+   "gender": "رجل",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/754910c99a49d8ceeea80d28.wav",
+   "bytes": 388302
+  },
+  {
+   "id": "ar-TN-ReemNeural",
+   "engine": "edge-tts",
+   "accent": "تونسي",
+   "gender": "ست",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/50dcb6b4e2686e0d05f8f7f4.wav",
+   "bytes": 410190
+  },
+  {
+   "id": "ar-LY-OmarNeural",
+   "engine": "edge-tts",
+   "accent": "ليبي",
+   "gender": "رجل",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/3024b2cbc3b308ba10c5d3f9.wav",
+   "bytes": 427470
+  },
+  {
+   "id": "ar-LY-ImanNeural",
+   "engine": "edge-tts",
+   "accent": "ليبي",
+   "gender": "ست",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/20aa799026177929185f6a67.wav",
+   "bytes": 435534
+  },
+  {
+   "id": "ar-YE-SalehNeural",
+   "engine": "edge-tts",
+   "accent": "يمني",
+   "gender": "رجل",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/f0fab09109cbe6d00b6b3968.wav",
+   "bytes": 417102
+  },
+  {
+   "id": "ar-YE-MaryamNeural",
+   "engine": "edge-tts",
+   "accent": "يمني",
+   "gender": "ست",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/21b00fcd487ae5b4209f082f.wav",
+   "bytes": 435534
+  },
+  {
+   "id": "piper:ar_JO-kareem",
+   "engine": "piper",
+   "accent": "أردني (فصحى)",
+   "gender": "رجل",
+   "lang": "ar",
+   "url": "https://mo-media.pages.dev/media/d9bcf5098515e05a99567360.wav",
+   "bytes": 558472
+  }
+ ]
+}
