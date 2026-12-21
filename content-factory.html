@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Content Factory — مركز مصنع المحتوى</title>
+<meta name="theme-color" content="#050B18">
+<link rel="preload" href="/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/content-factory.css">
+</head>
+<body>
+<div class="wrap cf-wrap">
+  <header class="top cf-top">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l5 3V9l5 3V9l5 3v11"/><path d="M3 20h18M7 4h4v3H7z"/></svg></div>
+    <div><h1>Content Factory</h1><p>مركز إدارة الإنتاج والمخزون والنشر للمجموعتين</p></div>
+    <div class="sp"></div>
+    <span class="chip" id="cfConnection"><span class="dot"></span> جاري الاتصال</span>
+    <a class="chip" href="/admin/login">دخول المالك</a>
+    <a class="chip" href="/">الرئيسية</a>
+  </header>
+
+  <section class="sec cf-hero">
+    <div><span class="cf-eyebrow">DUAL MEDIA OPERATIONS</span><h2>مصنع محتوى واحد، ومشروعان مستقلان</h2><p>إدارة دورة المحتوى من الفكرة إلى الإنتاج ثم الجاهزية والنشر والتحليل.</p></div>
+    <div class="cf-owners"><span>المالك</span><b>+</b><span>Instinct</span><small>تحكم مشترك بصلاحيات آمنة</small></div>
+  </section>
+
+  <nav class="cf-tabs" aria-label="أقسام مصنع المحتوى">
+    <button class="on" data-tab="overview">نظرة عامة</button>
+    <button data-tab="production">الإنتاج</button>
+    <button data-tab="inventory">المخزون</button>
+    <button data-tab="schedule">الجدولة</button>
+    <button data-tab="analytics">التحليلات</button>
+    <button data-tab="agent">إنستنيكت</button>
+  </nav>
+
+  <main>
+    <section class="cf-panel on" id="tab-overview">
+      <div class="cf-kpis" id="cfKpis"><div class="cf-skeleton"></div><div class="cf-skeleton"></div><div class="cf-skeleton"></div><div class="cf-skeleton"></div></div>
+      <div class="cf-grid2">
+        <article class="cf-card"><div class="cf-card-head"><div><h3>المجموعة الدينية</h3><p>Project A · محتوى إسلامي</p></div><span class="cf-tag a">A</span></div><div id="cfGroupA" class="cf-group-summary">تحميل البيانات…</div></article>
+        <article class="cf-card"><div class="cf-card-head"><div><h3>عندك مشكلة؟</h3><p>Project B · مشكلات وحلول</p></div><span class="cf-tag b">B</span></div><div id="cfGroupB" class="cf-group-summary">تحميل البيانات…</div></article>
+      </div>
+      <article class="cf-card"><div class="cf-card-head"><div><h3>حالة خط الإنتاج</h3><a href="/factory.html">فتح استوديو الفيديوهات ←</a></div><span class="cf-muted" id="cfQueueState">—</span></div><div id="cfQueueSummary" class="cf-queue-summary">تحميل…</div></article>
+    </section>
+
+    <section class="cf-panel" id="tab-production">
+      <article class="cf-card"><div class="cf-card-head"><div><h3>طابور الإنتاج</h3><p>بيانات فعلية من محرك الإنتاج الحالي</p></div><button class="cf-button ghost" id="cfRefresh">تحديث</button></div><div id="cfJobs">تحميل المهام…</div></article>
+      <article class="cf-note"><b>حدود المرحلة الحالية:</b> هذه الشاشة تراقب طابور الرندر الموجود. مراحل إنتاج السكريبت والصوت والمونتاج تُعرض في سجل المحتوى عند تسجيلها، ولا تُعتبر مكتملة تلقائياً.</article>
+    </section>
+
+    <section class="cf-panel" id="tab-inventory">
+      <article class="cf-card">
+        <div class="cf-card-head"><div><h3>مخزون المحتوى</h3><p>الأفكار والسكريبتات والمواد الجاهزة لكل مجموعة</p></div><button class="cf-button" id="cfAddToggle">+ إضافة عنصر</button></div>
+        <form id="cfAddForm" class="cf-form" hidden>
+          <label>المجموعة<select name="group" required><option value="A">المجموعة الدينية</option><option value="B">عندك مشكلة؟</option></select></label>
+          <label>عنوان المحتوى<input name="title" maxlength="160" required placeholder="عنوان الفكرة أو الفيديو"></label>
+          <label>الحالة<select name="state"><option value="idea">فكرة</option><option value="script">سكريبت جاهز</option><option value="production">قيد الإنتاج</option><option value="ready">جاهز</option><option value="scheduled">مجدول</option><option value="published">منشور</option><option value="failed">متعثر</option><option value="archived">أرشيف</option></select></label>
+          <label>المنصة<select name="platform"><option value="">غير محددة</option><option value="facebook">Facebook</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option></select></label>
+          <label class="wide">ملاحظات<textarea name="notes" rows="2" maxlength="1200" placeholder="المصدر أو ملاحظات الإنتاج"></textarea></label>
+          <div class="cf-form-actions"><button class="cf-button" type="submit">حفظ في المخزون</button><button class="cf-button ghost" type="button" id="cfAddCancel">إلغاء</button></div>
+        </form>
+        <div class="cf-filters"><button class="on" data-filter="all">الكل</button><button data-filter="A">المجموعة A</button><button data-filter="B">المجموعة B</button></div>
+        <div id="cfInventory">تحميل المخزون…</div>
+      </article>
+    </section>
+
+    <section class="cf-panel" id="tab-schedule">
+      <article class="cf-card"><div class="cf-card-head"><div><h3>جدول النشر المقترح</h3><p>توقيت القاهرة · 3 منشورات يومياً لكل منصة</p></div><span class="cf-tag">خطة تشغيل</span></div>
+        <div class="cf-warning"><b>تنبيه مهم:</b> حفظ المواعيد لا يعني أن النشر الآلي مفعّل. تفعيل التنفيذ يتطلب موصل نشر موثّقاً وصلاحيات API صالحة لكل حساب.</div>
+        <div id="cfSchedule">تحميل الجدول…</div>
+        <button class="cf-button" id="cfSaveSchedule">حفظ التعديلات</button><span class="cf-save-state" id="cfSaveState"></span>
+      </article>
+    </section>
+
+    <section class="cf-panel" id="tab-analytics">
+      <article class="cf-card"><div class="cf-card-head"><div><h3>تحليلات المنصات</h3><p>افتح مصادر التحليل الموجودة في النظام دون اختلاق أرقام أو تكرار قواعد بياناتها.</p></div><span class="cf-tag">مصادر حالية</span></div>
+        <div class="cf-links"><a class="cf-link" href="/analytics.html">تحليلات اللوحة <span>فتح ←</span></a><a class="cf-link" href="/social">مركز المنصات الاجتماعية <span>فتح ←</span></a><a class="cf-link" href="/platform-center.html">مركز الحسابات <span>فتح ←</span></a></div>
+        <div class="cf-note">دمج مؤشرات المشاهدات والمتابعين والاحتفاظ بكل مجموعة داخل هذه الشاشة يحتاج ربطاً موثقاً بمصادر كل منصة. لا تُعرض هنا أرقام تقديرية على أنها أداء حقيقي.</div>
+      </article>
+    </section>
+
+    <section class="cf-panel" id="tab-agent">
+      <article class="cf-card"><div class="cf-card-head"><div><h3>اتصال Instinct</h3><p>حالة الوكيل وآخر نبضة تشغيل</p></div><span id="cfAgentBadge" class="cf-status">غير متصل</span></div><div id="cfAgentDetails" class="cf-agent-details">لا توجد نبضة مسجلة حتى الآن.</div><div class="cf-warning">يستطيع إنستنيكت القراءة والتحديث عبر واجهة API باستخدام توكن خادمي مستقل. لا تضع التوكن في JavaScript أو المتصفح.</div></article>
+      <article class="cf-card"><h3>صلاحيات التحكم</h3><ul class="cf-list"><li>المالك: دخول إداري بجلسة آمنة.</li><li>Instinct: توكن خادمي مستقل بصلاحيات مركز المحتوى.</li><li>لا يستطيع أي طرف حذف الحسابات أو تغيير هوية الصفحات من هذه الشاشة.</li></ul></article>
+    </section>
+  </main>
+  <p class="cf-footer" id="cfUpdated">لم يتم تحديث البيانات بعد.</p>
+</div>
+<script src="/harden.js"></script>
+<script src="/assets/content-factory.js"></script>
+</body>
+</html>
