@@ -80,42 +80,6 @@
       ' (المصنع مش سامح للوحة تقرا منه من المتصفح).</div>';
   }
 
-  /* ---------- كتالوج الأصوات ---------- */
-  var VOICES = [["ar-EG-ShakirNeural", "مصري — رجل (Shakir)"], ["ar-EG-SalmaNeural", "مصري — ست (Salma)"], ["ar-SA-HamedNeural", "سعودي — رجل"], ["ar-SA-ZariyahNeural", "سعودي — ست"], ["ar-AE-HamdanNeural", "إماراتي — رجل"], ["ar-AE-FatimaNeural", "إماراتي — ست"], ["ar-JO-TaimNeural", "أردني — رجل"], ["ar-JO-SanaNeural", "أردني — ست"], ["ar-LB-RamiNeural", "لبناني — رجل"], ["ar-LB-LaylaNeural", "لبناني — ست"], ["ar-SY-LaithNeural", "سوري — رجل"], ["ar-SY-AmanyNeural", "سوري — ست"], ["ar-IQ-BasselNeural", "عراقي — رجل"], ["ar-IQ-RanaNeural", "عراقي — ست"], ["ar-KW-FahedNeural", "كويتي — رجل"], ["ar-KW-NouraNeural", "كويتي — ست"], ["ar-QA-MoazNeural", "قطري — رجل"], ["ar-QA-AmalNeural", "قطري — ست"], ["ar-BH-AliNeural", "بحريني — رجل"], ["ar-BH-LailaNeural", "بحريني — ست"], ["ar-OM-AbdullahNeural", "عماني — رجل"], ["ar-OM-AyshaNeural", "عماني — ست"], ["ar-MA-JamalNeural", "مغربي — رجل"], ["ar-MA-MounaNeural", "مغربي — ست"], ["ar-DZ-IsmaelNeural", "جزائري — رجل"], ["ar-DZ-AminaNeural", "جزائري — ست"], ["ar-TN-HediNeural", "تونسي — رجل"], ["ar-TN-ReemNeural", "تونسي — ست"], ["ar-LY-OmarNeural", "ليبي — رجل"], ["ar-LY-ImanNeural", "ليبي — ست"], ["ar-YE-SalehNeural", "يمني — رجل"], ["ar-YE-MaryamNeural", "يمني — ست"], ["piper:ar_JO-kareem", "Piper — فصحى (أردني)"], ["Orus", "Gemini — Orus"], ["Kore", "Gemini — Kore"], ["Vindemiatrix", "Gemini — Vindemiatrix"]];
-  var VOICE_MAP = {};
-  var VOICES_LOADED = false;
-  function voiceOptions(sel) {
-    return VOICES.map(function (row) {
-      return '<option value="' + row[0] + '"' + (row[0] === sel ? ' selected' : '') + '>' + row[1] + '</option>';
-    }).join('');
-  }
-  function loadVoiceSamples() {
-    if (VOICES_LOADED) return Promise.resolve(VOICE_MAP);
-    VOICES_LOADED = true;
-    return fetch('voices.json', { credentials: 'omit' })
-      .then(function (r) { return r.ok ? r.json() : { voices: [] }; })
-      .then(function (d) {
-        (d.voices || []).forEach(function (v) { if (v && v.id && v.url) VOICE_MAP[v.id] = v.url; });
-        return VOICE_MAP;
-      })
-      .catch(function () { return VOICE_MAP; });
-  }
-  function playVoiceSample(id) {
-    loadVoiceSamples().then(function (map) {
-      var url = map[id];
-      var state = $('edVoiceState');
-      if (!url) { if (state) state.textContent = 'مفيش عينة محفوظة للصوت ده'; return; }
-      if (state) state.textContent = 'بسمّع العينة…';
-      try { new Audio(url).play(); } catch (e) { if (state) state.textContent = 'مقدرتش أشغّل العينة'; }
-    });
-  }
-  document.addEventListener('click', function (e) {
-    if (e.target && e.target.id === 'edVoicePlay') {
-      var sel = $('edVoice');
-      if (sel) playVoiceSample(sel.value);
-    }
-  });
-
   /* ---------- لوحة التعديل ---------- */
   function editPanel(v) {
     var off = !can('edit');
@@ -316,21 +280,18 @@
     var v = videos[idx] || {};
     if (!can('rerender')) { showMsg(NA + ' — محتاج مسار «إعادة الرندر» من المصنع. مفيش حاجة اتبعتت.'); return; }
     var text = ($('edText') && $('edText').value || '').trim();
-    var fd = new FormData();
-    fd.append('id', v.id || '');
-    if (v.approve_token) fd.append('token', v.approve_token);
-    fd.append('script', text);
-    if (draft.regen) fd.append('regen_audio', '1');
-    if (draft.audio) fd.append('audio', draft.audio, draft.audioName || 'audio');
-    if (draft.image) fd.append('image', draft.image, draft.imageName || 'image');
-    var vsel = $('edVoice');
-    if (vsel && vsel.value) fd.append('voice', vsel.value);
+    if (draft.audio || draft.image) {
+      showMsg('رفع ملف صوت/صورة لسه مش مدعوم من السيرفر — شيل الملف وجرب تاني. مفيش حاجة اتبعتت.');
+      return;
+    }
+    var body = { id: v.id || '', token: v.approve_token || '', script: text };
+    if (draft.regen) body.regen_audio = 1;
 
     var btn = $('edApply');
     var old = btn.textContent;
     btn.disabled = true;
     btn.textContent = 'ببعت للمصنع…';
-    fetch(BASE + '/api/public/rerender', { method: 'POST', credentials: 'omit', body: fd })
+    fetch(BASE + '/api/public/rerender', { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
