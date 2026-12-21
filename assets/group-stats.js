@@ -96,7 +96,7 @@
       ], esc(handleA) + ' · TikTok API', ttA && ttA.updated_at ? 'آخر تحديث: ' + esc(clock(ttA.updated_at)) : '');
     } else {
       /* المجموعة ب: لسه على الفيد لحد ما الحساب يتحدد. */
-      var connB = '@' + ((ttB && ttB.username) ? ttB.username : 'enggrs');
+      var connB = '@' + ((ttB && ttB.username) ? ttB.username : 'enggrz');
       html += card('TikTok', 'tt', [
         ['متابعين', NA],
         ['فيديوهات في الفيد', mine.length ? num(mine.length) : NA],
