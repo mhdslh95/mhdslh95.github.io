@@ -355,17 +355,26 @@
       box.appendChild(a);
     });
   }
+  function officeStatus(d){
+    if(!d||!d.status) return NA;
+    return d.status==='running'?'شغّال':d.status==='idle'?'متاح':'واقف';
+  }
   function paintOffices(j){
     var m=(j&&j.offices)||{}, run=0, tiles=document.querySelectorAll('#offices .of');
     for(var i=0;i<tiles.length;i++){
       var t=tiles[i], d=m[t.getAttribute('data-k')], s=t.querySelector('small');
       if(!s) continue;
-      if(d){ s.innerHTML=bdi(Number(d.done||0))+' خلص · '+bdi(Number(d.attempts||0))+' محاولة'; if(d.status&&d.status!=='idle') run++; }
+      if(d){ s.innerHTML=officeStatus(d)+' · '+bdi(Number(d.done||0))+' خلص'; if(d.status&&d.status!=='idle') run++; }
       else { s.textContent=NA; }
     }
     var kt=document.getElementById('kTasks'); if(kt) kt.innerHTML=bdi(run);
   }
+  function loadOffices(){
+    get('/api/offices').then(paintOffices).catch(function(){});
+  }
   offices();
+  loadOffices();
+  setInterval(loadOffices,60000);
 
 })();
 </script>
