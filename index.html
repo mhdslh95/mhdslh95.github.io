@@ -339,6 +339,7 @@
 (function(){
   'use strict';
   var NA='غير متاح';
+  var NC='مش مربوط';
   function get(path){
     return window.PlatformData.request(path).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
   }
@@ -364,13 +365,21 @@
     for(var i=0;i<tiles.length;i++){
       var t=tiles[i], d=m[t.getAttribute('data-k')], s=t.querySelector('small');
       if(!s) continue;
-      if(d){ s.innerHTML=officeStatus(d)+' · '+bdi(Number(d.done||0))+' خلص'; if(d.status&&d.status!=='idle') run++; }
-      else { s.textContent=NA; }
+      if(d){ s.innerHTML=officeStatus(d)+' · '+bdi(Number(d.done||0))+' خلص'; if(d.status&&d.status!=='idle') run++; t.removeAttribute('title'); }
+      else { s.textContent=NC; t.setAttribute('title','مفيش أي بيانات مسجّلة للمكتب ده في الـworker'); }
     }
     var kt=document.getElementById('kTasks'); if(kt) kt.innerHTML=bdi(run);
   }
+  function officesUnread(){
+    var tiles=document.querySelectorAll('#offices .of');
+    for(var i=0;i<tiles.length;i++){
+      var s=tiles[i].querySelector('small');
+      if(s) s.textContent=NA;
+      tiles[i].removeAttribute('title');
+    }
+  }
   function loadOffices(){
-    get('/api/offices').then(paintOffices).catch(function(){});
+    get('/api/offices').then(paintOffices).catch(officesUnread);
   }
   offices();
   loadOffices();
