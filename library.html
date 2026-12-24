@@ -5,11 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>المكتبة — لوحة مو</title>
 <meta name="theme-color" content="#050B18">
-<link rel="preload" href="fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys43PWrfQ.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="assets/app.css">
+<link rel="preload" href="/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys43PWrfQ.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/assets/app.css">
+<style>
+.libtabs{display:flex;gap:8px;margin:0 0 10px}
+.libtab{font-family:inherit;font-size:12.5px;font-weight:700;color:var(--mut);background:rgba(74,155,255,.10);border:1px solid var(--line);border-radius:12px;padding:9px 14px;cursor:pointer}
+.libtab.on{color:#04121f;background:var(--acc);border-color:var(--acc)}
+.auditem{border:1px solid var(--line);border-radius:14px;background:rgba(8,20,44,.6);padding:10px 12px}
+.auditem+.auditem{margin-top:8px}
+.auditem b{display:block;font-size:12.5px;font-weight:600;line-height:1.5}
+.auditem small{display:block;color:var(--mut);font-size:10.5px;margin-top:2px}
+.auditem audio{width:100%;height:34px;margin-top:8px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -18,18 +28,34 @@
     <div class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="16" rx="2"/><rect x="13" y="4" width="7" height="10" rx="2"/></svg></div>
     <div><h1>المكتبة</h1><p>كل الفيديوهات المرفوعة — من library.json</p></div>
     <div class="sp"></div>
-    <a class="chip" href="index.html">‹ الرئيسية</a>
+    <a class="chip" href="/index.html">‹ الرئيسية</a>
   </header>
 
   <section class="sec">
+    <div class="libtabs">
+      <button class="libtab on" id="tabVid" type="button">الفيديوهات المرفوعة</button>
+      <button class="libtab" id="tabAud" type="button">المواد الصوتية</button>
+    </div>
+    <div id="paneVid">
     <h2>الفيديوهات المرفوعة</h2>
     <div class="card">
       <div class="libbar">
         <input id="libQ" type="search" placeholder="دوّر باسم الفيديو…" autocomplete="off">
-        <a class="add" href="addvideo.html">+ إضافة فيديو</a>
+        <a class="add" href="/addvideo.html">+ إضافة فيديو</a>
       </div>
       <div class="liblist" id="libList"><div class="empty">بنجهّز المكتبة…</div></div>
       <p class="libnote" id="libNote"></p>
+    </div>
+    </div>
+    <div id="paneAud" hidden>
+      <h2>المواد الصوتية</h2>
+      <div class="card">
+        <div class="libbar">
+          <input id="audQ" type="search" placeholder="دوّر باسم المادة الصوتية…" autocomplete="off">
+        </div>
+        <div class="liblist" id="audList"><div class="empty">بنقرأ المواد الصوتية…</div></div>
+        <p class="libnote" id="audNote"></p>
+      </div>
     </div>
   </section>
 
@@ -57,7 +83,7 @@
     box.innerHTML=items.map(row).join('');
   }
   if(q) q.addEventListener('input',paint);
-  fetch('library.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
+  fetch('/library.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
     all=(j&&j.items)||[]; paint();
     if(note) note.textContent='آخر تحديث للمكتبة: '+String(j.generatedAt||'').slice(0,10)+' · '+all.length+' فيديو';
   }).catch(function(){
@@ -65,6 +91,65 @@
   });
 })();
 </script>
-<script src="harden.js"></script>
+<script>
+(function(){
+  'use strict';
+  var W='https://mou-tv-publisher.mhdslh95.workers.dev';
+  var paneVid=document.getElementById('paneVid'), paneAud=document.getElementById('paneAud');
+  var tabVid=document.getElementById('tabVid'), tabAud=document.getElementById('tabAud');
+  var box=document.getElementById('audList'), note=document.getElementById('audNote'), q=document.getElementById('audQ');
+  var all=[], loaded=false;
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function mb(n){ if(!n) return ''; return (n/1048576).toFixed(1)+' ميجا'; }
+  function fmtDur(sec){ var s=Math.round(Number(sec)||0); if(!s) return ''; var m=Math.floor(s/60), r=s%60; return m+':'+(r<10?'0':'')+r; }
+  function dstr(iso){ var d=iso?new Date(iso):null; if(!d||isNaN(d.getTime())) return String(iso||'').slice(0,10); try{ return d.toLocaleDateString('ar-EG',{year:'numeric',month:'short',day:'numeric'}) }catch(e){ return String(iso).slice(0,10) } }
+  function paint(){
+    var t=(q&&q.value||'').trim().toLowerCase();
+    var items=all.filter(function(it){ if(!t) return true; return String(it.title||it.name||'').toLowerCase().indexOf(t)>=0; });
+    if(!items.length){ box.innerHTML='<div class="empty">'+(all.length?'مفيش مادة صوتية بالاسم ده.':'مفيش مواد صوتية مرفوعة لسه — ارفع ملف صوت من صفحة النشر.')+'</div>'; return; }
+    box.innerHTML=items.map(function(it){
+      var u=it.url?(it.url.indexOf('http')===0?it.url:W+it.url):'';
+      var meta=[dstr(it.uploadedAt), mb(it.sizeBytes)].filter(Boolean).join(' · ');
+      return '<div class="auditem"><b>'+esc(it.title||it.name||'مادة صوتية')+'</b>'+
+        '<small><span class="dur"></span>'+(meta?(' · '+esc(meta)):'')+'</small>'+
+        (u?'<audio controls preload="metadata" src="'+esc(u)+'"></audio>':'')+'</div>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('audio'), function(a){
+      a.addEventListener('loadedmetadata', function(){
+        var s=a.parentNode.querySelector('.dur'); if(s) s.textContent=fmtDur(a.duration);
+      });
+    });
+  }
+  function load(){
+    if(loaded) return;
+    loaded=true;
+    fetch(W+'/api/library',{credentials:'include',cache:'no-store'}).then(function(r){
+      return r.json().then(function(j){ return j||{} });
+    }).then(function(j){
+      if(!j.ok){ box.innerHTML='<div class="empty">محتاج تسجّل دخول اللوحة الأول عشان المكتبة تقرا من السيرفر.</div>'; return; }
+      all=(j.items||[]).filter(function(i){ return i && i.kind==='audio' })
+        .sort(function(a,b){ return String(b.uploadedAt||'').localeCompare(String(a.uploadedAt||'')) });
+      paint();
+      if(note) note.textContent=all.length?('آخر مادة صوتية: '+dstr(all[0].uploadedAt)+' · '+all.length+' مادة صوتية'):'مفيش مواد صوتية مرفوعة لسه.';
+    }).catch(function(){
+      box.innerHTML='<div class="empty">مقدرتش أقرأ المواد الصوتية دلوقتي. جرّب تحديث الصفحة.</div>';
+    });
+  }
+  function show(which){
+    var aud=which==='aud';
+    if(paneVid) paneVid.hidden=aud;
+    if(paneAud) paneAud.hidden=!aud;
+    if(tabVid) tabVid.className='libtab'+(aud?'':' on');
+    if(tabAud) tabAud.className='libtab'+(aud?' on':'');
+    if(aud) load();
+    try{ history.replaceState(null,'',aud?'#audio':'#video') }catch(e){}
+  }
+  if(tabVid) tabVid.addEventListener('click',function(){ show('vid') });
+  if(tabAud) tabAud.addEventListener('click',function(){ show('aud') });
+  if(q) q.addEventListener('input',paint);
+  if(location.hash==='#audio') show('aud');
+})();
+</script>
+<script src="/harden.js"></script>
 </body>
 </html>
